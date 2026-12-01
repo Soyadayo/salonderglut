@@ -167,6 +167,10 @@ html[lang="en"] .episode__title { font-family: var(--latin); font-weight: 400; l
 }
 .button svg { width: 1.2em; height: 1.2em; }
 .button:hover { background: var(--gold); color: var(--ground); }
+.button--solid { background: var(--gold); color: var(--ground); font-size: 1.1rem; padding: 1rem 2rem; }
+.button--solid:hover { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+.play { text-align: center; margin: 1.8rem 0 0; }
+.shop { margin-top: clamp(3rem, 9vw, 5rem); }
 
 /* ---------- title card + verdict (the video's last two seconds) ---------- */
 

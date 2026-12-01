@@ -14,6 +14,15 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.abspath(__file__))
 YOUTUBE = "https://www.youtube.com/channel/UCJVWJr2p7W69XMKOHQjBb0g"
 MAIL = "haustacorari@gmail.com"
+ITCH = "https://haus-tacorari.itch.io"
+REDBUBBLE = "https://www.redbubble.com/de/people/haustacorari/shop"
+LINKS = [  # footer, after YouTube
+    ("X", "https://x.com/Haustacorari"),
+    ("Instagram", "https://www.instagram.com/haustacorari0018/"),
+    ("itch.io", ITCH),
+    ("Ko-fi", "https://ko-fi.com/haustacorari"),
+    ("Redbubble", REDBUBBLE),
+]
 UPDATED = "2026-11-14"
 e = html.escape
 
@@ -25,11 +34,13 @@ UI = {
     "ja": {"prompt": "プロンプト", "nav": {"stella": "ステラは狼である。", "oribe": "猫と織部", "tsukumogami": "付喪神の盤"},
            "skip": "本文へ", "go": "このゲームを見る", "verdict": ["改善の余地、", "大いにあり"], "dev": "開発中",
            "channel_text": "制作記録は YouTube で、火・金・日に出しています。", "channel_button": "YouTube で制作記録を見る",
-           "privacy": "プライバシーポリシー", "ai": "AI"},
+           "privacy": "プライバシーポリシー", "ai": "AI",
+           "shop_text": "Haus Tacorari のシャツを、Redbubble で売っています。", "shop_button": "Redbubble でシャツを見る"},
     "en": {"prompt": "Prompt", "nav": {"stella": "Stella Is a Wolf", "oribe": "Neko to Oribe", "tsukumogami": "Tsukumogami Board"},
            "skip": "Skip to content", "go": "See this game", "verdict": ["Plenty of room", "to improve"], "dev": "In development",
            "channel_text": "New devlog episodes go up on YouTube on Tuesdays, Fridays and Sundays.",
-           "channel_button": "Watch the devlog on YouTube", "privacy": "Privacy Policy", "ai": "AI"},
+           "channel_button": "Watch the devlog on YouTube", "privacy": "Privacy Policy", "ai": "AI",
+           "shop_text": "Haus Tacorari shirts are for sale on Redbubble.", "shop_button": "See the shirts on Redbubble"},
 }
 
 GAMES = {
@@ -65,7 +76,8 @@ GAMES = {
         "header": "oribe_01_opening.jpg",
         "grid": ["oribe_03_stack.jpg", "oribe_02_battle.jpg", "oribe_04_map.jpg"],
         "ja": {
-            "title": "猫と織部", "kind": "YouTube Playables 向け(開発中)", "line": "器を積んで、崩す。",
+            "title": "猫と織部", "kind": "itch.io で公開中。YouTube Playables 向けにも開発中", "line": "器を積んで、崩す。",
+            "status": "itch.io で公開中", "play": "itch.io で遊ぶ",
             "caption": "ある日、遊戯の神の声が響き、世界は石になった。",
             "where": "YouTube Playables",
             "home_caption": "器を積んで崩すと、猫が生まれる。",
@@ -76,7 +88,8 @@ GAMES = {
                        ("歪みを美しいとする", "灰色の世界に最初に戻ってくる色は、織部の緑。")],
         },
         "en": {
-            "title": "Neko to Oribe", "kind": "For YouTube Playables, in development", "line": "Stack the bowls. Let them fall.",
+            "title": "Neko to Oribe", "kind": "Out now on itch.io. Also in development for YouTube Playables", "line": "Stack the bowls. Let them fall.",
+            "status": "Out now on itch.io", "play": "Play on itch.io",
             "caption": "One day the god of games spoke, and the world turned to stone.",
             "where": "YouTube Playables",
             "home_caption": "Stack pottery until it falls, and a cat is born from the wreck.",
@@ -206,6 +219,20 @@ IMPRESSUM = {
 YT_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">'
            '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg>')
 
+PLAY_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>')
+SHIRT_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">'
+              '<path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.5 1.6-1.9 2.5-3.5 2.5s-3-.9-3.5-2.5z"/></svg>')
+
+
+def play_button(t):
+    return f'<p class="play"><a class="button button--solid" href="{ITCH}">{PLAY_ICON}{e(t["play"])}</a></p>'
+
+
+def shop(u):
+    return (f'<section class="channel shop"><p>{e(u["shop_text"])}</p>'
+            f'<a class="button" href="{REDBUBBLE}">{SHIRT_ICON}{e(u["shop_button"])}</a></section>')
+
+
 CONTRACT = """<!--
 THESIS: every page opens as the devlog's prompt card. One typed line, then the game answers in pictures. Refuses the studio default of a hero image over a grid of game cards.
 OWN-WORLD: near-black #080606 ground, warm ink #eee6dc, dim #a1968d, one ember gold #d9ad5e (from the flame logo) for action, steel #b0bec8 for the AI reply. A 3px rounded prompt frame with a block cursor; mincho titles, gothic captions, Palatino for Latin. The video's picture window with one caption line beneath.
@@ -258,6 +285,7 @@ def prompt(lang, line, reply=None, date=UPDATED):
 
 
 def shell(lang, page, depth, title, desc, body):
+    links = "\n".join(f'<a href="{url}">{name}</a>' for name, url in LINKS)
     u = UI[lang]
     other = "en" if lang == "ja" else "ja"
     nav = "".join(f'<a href="{href(lang, p, depth)}"{" aria-current=\"page\"" if p == page else ""}>{e(u["nav"][p])}</a>'
@@ -297,6 +325,7 @@ def shell(lang, page, depth, title, desc, body):
 <span>&copy; 2026 Salon der Glut</span>
 <a href="mailto:{MAIL}">{MAIL}</a>
 <a href="{YOUTUBE}">YouTube</a>
+{links}
 <a class="spacer" href="{href(lang, "privacy", depth)}">{u["privacy"]}</a>
 <a href="{href(lang, "impressum", depth)}" lang="de">Impressum</a>
 </footer>
@@ -319,8 +348,11 @@ def home(lang, sizes, depth):
             f'<figure class="shot">{img(sizes, depth, first, t["grid_captions"][0], lazy=i > 0)}'
             f'<figcaption>{e(t["home_caption"])}</figcaption></figure>'
             f'<h2 class="episode__title">{e(t["title"])}</h2>'
-            f'<p class="episode__where">{e(t["where"])} · {u["dev"]}</p>'
+            f'<p class="episode__where">{e(t["where"])} · {e(t.get("status", u["dev"]))}</p>'
             f'<span class="episode__go">{u["go"]} &rarr;</span></a></article>')
+        if "play" in t:
+            parts.append(play_button(t))
+    parts.append(shop(u))
     parts.append(f'<section class="channel"><p>{e(u["channel_text"])}</p>'
                  f'<a class="button" href="{YOUTUBE}">{YT_ICON}{e(u["channel_button"])}</a></section>')
     parts.append(f'<section class="titlecard" aria-label="Salon der Glut"><img class="titlecard__mark" src="{rel(depth)}assets/mark-512.png" width="512" height="512" alt=""><p class="titlecard__name" lang="de">Salon der Glut</p>'
@@ -337,14 +369,17 @@ def game(lang, g, sizes, depth):
              f'<figure class="shot{pix}">{img(sizes, depth, G["header"], t["caption"], lazy=False)}<figcaption>{e(t["caption"])}</figcaption></figure>',
              '<div class="copy">' + f'<p class="kind">{e(t["kind"])}</p>' + "".join(f"<p>{e(p)}</p>" for p in t["body"])
              + '<ul class="points">' + "".join(f"<li><strong>{e(a)}</strong>{e(b)}</li>" for a, b in t["points"]) + "</ul></div>"]
+    if "play" in t:
+        parts.append(play_button(t))
     for name, cap in zip(G["grid"], t["grid_captions"]):
         if name == G["header"]:
             continue
         parts.append(f'<figure class="shot{pix}">{img(sizes, depth, name, cap)}<figcaption>{e(cap)}</figcaption></figure>')
     parts.append(f'<section class="channel"><p>{e(u["channel_text"])}</p>'
                  f'<a class="button" href="{YOUTUBE}">{YT_ICON}{e(u["channel_button"])}</a></section>')
+    parts.append(shop(u))
     parts.append(f'<section class="titlecard" aria-label="{e(t["title"])}"><p class="titlecard__name">{e(t["title"])}</p>'
-                 f'<p class="titlecard__studio">Haus Tacorari</p><p class="titlecard__note">{u["dev"]}</p></section>')
+                 f'<p class="titlecard__studio">Haus Tacorari</p><p class="titlecard__note">{e(t.get("status", u["dev"]))}</p></section>')
     return "\n".join(parts)
 
 

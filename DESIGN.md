@@ -48,6 +48,8 @@ Display sizes use clamp():
 - **Episode** (home, `.episode`). A picture window, then the game title in mincho, then the kind and status, then a gold "see this game →" link. The whole block is one link.
 - **Copy and points** (`.copy`, `.points`). A reading column of 38rem; feature names in mincho over 1px rules.
 - **Button** (`.button`). A 2px gold outline with an SVG YouTube icon. On hover it fills with gold.
+- **Play button** (`.button--solid`, inside `.play`). Filled gold, larger. Only for a game that is out (Neko to Oribe on itch.io), placed under its home episode and after its copy on the game page. The one place gold is a fill at rest.
+- **Shop** (`.channel.shop`). Same as the channel block, with a shirt icon, linking to Redbubble. On home it sits above the YouTube block; on game pages, below it.
 - **Title card and sign-off** (`.titlecard`, `.verdict`).
 
 ## Layout

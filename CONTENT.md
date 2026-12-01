@@ -11,7 +11,7 @@
 4. 付喪神の盤 / Tsukumogami Board
 5. プライバシーポリシー / Privacy Policy
 
-フッター(全ページ): `© 2026 Haus Tacorari · haustacorari@gmail.com · YouTube`
+フッター(全ページ): `© 2026 Haus Tacorari · haustacorari@gmail.com · YouTube · X · Instagram · itch.io · Ko-fi · Redbubble`
 
 ---
 
