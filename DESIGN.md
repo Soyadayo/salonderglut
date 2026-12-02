@@ -51,6 +51,8 @@ Display sizes use clamp():
 - **Play button** (`.button--solid`, inside `.play`). Filled gold, larger. Only for a game that is out (Neko to Oribe on itch.io), placed under its home episode and after its copy on the game page. The one place gold is a fill at rest.
 - **Shop** (`.channel.shop`). Same as the channel block, with a shirt icon, linking to Redbubble. On home it sits above the YouTube block; on game pages, below it.
 - **Title card and sign-off** (`.titlecard`, `.verdict`).
+- **Root** (about page, `.root`). One gold word in mincho (民話 / 食 / 器), then a picture window from the game that grew from it, a short dim paragraph, and a gold link to that game. On Japanese pages at 48rem and wider the word stands vertical (`writing-mode: vertical-rl`) to the left of the picture; elsewhere it sits centered above. The gold here is a word, not a fill, so it stays within the one-accent rule.
+- **Section title** (`.section-title`). Centered mincho heading for the about page's two sections.
 
 ## Layout
 

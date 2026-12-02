@@ -32,7 +32,7 @@ Haus Tacorari films how its games are made, prompt by prompt, and says plainly w
 ## Capabilities and Constraints
 
 - Two languages, Japanese and English, on separate pages with a JA/EN switch. Japanese is primary.
-- Pages: home, Stella Is a Wolf (`stella`), Neko to Oribe (`oribe`), Tsukumogami Board (`tsukumogami`), privacy policy (`privacy`).
+- Pages: home, Stella Is a Wolf (`stella`), Neko to Oribe (`oribe`), Tsukumogami Board (`tsukumogami`), the maker's page (`about`, 作り手), privacy policy (`privacy`).
 - English game titles are provisional.
 - No analytics, cookies, or third-party trackers. The privacy policy says so, and the site must keep that true.
 - Platforms: Stella is for PC. Neko to Oribe is for YouTube Playables. The Tsukumogami Board has no platform decided yet, so the site must not state one.
@@ -43,6 +43,7 @@ Haus Tacorari films how its games are made, prompt by prompt, and says plainly w
 - The channel logo assets are in `C:\Users\salon\Videos\stella-devlog\_channel\` (`logo_mark_1080.png`, `logo_wordmark.png`, `logo_wordmark_dark.png`).
 - Stella's story opens with the line 「村は燃えていた。」 / "The village was burning." The author wrote it, and it must not be edited.
 - The contact address is haustacorari@gmail.com. The user confirmed it can be public.
+- The maker's personal name appears only in the Impressum and the privacy policy, where German law requires it (user decision, 2026-12-02). Everywhere else, including the about page, the maker is Haus Tacorari.
 
 ## Evidence on Hand
 
