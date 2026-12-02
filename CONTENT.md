@@ -212,6 +212,7 @@ haustacorari@gmail.com
 > ドイツに住んで、ひとりでゲームを作っている。
 
 ドイツに住む日本人で、個人でゲームを開発しています。エンジンはGodotです。
+実家は焼き物の窯元です。美術と音楽、民謡にも親しんできました。
 題材にするのは、日本の民話や食文化、器といった、自分の根っこにあるものが多いです。
 (ここまで本人が決めた文。変えない。2026-12-02)
 いま開発している三つのゲームも、それぞれがこの根から伸びています。
@@ -234,6 +235,7 @@ haustacorari@gmail.com
 > I live in Germany and make games on my own.
 
 I'm a Japanese game developer based in Germany, working on my own. The engine is Godot.
+My family runs a pottery kiln. Art and music have long been part of my life, and so has min'yō, Japanese folk song.
 Most of my subjects come from my own roots, in Japanese folk tales, food culture and pottery.
 The three games in development each grow out of one of these.
 
