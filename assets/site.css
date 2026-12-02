@@ -172,6 +172,7 @@ html[lang="en"] .episode__title { font-family: var(--latin); font-weight: 400; l
 .button--solid:hover { background: var(--ink); border-color: var(--ink); color: var(--ground); }
 .play { text-align: center; margin: 1.8rem 0 0; }
 .shop { margin-top: clamp(3rem, 9vw, 5rem); }
+.shop.support { margin-top: clamp(1.5rem, 4vw, 2.5rem); }
 
 /* ---------- title card + verdict (the video's last two seconds) ---------- */
 

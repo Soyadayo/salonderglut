@@ -16,11 +16,12 @@ YOUTUBE = "https://www.youtube.com/channel/UCJVWJr2p7W69XMKOHQjBb0g"
 MAIL = "haustacorari@gmail.com"
 ITCH = "https://haus-tacorari.itch.io"
 REDBUBBLE = "https://www.redbubble.com/de/people/haustacorari/shop"
+KOFI = "https://ko-fi.com/haustacorari"
 LINKS = [  # footer, after YouTube
     ("X", "https://x.com/Haustacorari"),
     ("Instagram", "https://www.instagram.com/haustacorari0018/"),
     ("itch.io", ITCH),
-    ("Ko-fi", "https://ko-fi.com/haustacorari"),
+    ("Ko-fi", KOFI),
     ("Redbubble", REDBUBBLE),
 ]
 UPDATED = "2026-11-14"
@@ -35,12 +36,14 @@ UI = {
            "skip": "本文へ", "go": "このゲームを見る", "verdict": ["改善の余地、", "大いにあり"], "dev": "開発中",
            "channel_text": "制作記録は YouTube で、火・金・日に、ゲームのニュースは水・土に出しています。", "channel_button": "YouTube で制作記録を見る",
            "privacy": "プライバシーポリシー", "ai": "AI",
-           "shop_text": "Haus Tacorari のシャツを、Redbubble で売っています。", "shop_button": "Redbubble でシャツを見る"},
+           "shop_text": "Haus Tacorari のシャツを、Redbubble で売っています。", "shop_button": "Redbubble でシャツを見る",
+           "support_text": "ゲームづくりを続けるための応援を、Ko-fi で受け付けています。", "support_button": "Ko-fi で応援する"},
     "en": {"prompt": "Prompt", "nav": {"stella": "Stella Is a Wolf", "oribe": "Cats and Oribe", "tsukumogami": "Tsukumogami Board", "about": "About"},
            "skip": "Skip to content", "go": "See this game", "verdict": ["Plenty of room", "to improve"], "dev": "In development",
            "channel_text": "New devlog episodes go up on YouTube on Tuesdays, Fridays and Sundays, and game news on Wednesdays and Saturdays.",
            "channel_button": "Watch the devlog on YouTube", "privacy": "Privacy Policy", "ai": "AI",
-           "shop_text": "Haus Tacorari shirts are for sale on Redbubble.", "shop_button": "See the shirts on Redbubble"},
+           "shop_text": "Haus Tacorari shirts are for sale on Redbubble.", "shop_button": "See the shirts on Redbubble",
+           "support_text": "If you'd like to help keep these games going, you can support them on Ko-fi.", "support_button": "Support on Ko-fi"},
 }
 
 GAMES = {
@@ -146,8 +149,7 @@ ABOUT = {
         "desc": "ドイツに住みながら、Godot でひとりでゲームを作っています。日本の民話や食、器を題材にしています。",
         "body": ["ドイツに住む日本人で、個人でゲームを開発しています。エンジンはGodotです。",
                  "実家は焼き物の窯元です。美術と音楽、民謡にも親しんできました。",
-                 "題材にするのは、日本の民話や食文化、器といった、自分の根っこにあるものが多いです。",
-                 "いま開発している三つのゲームも、それぞれがこの根から伸びています。"],
+                 "題材にするのは、日本の民話や食文化、器といった、自分の根っこにあるものが多いです。"],
         "roots_title": "根っこにあるもの",
         "roots": [("民話", "tsukumogami", "tsukumogami_01_board.jpg", "古い道具は、百年たつと妖怪になる",
                    "長く使われた道具には魂が宿り、付喪神になる。そんな言い伝えを、駒を置くと音楽が鳴る盤にしました。"),
@@ -159,15 +161,14 @@ ABOUT = {
         "work": [("ひとりで作る", "企画から Godot での組み立てまで、ひとりで手を動かしています。『ステラは狼である。』の物語と曲も、自分で書いたものです。"),
                  ("作り方を隠さない", "生成 AI に何を頼み、何を自分の手でやっているかを、YouTube の制作記録で公開しています。")],
         "contact": "お仕事のご相談や取材、感想は、メールでどうぞ。",
-        "name": "Haus Tacorari", "name_sub": None, "note": "ドイツ在住のゲーム作り手",
+        "name": "Haus Tacorari", "name_sub": None, "note": None,
     },
     "en": {
         "title": "About", "line": "I live in Germany and make games on my own.",
         "desc": "A Japanese game developer in Germany, making games alone in Godot from Japanese folk tales, food and pottery.",
         "body": ["I'm a Japanese game developer based in Germany, working on my own. The engine is Godot.",
                  "My family runs a pottery kiln. Art and music have long been part of my life, and so has min'yō, Japanese folk song.",
-                 "Most of my subjects come from my own roots, in Japanese folk tales, food culture and pottery.",
-                 "The three games in development each grow out of one of these."],
+                 "Most of my subjects come from my own roots, in Japanese folk tales, food culture and pottery."],
         "roots_title": "Where the games come from",
         "roots": [("Folk tales", "tsukumogami", "tsukumogami_01_board.jpg", "Leave a tool a hundred years, and it becomes a spirit",
                    "Old stories say that things used for long enough grow souls and become tsukumogami. Here they are pieces on a board, and they play music."),
@@ -179,7 +180,7 @@ ABOUT = {
         "work": [("On my own", "From the first idea to putting it together in Godot, I do the work myself. The story and the music of Stella Is a Wolf are mine too."),
                  ("In the open", "The YouTube devlog shows what I ask generative AI to do, and what I still do by hand.")],
         "contact": "For work, press, or just to say what you thought, write to me.",
-        "name": "Haus Tacorari", "name_sub": None, "note": "A game maker based in Germany",
+        "name": "Haus Tacorari", "name_sub": None, "note": None,
     },
 }
 
@@ -279,6 +280,17 @@ def play_button(t):
 def shop(u):
     return (f'<section class="channel shop"><p>{e(u["shop_text"])}</p>'
             f'<a class="button" href="{REDBUBBLE}">{SHIRT_ICON}{e(u["shop_button"])}</a></section>')
+
+
+CUP_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">'
+            '<path d="M4 8.5h13v5.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/>'
+            '<path d="M10.5 15.5s-2.5-1.5-2.5-3a1.3 1.3 0 0 1 2.5-.5 1.3 1.3 0 0 1 2.5.5c0 1.5-2.5 3-2.5 3z" fill="currentColor" stroke="none"/></svg>')
+
+
+def support(u):
+    # 拠点はこのサイト(2026-12-02)。支援の入り口を、シャツと同じ形で置く
+    return (f'<section class="channel shop support"><p>{e(u["support_text"])}</p>'
+            f'<a class="button" href="{KOFI}">{CUP_ICON}{e(u["support_button"])}</a></section>')
 
 
 CONTRACT = """<!--
@@ -401,6 +413,7 @@ def home(lang, sizes, depth):
         if "play" in t:
             parts.append(play_button(t))
     parts.append(shop(u))
+    parts.append(support(u))
     parts.append(f'<section class="channel"><p>{e(u["channel_text"])}</p>'
                  f'<a class="button" href="{YOUTUBE}">{YT_ICON}{e(u["channel_button"])}</a></section>')
     parts.append(f'<section class="titlecard" aria-label="Salon der Glut"><img class="titlecard__mark" src="{rel(depth)}assets/mark-512.png" width="512" height="512" alt=""><p class="titlecard__name" lang="de">Salon der Glut</p>'
@@ -426,6 +439,7 @@ def game(lang, g, sizes, depth):
     parts.append(f'<section class="channel"><p>{e(u["channel_text"])}</p>'
                  f'<a class="button" href="{YOUTUBE}">{YT_ICON}{e(u["channel_button"])}</a></section>')
     parts.append(shop(u))
+    parts.append(support(u))
     parts.append(f'<section class="titlecard" aria-label="{e(t["title"])}"><p class="titlecard__name">{e(t["title"])}</p>'
                  f'<p class="titlecard__studio">Haus Tacorari</p><p class="titlecard__note">{e(t.get("status", u["dev"]))}</p></section>')
     return "\n".join(parts)
@@ -456,7 +470,7 @@ def about(lang, sizes, depth):
                  f'<a class="button" href="{YOUTUBE}">{YT_ICON}{e(u["channel_button"])}</a></section>')
     sub = f'<p class="titlecard__studio">{e(a["name_sub"])}</p>' if a["name_sub"] else ""
     parts.append(f'<section class="titlecard" aria-label="{e(a["name"])}"><p class="titlecard__name">{e(a["name"])}</p>'
-                 f'{sub}<p class="titlecard__note">{e(a["note"])}</p></section>')
+                 f'{sub}' + (f'<p class="titlecard__note">{e(a["note"])}</p>' if a["note"] else '') + '</section>')
     return "\n".join(parts)
 
 

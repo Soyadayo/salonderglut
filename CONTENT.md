@@ -14,6 +14,10 @@
 
 フッター(全ページ): `© 2026 Haus Tacorari · haustacorari@gmail.com · YouTube · X · Instagram · itch.io · Ko-fi · Redbubble`
 
+応援の段(ホームと各作品のページ、シャツの段の下。2026-12-02 追加、サイトが拠点になったため):
+- ゲームづくりを続けるための応援を、Ko-fi で受け付けています。 [Ko-fi で応援する]
+- If you'd like to help keep these games going, you can support them on Ko-fi. [Support on Ko-fi]
+
 ---
 
 ## 1. ホーム / Home
@@ -215,7 +219,7 @@ haustacorari@gmail.com
 実家は焼き物の窯元です。美術と音楽、民謡にも親しんできました。
 題材にするのは、日本の民話や食文化、器といった、自分の根っこにあるものが多いです。
 (ここまで本人が決めた文。変えない。2026-12-02)
-いま開発している三つのゲームも、それぞれがこの根から伸びています。
+(「いま開発している三つのゲームも、それぞれがこの根から伸びています。」は本人の指示で削除。ページ下の「ドイツ在住のゲーム作り手」も削除。2026-12-02)
 
 **根っこにあるもの**
 
@@ -237,7 +241,6 @@ haustacorari@gmail.com
 I'm a Japanese game developer based in Germany, working on my own. The engine is Godot.
 My family runs a pottery kiln. Art and music have long been part of my life, and so has min'yō, Japanese folk song.
 Most of my subjects come from my own roots, in Japanese folk tales, food culture and pottery.
-The three games in development each grow out of one of these.
 
 **Where the games come from**
 
