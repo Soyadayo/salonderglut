@@ -9,7 +9,8 @@
 2. ステラは狼である。 / Stella Is a Wolf
 3. 猫と織部 / Neko to Oribe
 4. 付喪神の盤 / Tsukumogami Board
-5. プライバシーポリシー / Privacy Policy
+5. 作り手 / About(`about/`)
+6. プライバシーポリシー / Privacy Policy
 
 フッター(全ページ): `© 2026 Haus Tacorari · haustacorari@gmail.com · YouTube · X · Instagram · itch.io · Ko-fi · Redbubble`
 
@@ -196,3 +197,55 @@ Because the tool uses the YouTube API Services, the YouTube Terms of Service (ht
 
 **Contact**
 haustacorari@gmail.com
+
+---
+
+## 作り手 / About(下書き、2026-12-02)
+
+> 名前は載せない(本人の判断、2026-12-02。Impressum だけは法律上必要なので残す)。
+> 本人の説明(日本人、ドイツ在住、ひとりで開発、Godot、題材は民話・食文化・器)から Claude が書いた下書き。未承認。正は `build.py` の `ABOUT`。
+
+画像: `tsukumogami_01_board.jpg`(民話)、`stella_02_burning-village.jpg`(食)、`oribe_03_stack.jpg`(器)
+
+### 日本語
+
+> ドイツに住んで、ひとりでゲームを作っている。
+
+ドイツに住む日本人で、個人でゲームを開発しています。エンジンはGodotです。
+題材にするのは、日本の民話や食文化、器といった、自分の根っこにあるものが多いです。
+(ここまで本人が決めた文。変えない。2026-12-02)
+いま開発している三つのゲームも、それぞれがこの根から伸びています。
+
+**根っこにあるもの**
+
+- **民話** 古い道具は、百年たつと妖怪になる。長く使われた道具には魂が宿り、付喪神になる。そんな言い伝えを、駒を置くと音楽が鳴る盤にしました。→ 付喪神の盤
+- **食** 食べたものが、体になる。狼の母ステラは、狩った獣を食べ、その獣の姿を継いだ子を産みます。食べることが、そのまま群れの形を決めていきます。→ ステラは狼である。
+- **器** 歪みを、美しいとする。織部焼は、ゆがんだ形をよしとする器です。窯場に残った器を積んで崩すと、その崩れ方から猫が生まれます。→ 猫と織部
+
+**作り方**
+
+- **ひとりで作る** 企画から Godot での組み立てまで、ひとりで手を動かしています。『ステラは狼である。』の物語と曲も、自分で書いたものです。
+- **作り方を隠さない** 生成 AI に何を頼み、何を自分の手でやっているかを、YouTube の制作記録で公開しています。
+
+お仕事のご相談や取材、感想は、メールでどうぞ。
+
+### English
+
+> I live in Germany and make games on my own.
+
+I'm a Japanese game developer based in Germany, working on my own. The engine is Godot.
+Most of my subjects come from my own roots, in Japanese folk tales, food culture and pottery.
+The three games in development each grow out of one of these.
+
+**Where the games come from**
+
+- **Folk tales** Leave a tool a hundred years, and it becomes a spirit. Old stories say that things used for long enough grow souls and become tsukumogami. Here they are pieces on a board, and they play music.
+- **Food** What you eat becomes you. Stella, a wolf mother, eats what she hunts and bears children shaped by it. What she eats decides what her pack becomes.
+- **Pottery** Crooked on purpose. Oribe ware treats warped shapes as beautiful. Stack the bowls left in the kiln yard until they fall, and a cat is born from the way they break.
+
+**How I work**
+
+- **On my own** From the first idea to putting it together in Godot, I do the work myself. The story and the music of Stella Is a Wolf are mine too.
+- **In the open** The YouTube devlog shows what I ask generative AI to do, and what I still do by hand.
+
+For work, press, or just to say what you thought, write to me.

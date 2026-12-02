@@ -26,17 +26,17 @@ LINKS = [  # footer, after YouTube
 UPDATED = "2026-11-14"
 e = html.escape
 
-PAGES = ["home", "stella", "oribe", "tsukumogami", "privacy", "impressum"]
-PATH = {"home": "", "stella": "stella/", "oribe": "oribe/", "tsukumogami": "tsukumogami/", "privacy": "privacy/",
-        "impressum": "impressum/"}
+PAGES = ["home", "stella", "oribe", "tsukumogami", "about", "privacy", "impressum"]
+PATH = {"home": "", "stella": "stella/", "oribe": "oribe/", "tsukumogami": "tsukumogami/", "about": "about/",
+        "privacy": "privacy/", "impressum": "impressum/"}
 
 UI = {
-    "ja": {"prompt": "プロンプト", "nav": {"stella": "ステラは狼である。", "oribe": "猫と織部", "tsukumogami": "付喪神の盤"},
+    "ja": {"prompt": "プロンプト", "nav": {"stella": "ステラは狼である。", "oribe": "猫と織部", "tsukumogami": "付喪神の盤", "about": "作り手"},
            "skip": "本文へ", "go": "このゲームを見る", "verdict": ["改善の余地、", "大いにあり"], "dev": "開発中",
            "channel_text": "制作記録は YouTube で、火・金・日に出しています。", "channel_button": "YouTube で制作記録を見る",
            "privacy": "プライバシーポリシー", "ai": "AI",
            "shop_text": "Haus Tacorari のシャツを、Redbubble で売っています。", "shop_button": "Redbubble でシャツを見る"},
-    "en": {"prompt": "Prompt", "nav": {"stella": "Stella Is a Wolf", "oribe": "Neko to Oribe", "tsukumogami": "Tsukumogami Board"},
+    "en": {"prompt": "Prompt", "nav": {"stella": "Stella Is a Wolf", "oribe": "Neko to Oribe", "tsukumogami": "Tsukumogami Board", "about": "About"},
            "skip": "Skip to content", "go": "See this game", "verdict": ["Plenty of room", "to improve"], "dev": "In development",
            "channel_text": "New devlog episodes go up on YouTube on Tuesdays, Fridays and Sundays.",
            "channel_button": "Watch the devlog on YouTube", "privacy": "Privacy Policy", "ai": "AI",
@@ -138,6 +138,49 @@ HOME = {
            "reply": "All three are in development. We film how they get made: the prompts we give the AI, and the parts we still do by hand."},
 }
 
+ABOUT_UPDATED = "2026-12-02"
+# The maker's page (about/). The first two Japanese paragraphs are the user's own words: do not edit them. Draft copy written 2026-12-02 from the user's own description; see CONTENT.md.
+ABOUT = {
+    "ja": {
+        "title": "作り手", "line": "ドイツに住んで、ひとりでゲームを作っている。",
+        "desc": "ドイツに住みながら、Godot でひとりでゲームを作っています。日本の民話や食、器を題材にしています。",
+        "body": ["ドイツに住む日本人で、個人でゲームを開発しています。エンジンはGodotです。",
+                 "題材にするのは、日本の民話や食文化、器といった、自分の根っこにあるものが多いです。",
+                 "いま開発している三つのゲームも、それぞれがこの根から伸びています。"],
+        "roots_title": "根っこにあるもの",
+        "roots": [("民話", "tsukumogami", "tsukumogami_01_board.jpg", "古い道具は、百年たつと妖怪になる",
+                   "長く使われた道具には魂が宿り、付喪神になる。そんな言い伝えを、駒を置くと音楽が鳴る盤にしました。"),
+                  ("食", "stella", "stella_02_burning-village.jpg", "食べたものが、体になる",
+                   "狼の母ステラは、狩った獣を食べ、その獣の姿を継いだ子を産みます。食べることが、そのまま群れの形を決めていきます。"),
+                  ("器", "oribe", "oribe_03_stack.jpg", "歪みを、美しいとする",
+                   "織部焼は、ゆがんだ形をよしとする器です。窯場に残った器を積んで崩すと、その崩れ方から猫が生まれます。")],
+        "work_title": "作り方",
+        "work": [("ひとりで作る", "企画から Godot での組み立てまで、ひとりで手を動かしています。『ステラは狼である。』の物語と曲も、自分で書いたものです。"),
+                 ("作り方を隠さない", "生成 AI に何を頼み、何を自分の手でやっているかを、YouTube の制作記録で公開しています。")],
+        "contact": "お仕事のご相談や取材、感想は、メールでどうぞ。",
+        "name": "Haus Tacorari", "name_sub": None, "note": "ドイツ在住のゲーム作り手",
+    },
+    "en": {
+        "title": "About", "line": "I live in Germany and make games on my own.",
+        "desc": "A Japanese game developer in Germany, making games alone in Godot from Japanese folk tales, food and pottery.",
+        "body": ["I'm a Japanese game developer based in Germany, working on my own. The engine is Godot.",
+                 "Most of my subjects come from my own roots, in Japanese folk tales, food culture and pottery.",
+                 "The three games in development each grow out of one of these."],
+        "roots_title": "Where the games come from",
+        "roots": [("Folk tales", "tsukumogami", "tsukumogami_01_board.jpg", "Leave a tool a hundred years, and it becomes a spirit",
+                   "Old stories say that things used for long enough grow souls and become tsukumogami. Here they are pieces on a board, and they play music."),
+                  ("Food", "stella", "stella_02_burning-village.jpg", "What you eat becomes you",
+                   "Stella, a wolf mother, eats what she hunts and bears children shaped by it. What she eats decides what her pack becomes."),
+                  ("Pottery", "oribe", "oribe_03_stack.jpg", "Crooked on purpose",
+                   "Oribe ware treats warped shapes as beautiful. Stack the bowls left in the kiln yard until they fall, and a cat is born from the way they break.")],
+        "work_title": "How I work",
+        "work": [("On my own", "From the first idea to putting it together in Godot, I do the work myself. The story and the music of Stella Is a Wolf are mine too."),
+                 ("In the open", "The YouTube devlog shows what I ask generative AI to do, and what I still do by hand.")],
+        "contact": "For work, press, or just to say what you thought, write to me.",
+        "name": "Haus Tacorari", "name_sub": None, "note": "A game maker based in Germany",
+    },
+}
+
 ADDRESS_HTML = "Soya Arakawa<br>Salon der Glut<br>c/o Block Services<br>Stuttgarter Str. 106<br>70736 Fellbach<br>Deutschland"
 MAIL_LINK = '<a href="mailto:haustacorari@gmail.com">haustacorari@gmail.com</a>'
 GITHUB_PRIVACY = "https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement"
@@ -220,6 +263,8 @@ YT_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="curr
            '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg>')
 
 PLAY_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>')
+MAIL_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">'
+             '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 7 8.2 6.2L20.2 7"/></svg>')
 SHIRT_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">'
               '<path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.5 1.6-1.9 2.5-3.5 2.5s-3-.9-3.5-2.5z"/></svg>')
 
@@ -289,7 +334,7 @@ def shell(lang, page, depth, title, desc, body):
     u = UI[lang]
     other = "en" if lang == "ja" else "ja"
     nav = "".join(f'<a href="{href(lang, p, depth)}"{" aria-current=\"page\"" if p == page else ""}>{e(u["nav"][p])}</a>'
-                  for p in ("stella", "oribe", "tsukumogami"))
+                  for p in ("stella", "oribe", "tsukumogami", "about"))
     if lang == "ja":
         langs = f'<span lang="ja">JA</span><a href="{href("en", page, depth)}" lang="en" hreflang="en">EN</a>'
     else:
@@ -315,7 +360,7 @@ def shell(lang, page, depth, title, desc, body):
 <a class="skip" href="#main">{u["skip"]}</a>
 <header class="bar">
 <a class="bar__home" href="{href(lang, "home", depth)}"><img src="{rel(depth)}assets/mark-192.png" width="40" height="40" alt=""><span class="bar__name">Salon der Glut</span></a>
-<nav aria-label="Games">{nav}<span class="lang">{langs}</span></nav>
+<nav aria-label="Site">{nav}<span class="lang">{langs}</span></nav>
 </header>
 <main id="main">
 {body}
@@ -383,6 +428,35 @@ def game(lang, g, sizes, depth):
     return "\n".join(parts)
 
 
+def about(lang, sizes, depth):
+    u = UI[lang]
+    a = ABOUT[lang]
+    parts = [prompt(lang, a["line"], date=ABOUT_UPDATED),
+             '<div class="copy copy--lead">' + "".join(f"<p>{e(p)}</p>" for p in a["body"]) + "</div>",
+             f'<h2 class="section-title">{e(a["roots_title"])}</h2>']
+    for i, (word, g, pic, cap, text) in enumerate(a["roots"]):
+        G = GAMES[g]
+        t = G[lang]
+        pix = " pixel" if G["pixel"] and pic != "oribe_03_stack.jpg" else ""
+        parts.append(
+            f'<article class="root"><h3 class="root__word">{e(word)}</h3><div class="root__body">'
+            f'<figure class="shot{pix}">{img(sizes, depth, pic, t["grid_captions"][0] if pic == G["grid"][0] else t["caption"], lazy=i > 0)}'
+            f'<figcaption>{e(cap)}</figcaption></figure>'
+            f'<p class="root__text">{e(text)}</p>'
+            f'<a class="root__go" href="{href(lang, g, depth)}">{e(t["title"])} &rarr;</a></div></article>')
+    parts.append(f'<h2 class="section-title">{e(a["work_title"])}</h2>'
+                 '<div class="copy"><ul class="points">'
+                 + "".join(f"<li><strong>{e(x)}</strong>{e(y)}</li>" for x, y in a["work"]) + "</ul></div>")
+    parts.append(f'<section class="channel"><p>{e(a["contact"])}</p>'
+                 f'<a class="button" href="mailto:{MAIL}">{MAIL_ICON}{MAIL}</a></section>')
+    parts.append(f'<section class="channel"><p>{e(u["channel_text"])}</p>'
+                 f'<a class="button" href="{YOUTUBE}">{YT_ICON}{e(u["channel_button"])}</a></section>')
+    sub = f'<p class="titlecard__studio">{e(a["name_sub"])}</p>' if a["name_sub"] else ""
+    parts.append(f'<section class="titlecard" aria-label="{e(a["name"])}"><p class="titlecard__name">{e(a["name"])}</p>'
+                 f'{sub}<p class="titlecard__note">{e(a["note"])}</p></section>')
+    return "\n".join(parts)
+
+
 def privacy(lang):
     title = UI[lang]["privacy"]
     return prompt(lang, title) + f'<div class="legal">{PRIVACY[lang]}</div>'
@@ -402,6 +476,9 @@ def main():
                 title, desc, body = HOME[lang]["title"], HOME[lang]["reply"], home(lang, sizes, depth)
             elif page == "impressum":
                 title, desc, body = "Impressum", "Impressum | Salon der Glut", impressum(lang)
+            elif page == "about":
+                a = ABOUT[lang]
+                title, desc, body = a["title"], a["desc"], about(lang, sizes, depth)
             elif page == "privacy":
                 title, desc, body = UI[lang]["privacy"], UI[lang]["privacy"] + " | Salon der Glut", privacy(lang)
             else:
