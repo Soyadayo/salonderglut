@@ -41,8 +41,8 @@
 
 **Haus Tacorari**
 
-We make games. Three are in development right now.
-We also film how they get made. The YouTube channel shows the prompts we give the AI, what changed on screen, and which parts we still do by hand.
+I make games. Three are in development right now.
+I also film how they get made. The YouTube channel shows the prompts I give the AI, what changed on screen, and which parts I still do by hand.
 
 - **Stella Is a Wolf** A tactics game about a wolf mother who eats what she hunts and gives birth to children shaped by it.
 - **Cats and Oribe** Stack pottery until it falls, and a cat is born from the wreck. A short game for YouTube Playables.
@@ -80,7 +80,7 @@ Stella is a wolf mother driven out of a human village. She keeps her pack alive 
 
 - **What she eats, her children become** Eat a bear and the pup grows a bear's coat. Eat a turtle and it is born with a shell.
 - **If the mother falls, the pack is finished** Send a child ahead, or stand in front yourself. You decide every turn.
-- **The story and the music are ours** The author writes the story text and composed the soundtrack. Some ground textures and models started as AI output; episode 6 of the devlog lists exactly which.
+- **The story and the music are mine** I write the story text and composed the soundtrack. Some ground textures and models started as AI output; episode 6 of the devlog lists exactly which.
 
 ---
 
@@ -158,17 +158,17 @@ On the melody rows, pitch is how high a piece floats. Turn the board on its side
 
 最終更新: 2026年11月14日
 
-Haus Tacorari(以下「私たち」)は、このサイトと、私たちが自分たちの YouTube チャンネルの運営に使う道具での情報の扱いを、次のとおり定めます。
+Haus Tacorari の運営者(以下「私」)は、このサイトと、私が自分の YouTube チャンネルの運営に使う道具での情報の扱いを、次のとおり定めます。
 
 **このサイトについて**
-このサイトは Google サイトで公開しています。私たち自身はアクセス解析を入れておらず、訪問者の個人情報を集めていません。Google がサイトの提供のために記録する情報は、Google のプライバシーポリシーに従って扱われます。
+このサイトは Google サイトで公開しています。私自身はアクセス解析を入れておらず、訪問者の個人情報を集めていません。Google がサイトの提供のために記録する情報は、Google のプライバシーポリシーに従って扱われます。
 
 **YouTube の投稿道具について**
-私たちは、YouTube API サービスを使って、制作記録の動画を自分たちのチャンネル(Haus Tacorari)に上げ、公開日時を予約する道具を使っています。この道具は次のとおり動きます。
+私は、YouTube API サービスを使って、制作記録の動画を自分のチャンネル(Haus Tacorari)に上げ、公開日時を予約する道具を使っています。この道具は次のとおり動きます。
 
-- 使う人は、私たち自身だけです。ほかの人のアカウントにはつながりません。
+- 使う人は、私自身だけです。ほかの人のアカウントにはつながりません。
 - 読み書きするのは、Haus Tacorari のチャンネルの情報(動画のアップロード、タイトル、説明、公開日時、サムネイル)と、チャンネル名の確認だけです。
-- ログインの情報(アクセストークン)は、私たちの作業用のコンピューターの中だけに保存し、外部に送ったり共有したりしません。
+- ログインの情報(アクセストークン)は、私の作業用のコンピューターの中だけに保存し、外部に送ったり共有したりしません。
 - 取得した情報を、広告、販売、第三者への提供に使いません。
 - アクセスの許可は、Google アカウントのセキュリティ設定(https://myaccount.google.com/permissions)からいつでも取り消せます。
 
@@ -183,18 +183,18 @@ haustacorari@gmail.com
 
 Last updated: 14 November 2026
 
-This page explains how Haus Tacorari ("we") handles information on this website and in the tool we use to run our own YouTube channel.
+This page explains how I, the person behind Haus Tacorari, handle information on this website and in the tool I use to run my own YouTube channel.
 
 **This website**
-The site is hosted on Google Sites. We have not added any analytics, and we do not collect personal data from visitors. Anything Google records to serve the site is covered by Google's Privacy Policy.
+The site is hosted on Google Sites. I have not added any analytics, and I do not collect personal data from visitors. Anything Google records to serve the site is covered by Google's Privacy Policy.
 
-**Our YouTube publishing tool**
-We use the YouTube API Services in a small tool that uploads our devlog videos to our own channel, Haus Tacorari, and schedules when they go public.
+**My YouTube publishing tool**
+I use the YouTube API Services in a small tool that uploads my devlog videos to my own channel, Haus Tacorari, and schedules when they go public.
 
-- We are its only users. It does not connect to anyone else's account.
+- I am its only user. It does not connect to anyone else's account.
 - It reads and writes data for the Haus Tacorari channel only: video uploads, titles, descriptions, publish times and thumbnails, plus a check of the channel name.
-- The sign-in token stays on our own work computer. We do not send it anywhere or share it.
-- We do not use any of this data for advertising, sell it, or pass it to third parties.
+- The sign-in token stays on my own work computer. I do not send it anywhere or share it.
+- I do not use any of this data for advertising, sell it, or pass it to third parties.
 - Access can be revoked at any time at https://myaccount.google.com/permissions.
 
 Because the tool uses the YouTube API Services, the YouTube Terms of Service (https://www.youtube.com/t/terms) and the Google Privacy Policy (https://policies.google.com/privacy) also apply.

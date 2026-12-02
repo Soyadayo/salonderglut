@@ -71,7 +71,7 @@ GAMES = {
             "body": ["Stella is a wolf mother driven out of a human village. She keeps her pack alive by hunting, and every animal she eats leaves its mark on the next child she bears. She fights people. She never kills them."],
             "points": [("What she eats, her children become", "Eat a bear and the pup grows a bear's coat. Eat a turtle and it is born with a shell."),
                        ("If the mother falls, the pack is finished", "Send a child ahead, or stand in front yourself. You decide every turn."),
-                       ("The story and the music are ours", "The author writes the story text and composed the soundtrack. Some ground textures and models started as AI output; episode 6 of the devlog lists exactly which.")],
+                       ("The story and the music are mine", "I write the story text and composed the soundtrack. Some ground textures and models started as AI output; episode 6 of the devlog lists exactly which.")],
         },
     },
     "oribe": {
@@ -137,8 +137,8 @@ GAMES = {
 HOME = {
     "ja": {"title": "Salon der Glut", "line": "ゲームを三つ、作っている。",
            "reply": "三つとも開発中です。AI にどう頼み、何を自分の手でやっているかを、YouTube で記録しています。"},
-    "en": {"title": "Salon der Glut", "line": "We are making three games.",
-           "reply": "All three are in development. We film how they get made: the prompts we give the AI, and the parts we still do by hand."},
+    "en": {"title": "Salon der Glut", "line": "I am making three games.",
+           "reply": "All three are in development. I film how they get made: the prompts I give the AI, and the parts I still do by hand."},
 }
 
 ABOUT_UPDATED = "2026-12-02"
@@ -190,47 +190,47 @@ GITHUB_PRIVACY = "https://docs.github.com/site-policy/privacy-policies/github-ge
 
 PRIVACY = {
     "ja": f"""<p class="updated">最終更新: 2026年11月14日</p>
-<p>このページでは、Salon der Glut(以下「私たち」)が、このサイトと、自分たちの YouTube チャンネルの運営に使う道具で、個人に関する情報をどう扱うかを説明します。EU 一般データ保護規則(GDPR)に基づく説明です。</p>
+<p>このページでは、Salon der Glut の運営者(以下「私」)が、このサイトと、自分の YouTube チャンネルの運営に使う道具で、個人に関する情報をどう扱うかを説明します。EU 一般データ保護規則(GDPR)に基づく説明です。</p>
 <h2>責任者</h2>
 <p>{ADDRESS_HTML}<br>メール: {MAIL_LINK}</p>
 <h2>このサイトの配信(GitHub Pages)</h2>
-<p>このサイトは、GitHub, Inc.(88 Colton Street, San Francisco, CA 94107, USA)の GitHub Pages で配信しています。ページを開くと、GitHub は配信と安全のために、IP アドレス、日時、開いたページ、ブラウザの種類などのアクセス記録を処理します。この処理は、サイトを安定して安全に届けるという私たちの正当な利益に基づきます(GDPR 第6条第1項 f)。情報は米国で処理されることがあります。詳しくは <a href="{GITHUB_PRIVACY}">GitHub のプライバシーに関する声明</a>をご覧ください。</p>
-<p>私たち自身は、アクセス解析、Cookie、外部のフォントや追跡の仕組みを使っていません。ページは外部のサーバーから何も読み込みません。</p>
+<p>このサイトは、GitHub, Inc.(88 Colton Street, San Francisco, CA 94107, USA)の GitHub Pages で配信しています。ページを開くと、GitHub は配信と安全のために、IP アドレス、日時、開いたページ、ブラウザの種類などのアクセス記録を処理します。この処理は、サイトを安定して安全に届けるという私の正当な利益に基づきます(GDPR 第6条第1項 f)。情報は米国で処理されることがあります。詳しくは <a href="{GITHUB_PRIVACY}">GitHub のプライバシーに関する声明</a>をご覧ください。</p>
+<p>私自身は、アクセス解析、Cookie、外部のフォントや追跡の仕組みを使っていません。ページは外部のサーバーから何も読み込みません。</p>
 <h2>メールでのお問い合わせ</h2>
 <p>メールをいただいた場合、返信のためだけに、お名前、メールアドレス、本文を使います(GDPR 第6条第1項 b または f)。用件が済み、保存の義務がなくなれば削除します。</p>
 <h2>YouTube の投稿道具</h2>
-<p>私たちは、YouTube API サービスを使って、制作記録の動画を自分たちのチャンネル(Haus Tacorari)に上げ、公開日時を予約する道具を使っています。</p>
+<p>私は、YouTube API サービスを使って、制作記録の動画を自分のチャンネル(Haus Tacorari)に上げ、公開日時を予約する道具を使っています。</p>
 <ul>
-<li>使う人は、私たち自身だけです。ほかの人のアカウントにはつながりません。</li>
+<li>使う人は、私自身だけです。ほかの人のアカウントにはつながりません。</li>
 <li>読み書きするのは、Haus Tacorari のチャンネルの情報(動画のアップロード、タイトル、説明、公開日時、サムネイル)と、チャンネル名の確認だけです。</li>
-<li>ログインの情報(アクセストークン)は、私たちの作業用のコンピューターの中だけに保存し、外部に送ったり共有したりしません。</li>
+<li>ログインの情報(アクセストークン)は、私の作業用のコンピューターの中だけに保存し、外部に送ったり共有したりしません。</li>
 <li>取得した情報を、広告、販売、第三者への提供に使いません。</li>
 <li>アクセスの許可は、<a href="https://myaccount.google.com/permissions">Google アカウントのセキュリティ設定</a>からいつでも取り消せます。</li>
 </ul>
 <p>この道具には、<a href="https://www.youtube.com/t/terms">YouTube の利用規約</a>と <a href="https://policies.google.com/privacy">Google のプライバシーポリシー</a>も適用されます。</p>
 <h2>あなたの権利</h2>
-<p>あなたには、自分に関する情報について、開示(第15条)、訂正(第16条)、削除(第17条)、処理の制限(第18条)、データポータビリティ(第20条)、異議(第21条)を求める権利があります。ご連絡は上のメールアドレスへどうぞ。監督機関に苦情を申し立てることもできます。私たちの所在地の監督機関は、バーデン=ヴュルテンベルク州のデータ保護・情報自由委員(LfDI Baden-Württemberg)です。</p>""",
+<p>あなたには、自分に関する情報について、開示(第15条)、訂正(第16条)、削除(第17条)、処理の制限(第18条)、データポータビリティ(第20条)、異議(第21条)を求める権利があります。ご連絡は上のメールアドレスへどうぞ。監督機関に苦情を申し立てることもできます。私の所在地の監督機関は、バーデン=ヴュルテンベルク州のデータ保護・情報自由委員(LfDI Baden-Württemberg)です。</p>""",
     "en": f"""<p class="updated">Last updated: 14 November 2026</p>
-<p>This page explains how Salon der Glut ("we") handles personal data on this website and in the tool we use to run our own YouTube channel, as required by the EU General Data Protection Regulation (GDPR).</p>
+<p>This page explains how I, the person behind Salon der Glut, handle personal data on this website and in the tool I use to run my own YouTube channel, as required by the EU General Data Protection Regulation (GDPR).</p>
 <h2>Controller</h2>
 <p>{ADDRESS_HTML}<br>Email: {MAIL_LINK}</p>
 <h2>Hosting (GitHub Pages)</h2>
-<p>The site is served by GitHub Pages, run by GitHub, Inc., 88 Colton Street, San Francisco, CA 94107, USA. When you open a page, GitHub processes access data such as your IP address, the time, the page requested and your browser type, to deliver the site and keep it secure. The legal basis is our legitimate interest in a stable, secure website (Art. 6(1)(f) GDPR). This data may be processed in the United States. See the <a href="{GITHUB_PRIVACY}">GitHub General Privacy Statement</a>.</p>
-<p>We use no analytics, no cookies, and no external fonts or trackers. The pages load nothing from third-party servers.</p>
+<p>The site is served by GitHub Pages, run by GitHub, Inc., 88 Colton Street, San Francisco, CA 94107, USA. When you open a page, GitHub processes access data such as your IP address, the time, the page requested and your browser type, to deliver the site and keep it secure. The legal basis is my legitimate interest in a stable, secure website (Art. 6(1)(f) GDPR). This data may be processed in the United States. See the <a href="{GITHUB_PRIVACY}">GitHub General Privacy Statement</a>.</p>
+<p>I use no analytics, no cookies, and no external fonts or trackers. The pages load nothing from third-party servers.</p>
 <h2>Email</h2>
-<p>If you write to us, we use your name, email address and message only to reply (Art. 6(1)(b) or (f) GDPR). We delete them once the matter is settled and no retention duty applies.</p>
-<h2>Our YouTube publishing tool</h2>
-<p>We use the YouTube API Services in a small tool that uploads our devlog videos to our own channel, Haus Tacorari, and schedules when they go public.</p>
+<p>If you write to me, I use your name, email address and message only to reply (Art. 6(1)(b) or (f) GDPR). I delete them once the matter is settled and no retention duty applies.</p>
+<h2>My YouTube publishing tool</h2>
+<p>I use the YouTube API Services in a small tool that uploads my devlog videos to my own channel, Haus Tacorari, and schedules when they go public.</p>
 <ul>
-<li>We are its only users. It does not connect to anyone else's account.</li>
+<li>I am its only user. It does not connect to anyone else's account.</li>
 <li>It reads and writes data for the Haus Tacorari channel only: video uploads, titles, descriptions, publish times and thumbnails, plus a check of the channel name.</li>
-<li>The sign-in token stays on our own work computer. We do not send it anywhere or share it.</li>
-<li>We do not use any of this data for advertising, sell it, or pass it to third parties.</li>
+<li>The sign-in token stays on my own work computer. I do not send it anywhere or share it.</li>
+<li>I do not use any of this data for advertising, sell it, or pass it to third parties.</li>
 <li>Access can be revoked at any time in your <a href="https://myaccount.google.com/permissions">Google Account security settings</a>.</li>
 </ul>
 <p>The <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> also apply to this tool.</p>
 <h2>Your rights</h2>
-<p>You have the right of access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and objection (Art. 21). Write to the address above. You may also lodge a complaint with a supervisory authority. Ours is the State Commissioner for Data Protection and Freedom of Information of Baden-Württemberg (LfDI Baden-Württemberg).</p>""",
+<p>You have the right of access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and objection (Art. 21). Write to the address above. You may also lodge a complaint with a supervisory authority. Mine is the State Commissioner for Data Protection and Freedom of Information of Baden-Württemberg (LfDI Baden-Württemberg).</p>""",
 }
 
 IMPRESSUM_DE = f"""<h2 lang="de">Impressum</h2>
@@ -239,7 +239,7 @@ IMPRESSUM_DE = f"""<h2 lang="de">Impressum</h2>
 <p><strong>Kontakt</strong><br>E-Mail: {MAIL_LINK}</p>
 <p><strong>Umsatzsteuer</strong><br>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).</p>
 <p><strong>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</strong><br>Soya Arakawa, Anschrift wie oben.</p>
-<p><strong>Verbraucherstreitbeilegung</strong><br>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+<p><strong>Verbraucherstreitbeilegung</strong><br>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
 </div>"""
 
 IMPRESSUM = {
@@ -258,7 +258,7 @@ IMPRESSUM = {
 <p><strong>Contact</strong><br>Email: {MAIL_LINK}</p>
 <p><strong>VAT</strong><br>No VAT is charged under § 19 UStG (small business scheme).</p>
 <p><strong>Responsible for content under § 18(2) MStV</strong><br>Soya Arakawa, address as above.</p>
-<p><strong>Consumer dispute resolution</strong><br>We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.</p>""",
+<p><strong>Consumer dispute resolution</strong><br>I am neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.</p>""",
 }
 
 
