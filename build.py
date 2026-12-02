@@ -33,12 +33,12 @@ PATH = {"home": "", "stella": "stella/", "oribe": "oribe/", "tsukumogami": "tsuk
 UI = {
     "ja": {"prompt": "プロンプト", "nav": {"stella": "ステラは狼である。", "oribe": "猫と織部", "tsukumogami": "付喪神の盤", "about": "作り手"},
            "skip": "本文へ", "go": "このゲームを見る", "verdict": ["改善の余地、", "大いにあり"], "dev": "開発中",
-           "channel_text": "制作記録は YouTube で、火・金・日に出しています。", "channel_button": "YouTube で制作記録を見る",
+           "channel_text": "制作記録は YouTube で、火・金・日に、ゲームのニュースは水・土に出しています。", "channel_button": "YouTube で制作記録を見る",
            "privacy": "プライバシーポリシー", "ai": "AI",
            "shop_text": "Haus Tacorari のシャツを、Redbubble で売っています。", "shop_button": "Redbubble でシャツを見る"},
-    "en": {"prompt": "Prompt", "nav": {"stella": "Stella Is a Wolf", "oribe": "Neko to Oribe", "tsukumogami": "Tsukumogami Board", "about": "About"},
+    "en": {"prompt": "Prompt", "nav": {"stella": "Stella Is a Wolf", "oribe": "Cats and Oribe", "tsukumogami": "Tsukumogami Board", "about": "About"},
            "skip": "Skip to content", "go": "See this game", "verdict": ["Plenty of room", "to improve"], "dev": "In development",
-           "channel_text": "New devlog episodes go up on YouTube on Tuesdays, Fridays and Sundays.",
+           "channel_text": "New devlog episodes go up on YouTube on Tuesdays, Fridays and Sundays, and game news on Wednesdays and Saturdays.",
            "channel_button": "Watch the devlog on YouTube", "privacy": "Privacy Policy", "ai": "AI",
            "shop_text": "Haus Tacorari shirts are for sale on Redbubble.", "shop_button": "See the shirts on Redbubble"},
 }
@@ -77,7 +77,7 @@ GAMES = {
         "grid": ["oribe_03_stack.jpg", "oribe_02_battle.jpg", "oribe_04_map.jpg"],
         "ja": {
             "title": "猫と織部", "kind": "itch.io で公開中。YouTube Playables 向けにも開発中", "line": "器を積んで、崩す。",
-            "status": "itch.io で公開中", "play": "itch.io で遊ぶ",
+            "status": "itch.io で公開中", "play": "itch.io で遊ぶ", "play_url": ITCH + "/cats-and-oribe",
             "caption": "ある日、遊戯の神の声が響き、世界は石になった。",
             "where": "YouTube Playables",
             "home_caption": "器を積んで崩すと、猫が生まれる。",
@@ -88,8 +88,8 @@ GAMES = {
                        ("歪みを美しいとする", "灰色の世界に最初に戻ってくる色は、織部の緑。")],
         },
         "en": {
-            "title": "Neko to Oribe", "kind": "Out now on itch.io. Also in development for YouTube Playables", "line": "Stack the bowls. Let them fall.",
-            "status": "Out now on itch.io", "play": "Play on itch.io",
+            "title": "Cats and Oribe", "kind": "Out now on itch.io. Also in development for YouTube Playables", "line": "Stack the bowls. Let them fall.",
+            "status": "Out now on itch.io", "play": "Play on itch.io", "play_url": ITCH + "/cats-and-oribe",
             "caption": "One day the god of games spoke, and the world turned to stone.",
             "where": "YouTube Playables",
             "home_caption": "Stack pottery until it falls, and a cat is born from the wreck.",
@@ -272,7 +272,8 @@ SHIRT_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="c
 
 
 def play_button(t):
-    return f'<p class="play"><a class="button button--solid" href="{ITCH}">{PLAY_ICON}{e(t["play"])}</a></p>'
+    # 遊べるゲームは、itch.io のプロフィールではなくそのゲームのページへ(1クリック減らす)
+    return f'<p class="play"><a class="button button--solid" href="{t.get("play_url", ITCH)}">{PLAY_ICON}{e(t["play"])}</a></p>'
 
 
 def shop(u):

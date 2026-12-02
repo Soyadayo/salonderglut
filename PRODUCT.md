@@ -26,16 +26,16 @@ Haus Tacorari films how its games are made, prompt by prompt, and says plainly w
 
 ## Operating Context
 
-- New devlog episodes appear on YouTube on Tuesdays and Fridays (Stella), Sundays (Neko to Oribe), and Wednesdays (game news).
+- New devlog episodes appear on YouTube on Tuesdays (Stella), Fridays (the maker's dev diary), Sundays (Cats and Oribe), and Wednesdays and Saturdays (game news). YouTube is Japanese only; English versions go to X.
 - The site is maintained by one person, sometimes with Claude. Pages must be easy to edit by hand.
 
 ## Capabilities and Constraints
 
 - Two languages, Japanese and English, on separate pages with a JA/EN switch. Japanese is primary.
-- Pages: home, Stella Is a Wolf (`stella`), Neko to Oribe (`oribe`), Tsukumogami Board (`tsukumogami`), the maker's page (`about`, 作り手), privacy policy (`privacy`).
+- Pages: home, Stella Is a Wolf (`stella`), Cats and Oribe (`oribe`), Tsukumogami Board (`tsukumogami`), the maker's page (`about`, 作り手), privacy policy (`privacy`).
 - English game titles are provisional.
 - No analytics, cookies, or third-party trackers. The privacy policy says so, and the site must keep that true.
-- Platforms: Stella is for PC. Neko to Oribe is for YouTube Playables. The Tsukumogami Board has no platform decided yet, so the site must not state one.
+- Platforms: Stella is for PC. Cats and Oribe is for YouTube Playables. The Tsukumogami Board has no platform decided yet, so the site must not state one.
 
 ## Brand Commitments
 
@@ -50,7 +50,7 @@ Haus Tacorari films how its games are made, prompt by prompt, and says plainly w
 - Copy, in Japanese and English and approved by the user: `CONTENT.md`.
 - Screenshots in `images/`:
   - Stella: title screen, burning village, battle, running on four legs
-  - Neko to Oribe: opening, stacking, battle, map
+  - Cats and Oribe: opening, stacking, battle, map
   - Tsukumogami Board: board views
 - No trailers, prices, release dates, store pages, press quotes, or awards exist yet. None may be invented.
 

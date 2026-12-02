@@ -7,7 +7,7 @@
 
 1. ホーム / Home
 2. ステラは狼である。 / Stella Is a Wolf
-3. 猫と織部 / Neko to Oribe
+3. 猫と織部 / Cats and Oribe
 4. 付喪神の盤 / Tsukumogami Board
 5. 作り手 / About(`about/`)
 6. プライバシーポリシー / Privacy Policy
@@ -31,7 +31,7 @@
 - **猫と織部** 器を積んで崩すと、猫が生まれる。YouTube Playables 向けの小さなゲーム。
 - **付喪神の盤** 古道具の妖怪を盤に置くと、音楽が鳴りだす。
 
-制作記録は YouTube の Haus Tacorari で、火・金・日に出しています。
+制作記録は YouTube の Haus Tacorari で、火・金・日に、ゲームのニュースは水・土に出しています。
 
 ### English
 
@@ -41,10 +41,10 @@ We make games. Three are in development right now.
 We also film how they get made. The YouTube channel shows the prompts we give the AI, what changed on screen, and which parts we still do by hand.
 
 - **Stella Is a Wolf** A tactics game about a wolf mother who eats what she hunts and gives birth to children shaped by it.
-- **Neko to Oribe** Stack pottery until it falls, and a cat is born from the wreck. A short game for YouTube Playables.
+- **Cats and Oribe** Stack pottery until it falls, and a cat is born from the wreck. A short game for YouTube Playables.
 - **Tsukumogami Board** Place old household spirits on a wooden board and they start to play music.
 
-New devlog episodes go up on Tuesdays, Fridays and Sundays.
+New devlog episodes go up on Tuesdays, Fridays and Sundays, and game news on Wednesdays and Saturdays.
 
 ---
 
@@ -80,7 +80,7 @@ Stella is a wolf mother driven out of a human village. She keeps her pack alive 
 
 ---
 
-## 3. 猫と織部 / Neko to Oribe
+## 3. 猫と織部 / Cats and Oribe
 
 画像: `oribe_01_opening.jpg`, `oribe_03_stack.jpg`, `oribe_02_battle.jpg`, `oribe_04_map.jpg`
 
@@ -99,7 +99,7 @@ YouTube Playables 向け(開発中)
 
 ### English
 
-**Neko to Oribe**
+**Cats and Oribe**
 For YouTube Playables, in development
 
 One day the god of games spoke, and the world turned to stone.
