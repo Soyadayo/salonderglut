@@ -126,6 +126,14 @@ html[lang="ja"] .prompt__line, html[lang="ja"] .section-title, html[lang="ja"] .
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .6rem; }
 .shots img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; background: var(--panel); }
 .pixel img { image-rendering: pixelated; }
+.trailer { margin: clamp(1.5rem, 4vw, 2.25rem) auto 0; max-width: 300px; text-align: center; }
+.trailer a { position: relative; display: block; border-radius: 6px; overflow: hidden; }
+.trailer img { display: block; width: 100%; height: auto; image-rendering: auto; transition: filter .4s var(--ease); filter: brightness(.88); }
+.trailer a:hover img, .trailer a:focus-visible img { filter: none; }
+.trailer__play { position: absolute; left: 50%; top: 42%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(8, 6, 6, .72); border: 2px solid var(--gold); }
+.trailer__play::after { content: ""; position: absolute; left: 25px; top: 19px; border-style: solid; border-width: 12px 0 12px 19px; border-color: transparent transparent transparent var(--gold); }
+.trailer figcaption { display: inline-flex; align-items: center; gap: .45rem; margin-top: .7rem; color: var(--dim); font-size: .9rem; }
+.trailer figcaption svg { width: 1.1em; height: 1.1em; }
 
 /* ---------- reading text ---------- */
 

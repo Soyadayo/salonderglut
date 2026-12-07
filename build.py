@@ -78,12 +78,16 @@ GAMES = {
         "pixel": True,
         "header": "oribe_01_opening.jpg",
         "grid": ["oribe_03_stack.jpg", "oribe_02_battle.jpg", "oribe_04_map.jpg"],
+        # 紹介動画。YouTube を埋め込むと外部から読み込むことになる(プライバシーの説明と食い違う)ので、表紙の画像を置いて YouTube へリンクする
+        "video": {"ja": ("https://youtube.com/shorts/p1YwE49wQTA", "oribe_trailer_ja.jpg"),
+                  "en": ("https://youtube.com/shorts/3meQYgCKGvo", "oribe_trailer_en.jpg")},
         "ja": {
             "title": "猫と織部", "kind": "itch.io で公開中。YouTube Playables 向けにも開発中", "line": "器を積んで、崩す。",
             "status": "itch.io で公開中", "play": "itch.io で遊ぶ", "play_url": ITCH + "/cats-and-oribe",
             "caption": "ある日、遊戯の神の声が響き、世界は石になった。",
             "where": "YouTube Playables",
             "home_caption": "器を積んで崩すと、猫が生まれる。",
+            "video_caption": "紹介動画(31秒、YouTube で開きます)",
             "grid_captions": ["棚に器を積む。崩れ方から猫が生まれる", "猫を連れて、選ばれた者どうしの勝負", "章を終えると、国に色が戻る"],
             "body": ["織部焼の窯がある里の弟子が、窯場に残った器を積み、崩す。その崩れ方から、ケットシー(猫)が一匹生まれます。猫たちを連れて、石の世界で選ばれた者どうしの勝負を、12の章をかけて勝ち抜いていきます。"],
             "points": [("積んで、崩して、生まれる", "落ちてくる器を棚にどう乗せるか。崩れた形から、どんな猫が生まれるかが決まる。"),
@@ -96,6 +100,7 @@ GAMES = {
             "caption": "One day the god of games spoke, and the world turned to stone.",
             "where": "YouTube Playables",
             "home_caption": "Stack pottery until it falls, and a cat is born from the wreck.",
+            "video_caption": "Trailer, 31 seconds (opens on YouTube)",
             "grid_captions": ["Bowls on the shelf. How they fall decides the cat", "A band of cats against the god's chosen", "Finish a chapter and colour comes back to the land"],
             "body": ["In a village of Oribe potters, an apprentice stacks the bowls left in the kiln yard until they fall. A cat spirit is born from the way they break. With a band of cats, the apprentice works through twelve chapters of contests against the few people the god left moving."],
             "points": [("Stack it, drop it, meet a cat", "How the pieces land on the shelf, and how they fall, decides which cat you get."),
@@ -432,6 +437,11 @@ def game(lang, g, sizes, depth):
              + '<ul class="points">' + "".join(f"<li><strong>{e(a)}</strong>{e(b)}</li>" for a, b in t["points"]) + "</ul></div>"]
     if "play" in t:
         parts.append(play_button(t))
+    if "video" in G:
+        url, poster = G["video"][lang]
+        parts.append(f'<figure class="trailer"><a href="{url}">{img(sizes, depth, poster, t["video_caption"])}'
+                     f'<span class="trailer__play" aria-hidden="true"></span></a>'
+                     f'<figcaption>{YT_ICON}{e(t["video_caption"])}</figcaption></figure>')
     for name, cap in zip(G["grid"], t["grid_captions"]):
         if name == G["header"]:
             continue
