@@ -58,10 +58,13 @@ Display sizes use clamp():
 
 - One centered column of 52rem. The column echoes the vertical-video frame, so there is no wide desktop grid.
 - Section spacing is generous: 4 to 7rem between episodes.
-- At 40rem and below, the navigation wraps under the logo and the JA/EN switch sits on the right.
+- At 40rem and below, the navigation wraps under the logo and the JA/EN/DE switch sits on the right.
+- Home (2026-12-13): the registered business description in German inside the prompt frame (`.prompt--gewerbe`, Palatino, not typed), a dim translation under it; the four businesses as linked rows over hairlines (`.services`); the three games as small cards, three across from 48rem (`.minis`, the one place cards sit in a row, by the spec); contact; YouTube, Ko-fi and Redbubble together and small (`.elsewhere`); the title card.
+- `/localization/` lists its four steps as numbered rows (`.steps`). `/web/` shows one bordered card per service (`.webcards`), ready for more.
+- German pages use the same Latin rules as English (`html:not([lang="ja"])`).
 
 ## Rules
 
 - Gold is the only accent. Do not add more colors. Each game's color lives in its screenshots, not in the UI.
 - Never edit the line 「村は燃えていた。」.
-- No eyebrow labels, card grids, or gradient text.
+- No eyebrow labels, card grids, or gradient text. The home row of three small game cards is the agreed exception.

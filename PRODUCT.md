@@ -18,7 +18,7 @@ Secondary visitors, served by the same pages without changing their priority: re
 
 ## Product Purpose
 
-This is the studio site for Salon der Glut, whose devlog channel on YouTube is Haus Tacorari. It introduces three games in development and links to the devlog channel. Success means a player can tell the three games apart within a few seconds and understand each one's world. The privacy policy must also live at a stable public URL.
+Since 2026-12-13 this is the business site of Haus Tacorari (spec: salonderglut-spec.md). It is linked from the LinkedIn announcement of the business. Four businesses: game localization into Japanese, browser games for cultural institutions, the maker's own games, and web services (first: the NRW museum map). Visitors it must serve first: game studios and museum or theatre staff, who should grasp what the business does within a few seconds. The three games keep their own pages, reached from `/games/`. Success means a player can tell the three games apart within a few seconds and understand each one's world. The privacy policy must also live at a stable public URL.
 
 ## Positioning
 
@@ -31,8 +31,9 @@ Haus Tacorari films how its games are made, prompt by prompt, and says plainly w
 
 ## Capabilities and Constraints
 
-- Two languages, Japanese and English, on separate pages with a JA/EN switch. Japanese is primary.
-- Pages: home, Stella Is a Wolf (`stella`), Cats and Oribe (`oribe`), Tsukumogami Board (`tsukumogami`), the maker's page (`about`, 作り手), privacy policy (`privacy`).
+- Three languages: Japanese at `/`, English at `/en/`, German at `/de/` (German written with Sie). Japanese is primary. The switch goes to the same page in the other language, or to that language's home.
+- Pages: home, `localization`, `institutions`, `games`, `web`, the maker's page (`about`), `privacy`, `impressum`, and the game pages `stella`, `oribe`, `tsukumogami` (Japanese and English only for now).
+- Copy on the business pages is draft until Soya rewrites it; drafts carry `<!-- TODO 本文 -->` in the HTML. No dashes in the copy, few colons. English and German are written as their own language, not translated line by line.
 - English game titles are provisional.
 - No analytics, cookies, or third-party trackers. The privacy policy says so, and the site must keep that true.
 - Platforms: Stella is for PC. Cats and Oribe is for YouTube Playables. The Tsukumogami Board has no platform decided yet, so the site must not state one.
