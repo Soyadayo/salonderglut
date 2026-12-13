@@ -2,7 +2,7 @@
 
     python build.py
 
-The output is plain HTML (index.html, stella/, oribe/, tsukumogami/, privacy/, en/...). You can edit
+The output is plain HTML (index.html, localization/, games/, stella/, ..., en/..., de/...). You can edit
 the HTML by hand, but the next run overwrites it, so put lasting changes here. Web-sized images go to
 images/web/ (1280 px wide).
 """
@@ -25,25 +25,54 @@ LINKS = [  # footer, after YouTube
     ("Redbubble", REDBUBBLE),
 ]
 UPDATED = "2026-11-14"
+BIZ_UPDATED = "2026-12-13"  # the business pages (home, localization, institutions, games, web)
+SITE = "https://www.salonderglut.de/"
 e = html.escape
 
-PAGES = ["home", "stella", "oribe", "tsukumogami", "about", "privacy", "impressum"]
-PATH = {"home": "", "stella": "stella/", "oribe": "oribe/", "tsukumogami": "tsukumogami/", "about": "about/",
+LANGS = ("ja", "en", "de")
+PREFIX = {"ja": "", "en": "en/", "de": "de/"}
+PAGES = ["home", "localization", "institutions", "games", "web", "about",
+         "stella", "oribe", "tsukumogami", "privacy", "impressum"]
+PATH = {"home": "", "localization": "localization/", "institutions": "institutions/", "games": "games/", "web": "web/",
+        "stella": "stella/", "oribe": "oribe/", "tsukumogami": "tsukumogami/", "about": "about/",
         "privacy": "privacy/", "impressum": "impressum/"}
+# The game pages have no German version yet (spec, stage 1): German links to them go to the English page.
+AVAIL = {"stella": ("ja", "en"), "oribe": ("ja", "en"), "tsukumogami": ("ja", "en")}
+NAV = ("localization", "institutions", "games", "web", "about")
+PARENT = {"stella": "games", "oribe": "games", "tsukumogami": "games"}
+TODO = "<!-- TODO 本文 -->"  # draft copy: Soya writes the final text
+
+
+def avail(page):
+    return AVAIL.get(page, LANGS)
+
 
 UI = {
-    "ja": {"prompt": "プロンプト", "nav": {"stella": "ステラは狼である。", "oribe": "猫と織部", "tsukumogami": "付喪神の盤", "about": "作り手"},
+    "ja": {"prompt": "プロンプト",
+           "nav": {"localization": "ゲームの日本語化", "institutions": "文化施設のためのゲーム", "games": "作っているゲーム",
+                   "web": "ウェブサービス", "about": "作り手"},
            "skip": "本文へ", "go": "このゲームを見る", "verdict": ["改善の余地、", "大いにあり"], "dev": "開発中",
            "channel_text": "制作記録は YouTube で、火・金・日に、ゲームのニュースは水・土に出しています。", "channel_button": "YouTube で制作記録を見る",
            "privacy": "プライバシーポリシー", "ai": "AI",
            "shop_text": "Haus Tacorari のシャツを、Redbubble で売っています。", "shop_button": "Redbubble でシャツを見る",
            "support_text": "ゲームづくりを続けるための応援を、Ko-fi で受け付けています。", "support_button": "Ko-fi で応援する"},
-    "en": {"prompt": "Prompt", "nav": {"stella": "Stella Is a Wolf", "oribe": "Cats and Oribe", "tsukumogami": "Tsukumogami Board", "about": "About"},
+    "en": {"prompt": "Prompt",
+           "nav": {"localization": "Game localization", "institutions": "Games for institutions", "games": "Games",
+                   "web": "Web services", "about": "About"},
            "skip": "Skip to content", "go": "See this game", "verdict": ["Plenty of room", "to improve"], "dev": "In development",
            "channel_text": "New devlog episodes go up on YouTube on Tuesdays, Fridays and Sundays, and game news on Wednesdays and Saturdays.",
            "channel_button": "Watch the devlog on YouTube", "privacy": "Privacy Policy", "ai": "AI",
            "shop_text": "Haus Tacorari shirts are for sale on Redbubble.", "shop_button": "See the shirts on Redbubble",
            "support_text": "If you'd like to help keep these games going, you can support them on Ko-fi.", "support_button": "Support on Ko-fi"},
+    # German UI: draft (TODO 本文), headings provisional until Soya decides
+    "de": {"prompt": "Prompt",
+           "nav": {"localization": "Spiele-Lokalisierung", "institutions": "Spiele für Institutionen", "games": "Spiele",
+                   "web": "Webdienste", "about": "Über mich"},
+           "skip": "Zum Inhalt", "go": "Zum Spiel", "verdict": ["Noch viel Luft", "nach oben"], "dev": "In Entwicklung",
+           "channel_text": "Das Devlog läuft auf YouTube, auf Japanisch. Neue Folgen erscheinen dienstags, freitags und sonntags, Spielnachrichten mittwochs und samstags.",
+           "channel_button": "Devlog auf YouTube ansehen", "privacy": "Datenschutz", "ai": "KI",
+           "shop_text": "Shirts von Haus Tacorari gibt es bei Redbubble.", "shop_button": "Shirts bei Redbubble ansehen",
+           "support_text": "Wer die Spiele unterstützen möchte, kann das über Ko-fi tun.", "support_button": "Auf Ko-fi unterstützen"},
 }
 
 GAMES = {
@@ -139,11 +168,174 @@ GAMES = {
     },
 }
 
+# German: only what the game cards (/de/games/, home) and /de/about/ need. Titles stay English. Draft (TODO 本文).
+GAMES["stella"]["de"] = {
+    "title": "Stella Is a Wolf", "where": "Taktikspiel / PC",
+    "caption": "Ein Taktikspiel über eine Wolfsmutter, die keinen Menschen tötet.",
+    "home_caption": "Eine Wolfsmutter frisst, was sie erlegt. Ihre Jungen tragen die Züge der Beute.",
+    "grid_captions": ["Das brennende Dorf, mit dem die Geschichte beginnt"],
+}
+GAMES["oribe"]["de"] = {
+    "title": "Cats and Oribe", "where": "YouTube Playables", "status": "Jetzt auf itch.io",
+    "play": "Auf itch.io spielen", "play_url": ITCH + "/cats-and-oribe",
+    "caption": "Eines Tages sprach der Gott der Spiele, und die Welt wurde zu Stein.",
+    "home_caption": "Stapeln Sie Keramik, bis alles fällt. Aus den Scherben wird eine Katze.",
+    "grid_captions": ["Schalen auf dem Regal. Wie sie fallen, entscheidet über die Katze"],
+}
+GAMES["tsukumogami"]["de"] = {
+    "title": "Tsukumogami Board", "where": "Ein Brett, auf dem Musik entsteht",
+    "caption": "Alte Hausgeister auf einem Brett mit 16 mal 6 Feldern, und daraus wird Musik.",
+    "home_caption": "Setzen Sie alte Hausgeister auf ein Holzbrett, und sie fangen an zu spielen.",
+    "grid_captions": ["Eine Melodiezeile. Die Tonhöhe ist die Höhe, in der ein Stein schwebt"],
+}
+
+# /games/ (the old home page, moved here as it was)
 HOME = {
-    "ja": {"title": "Salon der Glut", "line": "ゲームを三つ、作っている。",
-           "reply": "三つとも開発中です。AI にどう頼み、何を自分の手でやっているかを、YouTube で記録しています。"},
-    "en": {"title": "Salon der Glut", "line": "I am making three games.",
-           "reply": "All three are in development. I film how they get made: the prompts I give the AI, and the parts I still do by hand."},
+    "ja": {"title": "作っているゲーム", "line": "ゲームを三つ、作っている。",
+           "reply": "三つとも開発中です。AI にどう頼み、何を自分の手でやっているかを、YouTube で記録しています。",
+           "studio": "ゲーム制作: Haus Tacorari"},
+    "en": {"title": "Games", "line": "I am making three games.",
+           "reply": "All three are in development. I film how they get made: the prompts I give the AI, and the parts I still do by hand.",
+           "studio": "Games by Haus Tacorari"},
+    "de": {"title": "Spiele", "line": "Ich arbeite an drei Spielen.",
+           "reply": "Alle drei sind noch in Entwicklung. Auf YouTube zeige ich, was ich der KI auftrage und was ich weiterhin von Hand mache.",
+           "studio": "Spiele von Haus Tacorari",
+           "note": "Die Seiten zu den einzelnen Spielen gibt es bisher auf Englisch und Japanisch."},
+}
+
+# The business description as registered (Gewerbeanmeldung). German in every language version (spec).
+# The four phrases the site's four businesses point to carry data-service, for the stage 3 animation.
+GEWERBE = ('<span data-service="web">Erbringung von IT-Dienstleistungen</span> und KI-Datenanalyse, Design und Vertrieb von '
+           'Kunsthandwerk (Keramik) und Merchandising; <span data-service="institutions">Produktion von digitalem Content</span> '
+           '<span data-service="games">(Games/Video)</span>; Projektmanagement und Kommunikation im Bereich Modedesign sowie '
+           'Erbringung von künstlerischen Leistungen (bildende Kunst/Musik) und '
+           '<span data-service="localization">Sprachdienstleistungen</span>.')
+
+# Home (/). Draft copy throughout (TODO 本文). The translation of GEWERBE comes from Soya; these are placeholders.
+SITE_HOME = {
+    "ja": {"title": "Haus Tacorari | Salon der Glut", "meta": "届出の業務内容",
+           "desc": "ドイツに住む Haus Tacorari の事業サイト。英語とドイツ語のゲームの日本語化、美術館や劇場のためのブラウザゲーム、自作のゲーム、ウェブサービス。",
+           "trans": "IT サービスと AI によるデータ分析。工芸品(陶磁器)とグッズのデザインと販売。デジタルコンテンツ(ゲーム、映像)の制作。ファッションデザインの分野でのプロジェクト管理とコミュニケーション。美術と音楽の芸術活動、そして言語サービス。",
+           "services_title": "していること", "games_title": "作っているゲーム", "games_all": "ゲームの紹介をすべて見る",
+           "contact_title": "連絡先", "contact": "ゲームの日本語化のご相談や、美術館、劇場などの施設からのご依頼は、こちらのメールへどうぞ。",
+           "elsewhere_title": "ほかの場所で", "studio": "Haus Tacorari"},
+    "en": {"title": "Haus Tacorari | Salon der Glut", "meta": "As registered",
+           "desc": "Haus Tacorari, based in Germany. Japanese localization for games made in English or German, browser games for museums and theatres, my own games, and web tools.",
+           "trans": "IT services and AI data analysis; design and sale of crafts (ceramics) and merchandise; production of digital content (games and video); project management and communication in fashion design; artistic work in visual art and music, and language services.",
+           "services_title": "What I do", "games_title": "My games", "games_all": "All three games",
+           "contact_title": "Contact", "contact": "Want your game in Japanese, or a small game for your museum or theatre? Write to me here.",
+           "elsewhere_title": "Elsewhere", "studio": "Haus Tacorari"},
+    "de": {"title": "Haus Tacorari | Salon der Glut", "meta": "Laut Gewerbeanmeldung",
+           "desc": "Haus Tacorari aus Deutschland. Lokalisierung von Spielen ins Japanische, Browserspiele für Museen und Theater, eigene Spiele und Webdienste.",
+           "trans": None,
+           "services_title": "Was ich anbiete", "games_title": "Eigene Spiele", "games_all": "Alle drei Spiele",
+           "contact_title": "Kontakt", "contact": "Anfragen zur Lokalisierung oder zu einem Spiel für Ihr Museum oder Theater schicken Sie bitte an diese Adresse.",
+           "elsewhere_title": "Anderswo", "studio": "Haus Tacorari"},
+}
+
+# One line or two per business, for the home list. Draft (TODO 本文).
+SERVICES = {
+    "localization": {
+        "ja": "英語やドイツ語で作られたゲームを、日本語で遊べるようにします。訳した文は、実際のゲーム画面で確かめます。",
+        "en": "I translate games from English or German into Japanese, then play the build to check every line on screen.",
+        "de": "Ich übersetze Spiele aus dem Englischen und Deutschen ins Japanische und prüfe jede Zeile im laufenden Spiel.",
+    },
+    "institutions": {
+        "ja": "美術館や劇場の展示、上演に合わせて、ブラウザで遊べる小さなゲームを作ります。",
+        "en": "Small browser games for museums, Kunsthallen and theatres, made for one exhibition or one production.",
+        "de": "Für Museen, Kunsthallen und Theater entwickle ich kleine Browserspiele, passend zu einer Ausstellung oder Inszenierung.",
+    },
+    "games": {
+        "ja": "自分のゲームを三つ作っています。そのうち一つは itch.io で遊べます。",
+        "en": "Three games of my own. One of them is already playable on itch.io.",
+        "de": "Drei eigene Spiele sind in Arbeit. Eines davon können Sie schon auf itch.io spielen.",
+    },
+    "web": {
+        "ja": "自分で作って公開するウェブサービスです。最初の一つは NRW の美術館マップ。",
+        "en": "Web tools I build and run myself. The first is a map of the art spaces in North Rhine-Westphalia.",
+        "de": "Webdienste, die ich selbst baue und betreibe. Der erste ist eine Karte der Kunstorte in NRW.",
+    },
+}
+
+# /localization/. Draft (TODO 本文).
+LOCALIZATION = {
+    "ja": {"title": "ゲームの日本語化", "line": "英語とドイツ語のゲームを、日本語に。",
+           "desc": "英語とドイツ語で作られたゲームを日本語にローカライズします。Unity、Unreal、Godot に対応。料金はお見積もりです。",
+           "body": ["英語またはドイツ語で作られたゲームを、日本語にします。文字列を訳して終わりにはせず、実際のゲーム画面で読みやすさと収まりを確かめるところまでを引き受けます。"],
+           "bio": "ドイツに住んで17年になります。日本語、ドイツ語、英語の三つの言語で、AI の言語分析の仕事をしています。",
+           "points": [("対応する言語", "英語から日本語、ドイツ語から日本語。"),
+                      ("対応するエンジン", "Unity、Unreal、Godot。AI で作られたゲームも含め、ほかの形式でもご相談ください。"),
+                      ("翻訳用テンプレート(準備中)", "ゲームの文字列を書き出して、訳して、戻すためのテンプレートを用意しています。公開までもう少しお待ちください。"),
+                      ("料金", "お見積もりします。")],
+           "steps_title": "作業の流れ",
+           "steps": ["文字列のファイルを受け取ります", "訳します", "ゲームの画面で確かめます", "直します"],
+           "contact": "ご相談は、メールでどうぞ。"},
+    "en": {"title": "Game localization", "line": "Your game, in Japanese.",
+           "desc": "Japanese localization for games written in English or German. Unity, Unreal and Godot. Quotes on request.",
+           "body": ["I translate games from English or German into Japanese. The job doesn't end with the strings. I play the build and make sure every line reads well and fits where it has to go."],
+           "bio": "I've lived in Germany for 17 years, and my work is AI language analysis in Japanese, German and English.",
+           "points": [("Languages", "English to Japanese, and German to Japanese."),
+                      ("Engines", "Unity, Unreal and Godot. AI-made games and other formats are welcome too. Just ask."),
+                      ("Translation template (coming soon)", "A template for pulling your game's text out, translating it and putting it back in. It isn't ready yet."),
+                      ("Rates", "Every project gets its own quote.")],
+           "steps_title": "How it works",
+           "steps": ["You send me the string files", "I translate them", "I check them in the running game", "I fix whatever doesn't sit right"],
+           "contact": "Tell me about your game."},
+    "de": {"title": "Spiele-Lokalisierung", "line": "Ihr Spiel auf Japanisch.",
+           "desc": "Lokalisierung von Spielen aus dem Englischen und Deutschen ins Japanische. Unity, Unreal und Godot. Preis nach Kostenvoranschlag.",
+           "body": ["Ich übersetze Spiele aus dem Englischen oder Deutschen ins Japanische. Mit den Textdateien ist es dabei nicht getan. Ich spiele den Build und prüfe, ob jede Zeile gut zu lesen ist und dort Platz hat, wo sie stehen muss."],
+           "bio": "Ich lebe seit 17 Jahren in Deutschland und arbeite in der KI-Sprachanalyse für Japanisch, Deutsch und Englisch.",
+           "points": [("Sprachen", "Englisch nach Japanisch und Deutsch nach Japanisch."),
+                      ("Engines", "Unity, Unreal und Godot. Auch mit KI erstellte Spiele und andere Formate sehe ich mir gern an. Fragen Sie einfach."),
+                      ("Übersetzungsvorlage (in Vorbereitung)", "Eine Vorlage, mit der Sie die Texte Ihres Spiels exportieren, übersetzen lassen und wieder einspielen. Sie ist noch nicht fertig."),
+                      ("Kosten", "Sie bekommen für jedes Projekt einen eigenen Kostenvoranschlag.")],
+           "steps_title": "So läuft es ab",
+           "steps": ["Sie schicken mir die Textdateien", "Ich übersetze", "Ich prüfe die Texte im laufenden Spiel", "Ich korrigiere, was nicht passt"],
+           "contact": "Erzählen Sie mir von Ihrem Spiel."},
+}
+
+# /institutions/. Draft (TODO 本文).
+INSTITUTIONS = {
+    "ja": {"title": "文化施設のためのゲーム", "line": "展示に合わせて、小さなゲームを。",
+           "desc": "美術館、Kunsthalle、劇場の展示や上演に合わせて、ブラウザで遊べる小さなゲームを作ります。",
+           "body": ["美術館、Kunsthalle、劇場の展示や上演に合わせて、ブラウザで遊べる小さなゲームを作ります。来場者は自分のスマートフォンで開くだけで、何もインストールしなくて済みます。"],
+           "sample": "見本として、NRW の美術館を地図で探せる「NRW美術館マップ」を作っています。",
+           "sample_link": "NRW美術館マップについて",
+           "contact": "展示や上演の計画があれば、メールでお知らせください。"},
+    "en": {"title": "Games for institutions", "line": "A small game for your exhibition.",
+           "desc": "Small browser games for museums, Kunsthallen and theatres, made to go with one exhibition or one production.",
+           "body": ["For museums, Kunsthallen and theatres, I make small browser games that belong to one exhibition or one production. Visitors open them on their own phones. Nothing to install."],
+           "sample": "As a working example, I'm building the NRW Museum Map, a way to find art spaces across North Rhine-Westphalia.",
+           "sample_link": "About the NRW Museum Map",
+           "contact": "If you have a show or a production coming up, write to me."},
+    "de": {"title": "Spiele für Institutionen", "line": "Ein kleines Spiel zu Ihrer Ausstellung.",
+           "desc": "Kleine Browserspiele für Museen, Kunsthallen und Theater, passend zu einer Ausstellung oder Inszenierung.",
+           "body": ["Für Museen, Kunsthallen und Theater entwickle ich kleine Browserspiele, die zu einer bestimmten Ausstellung oder Inszenierung gehören. Ihr Publikum öffnet sie direkt auf dem eigenen Smartphone, ohne etwas zu installieren."],
+           "sample": "Als Beispiel entsteht gerade die NRW-Museumskarte, mit der sich Kunstorte in ganz NRW finden lassen.",
+           "sample_link": "Mehr zur NRW-Museumskarte",
+           "contact": "Planen Sie eine Ausstellung oder eine Inszenierung? Schreiben Sie mir."},
+}
+
+# /web/. One card per service; more will follow. Draft (TODO 本文). No launch date (spec).
+WEB = {
+    "ja": {"title": "ウェブサービス", "line": "自分で作って、公開する。",
+           "desc": "Haus Tacorari が自分で作って公開するウェブサービス。最初の一つは NRW美術館マップ(制作中)。",
+           "body": ["Haus Tacorari が自分で作り、公開しているウェブサービスです。"],
+           "cards": [("NRW美術館マップ", "制作中",
+                      ["NRW の美術館、Kunstverein、オフスペースを、地図と一覧で探せるサービスです。現代美術、歴史、モダン、工芸といった種類で絞り込めます。",
+                       "デュッセルドルフでは、同じ地図の上で謎解きゲームができるようになる予定です。"])]},
+    "en": {"title": "Web services", "line": "Things I build and put online.",
+           "desc": "Web tools that Haus Tacorari builds and runs. The first is the NRW Museum Map, in progress.",
+           "body": ["Web tools I build and run myself."],
+           "cards": [("NRW Museum Map", "In progress",
+                      ["Find museums, Kunstvereine and off-spaces across North Rhine-Westphalia, on a map or in a list. You can narrow it down by type, such as contemporary art, history, modern art or crafts.",
+                       "In Düsseldorf, the same map will also hold a puzzle game."])]},
+    "de": {"title": "Webdienste", "line": "Selbst gebaut und online gestellt.",
+           "desc": "Webdienste von Haus Tacorari. Der erste ist die NRW-Museumskarte, die gerade entsteht.",
+           "body": ["Webdienste, die ich selbst baue und betreibe."],
+           "cards": [("NRW-Museumskarte", "In Arbeit",
+                      ["Museen, Kunstvereine und Off-Spaces in ganz NRW, auf der Karte oder als Liste. Sie können nach Sparten filtern, etwa Gegenwartskunst, Geschichte, Moderne oder Kunsthandwerk.",
+                       "In Düsseldorf wird es auf derselben Karte außerdem ein Rätselspiel geben."])]},
 }
 
 ABOUT_UPDATED = "2026-12-02"
@@ -185,6 +377,26 @@ ABOUT = {
         "work": [("On my own", "From the first idea to putting it together in Godot, I do the work myself. The story and the music of Stella Is a Wolf are mine too."),
                  ("In the open", "The YouTube devlog shows what I ask generative AI to do, and what I still do by hand.")],
         "contact": "For work, press, or just to say what you thought, write to me.",
+        "name": "Haus Tacorari", "name_sub": None, "note": None,
+    },
+    # German: draft from the English page (TODO 本文)
+    "de": {
+        "title": "Über mich", "line": "Ich lebe in Deutschland und entwickle Spiele allein.",
+        "desc": "Haus Tacorari kommt aus Japan, lebt in Deutschland und entwickelt allein Spiele in Godot, ausgehend von japanischen Volkserzählungen, Essen und Keramik.",
+        "body": ["Ich komme aus Japan, lebe in Deutschland und entwickle Spiele auf eigene Faust. Meine Engine ist Godot.",
+                 "Meine Familie betreibt eine Töpferei mit eigenem Brennofen. Kunst und Musik begleiten mich schon lange, ebenso Min'yō, das japanische Volkslied.",
+                 "Meine Themen kommen meist aus meinen eigenen Wurzeln, aus japanischen Volkserzählungen, der Esskultur und der Keramik."],
+        "roots_title": "Woher die Spiele kommen",
+        "roots": [("Volkserzählungen", "tsukumogami", "tsukumogami_01_board.jpg", "Nach hundert Jahren bekommt ein Werkzeug eine Seele",
+                   "Alte Geschichten erzählen, dass Dinge, die lange genug benutzt werden, eine Seele bekommen und zu Tsukumogami werden. Hier sind sie Spielsteine auf einem Brett, und sie machen Musik."),
+                  ("Essen", "stella", "stella_02_burning-village.jpg", "Man wird, was man isst",
+                   "Die Wolfsmutter Stella frisst, was sie jagt, und bringt Junge zur Welt, die davon geprägt sind. Was sie frisst, bestimmt, was aus ihrem Rudel wird."),
+                  ("Keramik", "oribe", "oribe_03_stack.jpg", "Absichtlich schief",
+                   "Oribe-Keramik hält verzogene Formen für schön. Wer die Schalen aus dem Hof der Töpferei stapelt, bis sie fallen, bekommt aus den Scherben eine Katze.")],
+        "work_title": "Wie ich arbeite",
+        "work": [("Allein", "Von der ersten Idee bis zum Zusammenbau in Godot mache ich alles selbst. Geschichte und Musik von Stella Is a Wolf stammen ebenfalls von mir."),
+                 ("Offen", "Im YouTube-Devlog zeige ich, was ich generativer KI überlasse und was ich weiterhin von Hand mache.")],
+        "contact": "Für Aufträge, Presseanfragen oder einfach Ihre Meinung schreiben Sie mir gern.",
         "name": "Haus Tacorari", "name_sub": None, "note": None,
     },
 }
@@ -236,6 +448,29 @@ PRIVACY = {
 <p>The <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> also apply to this tool.</p>
 <h2>Your rights</h2>
 <p>You have the right of access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and objection (Art. 21). Write to the address above. You may also lodge a complaint with a supervisory authority. Mine is the State Commissioner for Data Protection and Freedom of Information of Baden-Württemberg (LfDI Baden-Württemberg).</p>""",
+    # German: translated from the English version (TODO 本文: check before relying on it)
+    "de": f"""<!-- TODO 本文 -->
+<p class="updated">Zuletzt aktualisiert: 14. November 2026</p>
+<p>Hier erkläre ich, wie ich personenbezogene Daten auf dieser Website von Salon der Glut verarbeite und in dem Werkzeug, mit dem ich meinen eigenen YouTube-Kanal betreibe. Grundlage ist die Datenschutz-Grundverordnung der EU (DSGVO).</p>
+<h2>Verantwortlicher</h2>
+<p>{ADDRESS_HTML}<br>E-Mail: {MAIL_LINK}</p>
+<h2>Hosting (GitHub Pages)</h2>
+<p>Diese Website wird über GitHub Pages ausgeliefert, einen Dienst der GitHub, Inc., 88 Colton Street, San Francisco, CA 94107, USA. Wenn Sie eine Seite aufrufen, verarbeitet GitHub Zugriffsdaten wie Ihre IP-Adresse, die Uhrzeit, die aufgerufene Seite und den Browsertyp, um die Website auszuliefern und abzusichern. Rechtsgrundlage ist mein berechtigtes Interesse an einer stabilen und sicheren Website (Art. 6 Abs. 1 lit. f DSGVO). Die Daten können in den USA verarbeitet werden. Näheres steht in der <a href="{GITHUB_PRIVACY}">Datenschutzerklärung von GitHub</a>.</p>
+<p>Ich setze keine Analysedienste, keine Cookies und keine externen Schriftarten oder Tracker ein. Die Seiten laden nichts von fremden Servern.</p>
+<h2>E-Mail</h2>
+<p>Wenn Sie mir schreiben, verwende ich Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht nur, um zu antworten (Art. 6 Abs. 1 lit. b oder f DSGVO). Sobald die Sache erledigt ist und keine Aufbewahrungspflicht mehr besteht, lösche ich die Daten.</p>
+<h2>Mein Werkzeug für YouTube</h2>
+<p>Ich nutze die YouTube API Services in einem kleinen Werkzeug, das meine Devlog-Videos auf meinen eigenen Kanal Haus Tacorari hochlädt und den Zeitpunkt der Veröffentlichung plant.</p>
+<ul>
+<li>Nur ich nutze es. Es verbindet sich mit keinem fremden Konto.</li>
+<li>Es liest und schreibt ausschließlich Daten des Kanals Haus Tacorari, also Video-Uploads, Titel, Beschreibungen, Veröffentlichungszeiten und Vorschaubilder, und prüft den Kanalnamen.</li>
+<li>Das Anmelde-Token bleibt auf meinem eigenen Arbeitsrechner. Ich schicke es nirgendwohin und gebe es nicht weiter.</li>
+<li>Ich verwende diese Daten nicht für Werbung, verkaufe sie nicht und gebe sie nicht an Dritte weiter.</li>
+<li>Den Zugriff können Sie jederzeit in den <a href="https://myaccount.google.com/permissions">Sicherheitseinstellungen Ihres Google-Kontos</a> widerrufen.</li>
+</ul>
+<p>Für dieses Werkzeug gelten außerdem die <a href="https://www.youtube.com/t/terms">Nutzungsbedingungen von YouTube</a> und die <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.</p>
+<h2>Ihre Rechte</h2>
+<p>Sie haben das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21 DSGVO). Schreiben Sie mir dazu an die oben genannte Adresse. Sie können sich außerdem bei einer Aufsichtsbehörde beschweren. Für mich zuständig ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg (LfDI Baden-Württemberg).</p>""",
 }
 
 IMPRESSUM_DE = f"""<h2 lang="de">Impressum</h2>
@@ -264,6 +499,7 @@ IMPRESSUM = {
 <p><strong>VAT</strong><br>No VAT is charged under § 19 UStG (small business scheme).</p>
 <p><strong>Responsible for content under § 18(2) MStV</strong><br>Soya Arakawa, address as above.</p>
 <p><strong>Consumer dispute resolution</strong><br>I am neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.</p>""",
+    "de": IMPRESSUM_DE,
 }
 
 
@@ -330,8 +566,19 @@ def rel(depth):
 
 
 def href(lang, page, depth):
-    base = rel(depth) + ("en/" if lang == "en" else "")
+    # a page that has no version in this language links to its English version
+    if lang not in avail(page):
+        lang = "en"
+    base = rel(depth) + PREFIX[lang]
     return base + PATH[page] if PATH[page] else (base or "./")
+
+
+def absolute(lang, page):
+    return SITE + PREFIX[lang] + PATH[page]
+
+
+def depth_of(lang, page):
+    return (1 if PREFIX[lang] else 0) + PATH[page].count("/")
 
 
 def img(sizes, depth, name, alt, lazy=True, cls=""):
@@ -352,13 +599,19 @@ def prompt(lang, line, reply=None, date=UPDATED):
 def shell(lang, page, depth, title, desc, body):
     links = "\n".join(f'<a href="{url}">{name}</a>' for name, url in LINKS)
     u = UI[lang]
-    other = "en" if lang == "ja" else "ja"
-    nav = "".join(f'<a href="{href(lang, p, depth)}"{" aria-current=\"page\"" if p == page else ""}>{e(u["nav"][p])}</a>'
-                  for p in ("stella", "oribe", "tsukumogami", "about"))
-    if lang == "ja":
-        langs = f'<span lang="ja">JA</span><a href="{href("en", page, depth)}" lang="en" hreflang="en">EN</a>'
-    else:
-        langs = f'<a href="{href("ja", page, depth)}" lang="ja" hreflang="ja">JA</a><span lang="en">EN</span>'
+
+    def current(p):
+        if p == page:
+            return ' aria-current="page"'
+        return ' aria-current="true"' if PARENT.get(page) == p else ""
+
+    nav = "".join(f'<a href="{href(lang, p, depth)}"{current(p)}>{e(u["nav"][p])}</a>' for p in NAV)
+    # the switch goes to the same page in the other language, or to that language's home if there is none
+    langs = "".join(f'<span lang="{L}">{L.upper()}</span>' if L == lang else
+                    f'<a href="{href(L, page if L in avail(page) else "home", depth)}" lang="{L}" hreflang="{L}">{L.upper()}</a>'
+                    for L in LANGS)
+    alternates = "\n".join(f'<link rel="alternate" hreflang="{L}" href="{absolute(L, page)}">' for L in avail(page))
+    alternates += f'\n<link rel="alternate" hreflang="x-default" href="{absolute("ja", page)}">'
     full_title = title if page == "home" else f"{title} | Salon der Glut"
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -369,8 +622,8 @@ def shell(lang, page, depth, title, desc, body):
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#080606">
 <link rel="icon" href="{rel(depth)}assets/favicon.png">
-<link rel="alternate" hreflang="{lang}" href="{href(lang, page, depth)}">
-<link rel="alternate" hreflang="{other}" href="{href(other, page, depth)}">
+<link rel="canonical" href="{absolute(lang, page)}">
+{alternates}
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(desc)}">
 <link rel="stylesheet" href="{rel(depth)}assets/site.css">
@@ -400,10 +653,15 @@ def shell(lang, page, depth, title, desc, body):
 """
 
 
-def home(lang, sizes, depth):
+def games_page(lang, sizes, depth):
+    # the old home page, moved to /games/ as it was
     u = UI[lang]
     h = HOME[lang]
     parts = [prompt(lang, h["line"], h["reply"])]
+    if lang == "de":
+        parts.insert(0, TODO)
+    if h.get("note"):
+        parts.append(f'<p class="note">{e(h["note"])}</p>')
     for i, g in enumerate(("stella", "oribe", "tsukumogami")):
         G = GAMES[g]
         t = G[lang]
@@ -422,8 +680,112 @@ def home(lang, sizes, depth):
     parts.append(f'<section class="channel"><p>{e(u["channel_text"])}</p>'
                  f'<a class="button" href="{YOUTUBE}">{YT_ICON}{e(u["channel_button"])}</a></section>')
     parts.append(f'<section class="titlecard" aria-label="Salon der Glut"><img class="titlecard__mark" src="{rel(depth)}assets/mark-512.png" width="512" height="512" alt=""><p class="titlecard__name" lang="de">Salon der Glut</p>'
-                 f'<p class="titlecard__studio">{"ゲーム制作: Haus Tacorari" if lang == "ja" else "Games by Haus Tacorari"}</p></section>')
+                 f'<p class="titlecard__studio">{e(h["studio"])}</p></section>')
     return "\n".join(parts)
+
+
+def mail_block(text, title=None):
+    head = f'<h2 class="section-title">{e(title)}</h2>' if title else ""
+    return (f'{head}<section class="channel contact"><p>{e(text)}</p>'
+            f'<a class="button" href="mailto:{MAIL}">{MAIL_ICON}{MAIL}</a></section>')
+
+
+def mini_games(lang, sizes, depth):
+    # the three games as small cards; the itch.io button stays under Cats and Oribe
+    u = UI[lang]
+    cards = []
+    for g in ("stella", "oribe", "tsukumogami"):
+        G = GAMES[g]
+        t = G[lang]
+        play = (f'<a class="button button--solid button--small" href="{t["play_url"]}">{PLAY_ICON}{e(t["play"])}</a>'
+                if "play" in t else "")
+        cards.append(
+            f'<li class="mini{" pixel" if G["pixel"] else ""}"><a class="mini__link" href="{href(lang, g, depth)}">'
+            f'{img(sizes, depth, G["grid"][0], t["grid_captions"][0])}'
+            f'<h3 class="mini__title">{e(t["title"])}</h3>'
+            f'<p class="mini__where">{e(t["where"])} · {e(t.get("status", u["dev"]))}</p>'
+            f'<p class="mini__caption">{e(t["home_caption"])}</p></a>{play}</li>')
+    return '<ul class="minis">' + "".join(cards) + "</ul>"
+
+
+def elsewhere(lang, title):
+    # Redbubble, Ko-fi, YouTube and the schedule, together and small, near the bottom of home
+    u = UI[lang]
+    rows = [(u["channel_text"], YOUTUBE, YT_ICON, u["channel_button"]),
+            (u["support_text"], KOFI, CUP_ICON, u["support_button"]),
+            (u["shop_text"], REDBUBBLE, SHIRT_ICON, u["shop_button"])]
+    return (f'<section class="elsewhere"><h2 class="elsewhere__title">{e(title)}</h2><ul>'
+            + "".join(f'<li><p>{e(text)}</p><a href="{url}">{icon}{e(label)}</a></li>' for text, url, icon, label in rows)
+            + "</ul></section>")
+
+
+def home(lang, sizes, depth):
+    h = SITE_HOME[lang]
+    trans = (f'{TODO}<p class="gewerbe__trans">{e(h["trans"])}</p>' if h["trans"] else "")
+    parts = [TODO,
+             f'<section class="prompt prompt--gewerbe" aria-labelledby="gewerbe">'
+             f'<div class="prompt__meta"><span>{e(h["meta"])}</span><span>Haus Tacorari</span></div>'
+             f'<div class="prompt__box"><span class="prompt__caret" aria-hidden="true">&gt;</span>'
+             f'<div><h1 class="prompt__line gewerbe" id="gewerbe" lang="de">{GEWERBE}</h1>{trans}</div></div></section>',
+             f'<h2 class="section-title">{e(h["services_title"])}</h2>',
+             '<ul class="services">'
+             + "".join(f'<li><a href="{href(lang, s, depth)}"><h3 class="services__name">{e(UI[lang]["nav"][s])}</h3>'
+                       f'<p>{e(SERVICES[s][lang])}</p><span class="services__go" aria-hidden="true">&rarr;</span></a></li>'
+                       for s in ("localization", "institutions", "games", "web"))
+             + "</ul>",
+             f'<h2 class="section-title">{e(h["games_title"])}</h2>',
+             mini_games(lang, sizes, depth),
+             f'<p class="more"><a href="{href(lang, "games", depth)}">{e(h["games_all"])} &rarr;</a></p>',
+             mail_block(h["contact"], h["contact_title"]),
+             elsewhere(lang, h["elsewhere_title"]),
+             f'<section class="titlecard" aria-label="Salon der Glut"><img class="titlecard__mark" src="{rel(depth)}assets/mark-512.png" width="512" height="512" alt="">'
+             f'<p class="titlecard__name" lang="de">Salon der Glut</p><p class="titlecard__studio">{e(h["studio"])}</p></section>']
+    return "\n".join(parts)
+
+
+def copy(paragraphs, cls="copy"):
+    return f'<div class="{cls}">' + "".join(f"<p>{e(p)}</p>" for p in paragraphs) + "</div>"
+
+
+def points(items):
+    return '<div class="copy"><ul class="points">' + "".join(f"<li><strong>{e(a)}</strong>{e(b)}</li>" for a, b in items) + "</ul></div>"
+
+
+def localization(lang, depth):
+    t = LOCALIZATION[lang]
+    return "\n".join([
+        TODO,
+        prompt(lang, t["line"], date=BIZ_UPDATED),
+        copy(t["body"] + [t["bio"]], "copy copy--lead"),
+        points(t["points"]),
+        f'<h2 class="section-title">{e(t["steps_title"])}</h2>',
+        '<ol class="steps">' + "".join(f"<li>{e(s)}</li>" for s in t["steps"]) + "</ol>",
+        mail_block(t["contact"]),
+    ])
+
+
+def institutions(lang, depth):
+    t = INSTITUTIONS[lang]
+    return "\n".join([
+        TODO,
+        prompt(lang, t["line"], date=BIZ_UPDATED),
+        copy(t["body"], "copy copy--lead"),
+        f'<div class="copy"><p>{e(t["sample"])}</p><p><a class="root__go" href="{href(lang, "web", depth)}">{e(t["sample_link"])} &rarr;</a></p></div>',
+        mail_block(t["contact"]),
+    ])
+
+
+def web(lang, depth):
+    t = WEB[lang]
+    cards = "".join(f'<li class="webcard"><h2 class="webcard__name">{e(name)}</h2><p class="webcard__status">{e(status)}</p>'
+                    + "".join(f"<p>{e(p)}</p>" for p in text) + "</li>"
+                    for name, status, text in t["cards"])
+    return "\n".join([
+        TODO,
+        prompt(lang, t["line"], date=BIZ_UPDATED),
+        copy(t["body"], "copy copy--lead"),
+        f'<ul class="webcards">{cards}</ul>',
+    ])
 
 
 def game(lang, g, sizes, depth):
@@ -458,7 +820,7 @@ def game(lang, g, sizes, depth):
 def about(lang, sizes, depth):
     u = UI[lang]
     a = ABOUT[lang]
-    parts = [prompt(lang, a["line"], date=ABOUT_UPDATED),
+    parts = ([TODO] if lang == "de" else []) + [prompt(lang, a["line"], date=ABOUT_UPDATED),
              '<div class="copy copy--lead">' + "".join(f"<p>{e(p)}</p>" for p in a["body"]) + "</div>",
              f'<h2 class="section-title">{e(a["roots_title"])}</h2>']
     for i, (word, g, pic, cap, text) in enumerate(a["roots"]):
@@ -496,11 +858,20 @@ def impressum(lang):
 def main():
     sizes = web_images()
     count = 0
-    for lang in ("ja", "en"):
+    for lang in LANGS:
         for page in PAGES:
-            depth = (1 if lang == "en" else 0) + (1 if PATH[page] else 0)
+            if lang not in avail(page):
+                continue
+            depth = depth_of(lang, page)
             if page == "home":
-                title, desc, body = HOME[lang]["title"], HOME[lang]["reply"], home(lang, sizes, depth)
+                h = SITE_HOME[lang]
+                title, desc, body = h["title"], h["desc"], home(lang, sizes, depth)
+            elif page == "games":
+                title, desc, body = HOME[lang]["title"], HOME[lang]["reply"], games_page(lang, sizes, depth)
+            elif page in ("localization", "institutions", "web"):
+                t = {"localization": LOCALIZATION, "institutions": INSTITUTIONS, "web": WEB}[page][lang]
+                render = {"localization": localization, "institutions": institutions, "web": web}[page]
+                title, desc, body = t["title"], t["desc"], render(lang, depth)
             elif page == "impressum":
                 title, desc, body = "Impressum", "Impressum | Salon der Glut", impressum(lang)
             elif page == "about":
@@ -511,7 +882,7 @@ def main():
             else:
                 t = GAMES[page][lang]
                 title, desc, body = t["title"], t["caption"] + " " + t["body"][0], game(lang, page, sizes, depth)
-            folder = os.path.join(ROOT, "en" if lang == "en" else "", PATH[page])
+            folder = os.path.join(ROOT, PREFIX[lang], PATH[page])
             os.makedirs(folder, exist_ok=True)
             with open(os.path.join(folder, "index.html"), "w", encoding="utf-8", newline="\n") as f:
                 f.write(shell(lang, page, depth, title, desc, body))
