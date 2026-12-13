@@ -109,6 +109,7 @@ if(root){
     });
     root.querySelectorAll('button[data-view]').forEach(b=>b.addEventListener('click',()=>{state.view=b.dataset.view;setURL();render();}));
     root.querySelectorAll('.nrw-select').forEach(b=>b.addEventListener('click',()=>select(b.dataset.select)));
+    for(const [id,card] of cards){card.addEventListener('pointerenter',()=>localMap?.highlight(id));card.addEventListener('pointerleave',()=>localMap?.highlight(null));}
     root.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>localMap?.zoom(b.dataset.zoom)));
     $('#nrw-extent').addEventListener('click',()=>{if(localMap){state.bbox=[...localMap.bounds];state.selected=null;setURL();render();}});
     $('#nrw-extent-reset').addEventListener('click',()=>{state.bbox=null;localMap?.zoom('home');setURL();render();});

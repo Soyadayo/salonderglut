@@ -7,8 +7,8 @@ const BORDER=[[5.866,51.051],[5.878,51.037],[5.879,51.018],[5.906,51.002],[5.904
 const CITIES=[['Köln',6.958,50.938,1],['Düsseldorf',6.776,51.227,1],['Dortmund',7.466,51.514,1],['Essen',7.012,51.456,1],['Münster',7.626,51.961,1],['Bielefeld',8.533,52.021,1],['Bonn',7.098,50.737,1],['Aachen',6.084,50.775,1],['Paderborn',8.757,51.719,1],['Siegen',8.024,50.875,1],
 ['Duisburg',6.762,51.434,2],['Bochum',7.216,51.482,2],['Wuppertal',7.151,51.256,2],['Mönchengladbach',6.443,51.181,2],['Krefeld',6.585,51.339,2],['Hagen',7.463,51.367,2],['Gelsenkirchen',7.086,51.518,2],['Kleve',6.139,51.789,2],['Neuss',6.692,51.198,2],['Herford',8.674,52.114,2],['Soest',8.106,51.571,2],['Recklinghausen',7.197,51.614,2],
 ['Oberhausen',6.851,51.47,3],['Mülheim',6.883,51.427,3],['Solingen',7.084,51.171,3],['Leverkusen',6.984,51.046,3],['Hamm',7.815,51.681,3],['Herne',7.219,51.538,3],['Bottrop',6.929,51.524,3],['Marl',7.09,51.657,3],['Lemgo',8.9,52.028,3],['Unna',7.689,51.535,3],['Witten',7.335,51.443,3],['Düren',6.483,50.804,3],['Brühl',6.905,50.829,3],['Ahlen',7.891,51.763,3],['Troisdorf',7.155,50.816,3],['Monschau',6.243,50.555,3]];
-const SYMBOLS={museum:'●',kunstverein:'◆',kunsthalle:'■',off_space:'▲',artist_house:'⌂',private_collection:'◇',sculpture_park:'△',other:'○',unknown:'●'};
-const MAX_K=40000,CLUSTER_PX=34,DRAG_PX=5;
+import {TYPES} from './core.mjs';
+const MAX_K=40000,DRAG_PX=5;
 const svgNS='http://www.w3.org/2000/svg';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -19,8 +19,8 @@ export class LocalMap {
     this.el.tabIndex=0;this.el.setAttribute('role','group');this.el.classList.add('nrw-map-live');
     this.svg=document.createElementNS(svgNS,'svg');this.svg.setAttribute('aria-hidden','true');
     this.layer=document.createElement('div');this.layer.className='nrw-pins';
-    this.popup=document.createElement('div');this.popup.className='nrw-map-popup';this.popup.hidden=true;
-    this.el.replaceChildren(this.svg,this.layer,this.popup);
+    this.tip=document.createElement('div');this.tip.className='nrw-map-tip';this.tip.hidden=true;this.tip.setAttribute('aria-hidden','true');
+    this.el.replaceChildren(this.svg,this.layer,this.tip);this.dots=new Map();
     this.el.addEventListener('keydown',e=>{
       const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
       if(e.target!==this.el)return;
@@ -28,13 +28,12 @@ export class LocalMap {
       else if(e.key==='+'||e.key==='='){e.preventDefault();this.zoom('in');}
       else if(e.key==='-'){e.preventDefault();this.zoom('out');}
     });
-    this.el.addEventListener('keydown',e=>{if(e.key==='Escape'&&!this.popup.hidden){this.closePopup();this.el.focus();}});
     this.el.addEventListener('wheel',e=>{
       e.preventDefault();const r=this.el.getBoundingClientRect();
       this.zoomAt(Math.exp(-e.deltaY*(e.deltaMode?0.05:0.0022)),e.clientX-r.left,e.clientY-r.top);
     },{passive:false});
     this.el.addEventListener('dblclick',e=>{
-      if(e.target.closest('button,.nrw-map-popup'))return;
+      if(e.target.closest('button'))return;
       const r=this.el.getBoundingClientRect();this.zoomAt(2,e.clientX-r.left,e.clientY-r.top);
     });
     this.el.addEventListener('pointerdown',e=>this.down(e));
@@ -42,7 +41,6 @@ export class LocalMap {
     for(const type of ['pointerup','pointercancel','lostpointercapture'])this.el.addEventListener(type,e=>this.up(e));
     // A drag that starts on a pin must not also count as a click on it.
     this.el.addEventListener('click',e=>{if(this.moved){e.stopPropagation();e.preventDefault();this.moved=false;}},true);
-    this.el.addEventListener('click',e=>{if(!this.popup.hidden&&!e.target.closest('.nrw-map-popup,.nrw-pin'))this.closePopup();});
     this.resizeObserver=new ResizeObserver(()=>{if(this.w&&this.h){if(!this.k)this.fit(NRW,16);this.draw();}});
     this.resizeObserver.observe(this.el);
   }
@@ -91,7 +89,7 @@ export class LocalMap {
   }
   schedule(){if(!this.raf)this.raf=requestAnimationFrame(()=>{this.raf=0;this.draw();});}
   down(e){
-    if(e.button>0||e.target.closest('.nrw-map-popup'))return;
+    if(e.button>0)return;
     this.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     this.startGesture();if(this.pointers.size===1)this.moved=false;
   }
@@ -110,7 +108,7 @@ export class LocalMap {
     if(g.type==='drag'&&p.length===1){
       const dx=p[0].x-g.x,dy=p[0].y-g.y;
       if(!this.moved&&Math.hypot(dx,dy)<DRAG_PX)return;
-      if(!this.moved){this.moved=true;this.el.setPointerCapture(e.pointerId);this.el.classList.add('is-dragging');this.closePopup();}
+      if(!this.moved){this.moved=true;this.el.setPointerCapture(e.pointerId);this.el.classList.add('is-dragging');this.hideTip();}
       this.cx=g.cx-dx/(this.k*COS);this.cy=g.cy+dy/this.k;this.schedule();
     } else if(g.type==='pinch'&&p.length===2){
       this.moved=true;
@@ -124,32 +122,18 @@ export class LocalMap {
     this.el.classList.remove('is-dragging');
     if(this.pointers.size)this.startGesture();else this.gesture=null;
   }
-  closePopup(){if(!this.popup.hidden){this.popup.hidden=true;this.popup.replaceChildren();}}
-  openPopup(group,x,y){
-    this.popup.replaceChildren();
-    const list=document.createElement('ul');
-    for(const r of group.records){
-      const li=document.createElement('li'),b=document.createElement('button');
-      b.type='button';b.innerHTML=`<span>${esc(r.name)}</span><small>${esc(r.city)}</small>`;
-      b.addEventListener('click',()=>{this.closePopup();this.onSelect(r.id);});li.append(b);list.append(li);
-    }
-    this.popup.append(list);this.popup.hidden=false;
-    const pw=Math.min(280,this.w-24);this.popup.style.width=pw+'px';
-    this.popup.style.left=Math.max(12,Math.min(this.w-pw-12,x-pw/2))+'px';
-    const below=y<this.h/2;this.popup.style.top=below?(y+26)+'px':'';this.popup.style.bottom=below?'':(this.h-y+26)+'px';
-    this.popup.querySelector('button').focus({preventScroll:true});
+  closePopup(){this.hideTip();}
+  hideTip(){this.tip.hidden=true;}
+  showTip(r,x,y){
+    const t=this.t,lang=document.documentElement.lang,desc=r['description_'+lang]||r.description_ja;
+    const type=t.types?.[TYPES.indexOf(r.facility_type)]||'';
+    this.tip.innerHTML=`<strong>${esc(r.name)}</strong><span>${esc(r.city)}${type?' · '+esc(type):''}</span>${desc?`<p>${esc(desc)}</p>`:''}`;
+    this.tip.hidden=false;
+    const tw=this.tip.offsetWidth,th=this.tip.offsetHeight;
+    let left=x+14,top=y-th/2;if(left+tw>this.w-8)left=x-14-tw;
+    this.tip.style.left=Math.max(8,left)+'px';this.tip.style.top=Math.max(8,Math.min(this.h-th-8,top))+'px';
   }
-  clusters(){
-    const groups=[],pad=30;
-    for(const r of this.records){
-      const [x,y]=this.project(r.longitude,r.latitude);
-      if(x<-pad||y<-pad||x>this.w+pad||y>this.h+pad)continue;
-      const g=groups.find(g=>Math.abs(g.x-x)<CLUSTER_PX&&Math.abs(g.y-y)<CLUSTER_PX);
-      if(g){g.records.push(r);g.sx+=x;g.sy+=y;g.x=g.sx/g.records.length;g.y=g.sy/g.records.length;}
-      else groups.push({records:[r],x,y,sx:x,sy:y});
-    }
-    return groups;
-  }
+  highlight(id){for(const [key,dot] of this.dots)dot.classList.toggle('is-hover',key===id);}
   draw(){
     if(!this.w||!this.h)return;
     if(!this.k)this.fit(NRW,16);
@@ -165,32 +149,27 @@ export class LocalMap {
     const caption=this.records.length?'':`<text class="nrw-map-caption" x="${cx}" y="${cy}" text-anchor="middle">NORDRHEIN<tspan x="${cx}" dy="23">WESTFALEN</tspan></text>`;
     this.svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
     this.svg.innerHTML=`<path class="nrw-land" d="${d}"/>${caption}${cities}<text class="nrw-attribution" x="${w-8}" y="${h-8}" text-anchor="end">Grenze © OpenStreetMap</text>`;
-    const showNames=zoom>=6;
-    const fragment=document.createDocumentFragment();
-    for(const g of this.clusters()){
-      const one=g.records.length===1,r=g.records[0],chosen=g.records.some(r=>r.id===this.selected);
-      const b=document.createElement('button');b.type='button';
-      b.className='nrw-pin '+(one?'nrw-pin--one':'nrw-pin--group');
-      b.style.left=g.x+'px';b.style.top=g.y+'px';
-      b.setAttribute('aria-pressed',String(chosen));
-      if(one){
-        b.innerHTML=`<span aria-hidden="true">${SYMBOLS[r.facility_type]||'●'}</span><span class="nrw-pin-label${showNames||chosen?' is-shown':''}">${esc(r.name)}</span>`;
-        b.setAttribute('aria-label',`${r.name}, ${r.city}`);
-        b.addEventListener('click',()=>this.onSelect(r.id));
-      } else {
-        b.textContent=String(g.records.length);
-        b.setAttribute('aria-label',g.records.map(r=>r.name).join(', '));
-        b.addEventListener('click',e=>{
-          e.stopPropagation();
-          const lons=g.records.map(r=>r.longitude),lats=g.records.map(r=>r.latitude);
-          const box=[Math.min(...lons),Math.min(...lats),Math.max(...lons),Math.max(...lats)];
-          const spread=Math.max((box[2]-box[0])*COS,box[3]-box[1]);
-          if(spread<.002||this.k>=MAX_K*.5)this.openPopup(g,g.x,g.y);
-          else{this.fit(box,70);this.closePopup();this.draw();}
-        });
-      }
-      if(chosen)b.classList.add('is-selected');
-      fragment.append(b);
+    const pts=[];
+    for(const r of this.records){const [x,y]=this.project(r.longitude,r.latitude);if(x>-20&&y>-20&&x<w+20&&y<h+20)pts.push({r,x,y});}
+    // Places in the same building would sit on top of each other: spread them on a small ring.
+    const used=new Set();
+    for(const p of pts){
+      if(used.has(p))continue;
+      const same=pts.filter(q=>!used.has(q)&&Math.abs(q.x-p.x)<3&&Math.abs(q.y-p.y)<3);same.forEach(q=>used.add(q));
+      if(same.length>1)same.forEach((q,i)=>{const a=i/same.length*2*Math.PI-Math.PI/2;q.x+=Math.cos(a)*7;q.y+=Math.sin(a)*7;});
+    }
+    const fragment=document.createDocumentFragment();this.dots=new Map();
+    for(const {r,x,y} of pts){
+      const b=document.createElement('button');b.type='button';b.className='nrw-dot';
+      b.style.left=x+'px';b.style.top=y+'px';
+      const chosen=r.id===this.selected;b.setAttribute('aria-pressed',String(chosen));if(chosen)b.classList.add('is-selected');
+      b.setAttribute('aria-label',`${r.name}, ${r.city}`);
+      b.addEventListener('pointerenter',()=>{if(!this.gesture||!this.moved)this.showTip(r,x,y);});
+      b.addEventListener('pointerleave',()=>this.hideTip());
+      b.addEventListener('focus',()=>this.showTip(r,x,y));
+      b.addEventListener('blur',()=>this.hideTip());
+      b.addEventListener('click',()=>this.onSelect(r.id));
+      this.dots.set(r.id,b);fragment.append(b);
     }
     this.layer.replaceChildren(fragment);
   }
