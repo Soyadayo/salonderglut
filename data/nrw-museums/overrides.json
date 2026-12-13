@@ -1,299 +1,669 @@
 {
   "nrw-0001": {
     "description_en": "20th-century art: Klee, Kandinsky, Pollock and more",
-    "description_de": "Kunst des 20. Jahrhunderts, etwa Klee, Kandinsky und Pollock"
+    "description_de": "Kunst des 20. Jahrhunderts, etwa Klee, Kandinsky und Pollock",
+    "latitude": 51.228636,
+    "longitude": 6.77568,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0002": {
     "description_en": "International contemporary art",
-    "description_de": "Internationale Gegenwartskunst"
+    "description_de": "Internationale Gegenwartskunst",
+    "latitude": 51.216545,
+    "longitude": 6.773972,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0003": {
     "description_en": "Painting, glass and design from the Middle Ages to today",
-    "description_de": "Malerei, Glas und Design vom Mittelalter bis heute"
+    "description_de": "Malerei, Glas und Design vom Mittelalter bis heute",
+    "latitude": 51.234998,
+    "longitude": 6.773104,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0004": {
     "description_en": "Photography and digital culture",
-    "description_de": "Fotografie und digitale Kultur"
+    "description_de": "Fotografie und digitale Kultur",
+    "latitude": 51.233209,
+    "longitude": 6.77207,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0005": {
     "description_en": "Temporary shows of contemporary art",
-    "description_de": "Wechselausstellungen zur Gegenwartskunst"
+    "description_de": "Wechselausstellungen zur Gegenwartskunst",
+    "latitude": 51.227542,
+    "longitude": 6.77578,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0006": {
     "description_en": "Ceramics from around the world",
-    "description_de": "Keramik aus aller Welt"
+    "description_de": "Keramik aus aller Welt",
+    "latitude": 51.223832,
+    "longitude": 6.771095,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0007": {
     "description_en": "Young contemporary art",
-    "description_de": "Junge Gegenwartskunst"
+    "description_de": "Junge Gegenwartskunst",
+    "latitude": 51.21982,
+    "longitude": 6.766711,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0008": {
     "description_en": "Video and time-based art",
-    "description_de": "Video und zeitbasierte Kunst"
+    "description_de": "Video und zeitbasierte Kunst",
+    "latitude": 51.232065,
+    "longitude": 6.743007,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0009": {
     "description_en": "Temporary shows of contemporary art",
-    "description_de": "Wechselausstellungen zur Gegenwartskunst"
+    "description_de": "Wechselausstellungen zur Gegenwartskunst",
+    "latitude": 51.214768,
+    "longitude": 6.753124,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0010": {
     "description_en": "19th century to today, plus photography and posters",
-    "description_de": "Vom 19. Jahrhundert bis heute, dazu Fotografie und Plakate"
+    "description_de": "Vom 19. Jahrhundert bis heute, dazu Fotografie und Plakate",
+    "latitude": 51.442529,
+    "longitude": 7.004743,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0011": {
     "description_en": "Contemporary product design",
-    "description_de": "Zeitgenössisches Produktdesign"
+    "description_de": "Zeitgenössisches Produktdesign",
+    "latitude": 51.485864,
+    "longitude": 7.042187,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0012": {
     "description_en": "Medieval cathedral treasures",
-    "description_de": "Mittelalterlicher Domschatz"
+    "description_de": "Mittelalterlicher Domschatz",
+    "latitude": 51.455727,
+    "longitude": 7.013943,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0013": {
     "description_en": "African art and ritual objects",
-    "description_de": "Afrikanische Kunst und Ritualobjekte"
+    "description_de": "Afrikanische Kunst und Ritualobjekte",
+    "latitude": 51.440779,
+    "longitude": 7.006157,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0014": {
     "description_en": "Lehmbruck and modern and contemporary sculpture",
-    "description_de": "Lehmbruck und Skulptur der Moderne und Gegenwart"
+    "description_de": "Lehmbruck und Skulptur der Moderne und Gegenwart",
+    "latitude": 51.429621,
+    "longitude": 6.765553,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0015": {
     "description_en": "Postwar German art",
-    "description_de": "Deutsche Nachkriegskunst"
+    "description_de": "Deutsche Nachkriegskunst",
+    "latitude": 51.441185,
+    "longitude": 6.774376,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0016": {
     "description_en": "Ancient and contemporary works set side by side",
-    "description_de": "Antike und Gegenwart im direkten Gegenüber"
+    "description_de": "Antike und Gegenwart im direkten Gegenüber",
+    "latitude": 51.428603,
+    "longitude": 6.769885,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0017": {
     "description_en": "Modern and contemporary art",
-    "description_de": "Moderne und Gegenwartskunst"
+    "description_de": "Moderne und Gegenwartskunst",
+    "latitude": 51.42951,
+    "longitude": 6.882553,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0018": {
     "description_en": "Temporary shows of photography, comics, pop art and more",
-    "description_de": "Wechselausstellungen zu Fotografie, Comic, Pop Art und mehr"
+    "description_de": "Wechselausstellungen zu Fotografie, Comic, Pop Art und mehr",
+    "latitude": 51.492074,
+    "longitude": 6.86078,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0019": {
     "description_en": "Contemporary art",
-    "description_de": "Gegenwartskunst"
+    "description_de": "Gegenwartskunst",
+    "latitude": 51.47532,
+    "longitude": 6.849647,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0020": {
     "description_en": "Modern and contemporary art and applied arts",
-    "description_de": "Moderne und Gegenwartskunst, Kunsthandwerk"
+    "description_de": "Moderne und Gegenwartskunst, Kunsthandwerk",
+    "latitude": 51.330309,
+    "longitude": 6.559452,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0021": {
     "description_en": "Contemporary art in two villas by Mies",
-    "description_de": "Gegenwartskunst in zwei Villen von Mies"
+    "description_de": "Gegenwartskunst in zwei Villen von Mies",
+    "latitude": 51.34687,
+    "longitude": 6.581854,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0022": {
     "description_en": "Textiles from around the world",
-    "description_de": "Textilien aus aller Welt"
+    "description_de": "Textilien aus aller Welt",
+    "latitude": 51.333838,
+    "longitude": 6.637111,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0023": {
     "description_en": "Art from the 20th century on",
-    "description_de": "Kunst ab dem 20. Jahrhundert"
+    "description_de": "Kunst ab dem 20. Jahrhundert",
+    "latitude": 51.19306,
+    "longitude": 6.432999,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0024": {
     "description_en": "Renaissance and Baroque art and applied arts",
-    "description_de": "Kunst und Kunsthandwerk aus Renaissance und Barock"
+    "description_de": "Kunst und Kunsthandwerk aus Renaissance und Barock",
+    "latitude": 51.181673,
+    "longitude": 6.480886,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0025": {
     "description_en": "19th century to today, with a focus on Expressionism",
-    "description_de": "Vom 19. Jahrhundert bis heute, Schwerpunkt Expressionismus"
+    "description_de": "Vom 19. Jahrhundert bis heute, Schwerpunkt Expressionismus",
+    "latitude": 51.257437,
+    "longitude": 7.146639,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0026": {
     "description_en": "Outdoor sculpture and temporary shows",
-    "description_de": "Skulpturen im Freien und Wechselausstellungen"
+    "description_de": "Skulpturen im Freien und Wechselausstellungen",
+    "latitude": 51.252928,
+    "longitude": 7.168022,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0027": {
     "description_en": "Work by persecuted artists",
-    "description_de": "Werke verfolgter Künstlerinnen und Künstler"
+    "description_de": "Werke verfolgter Künstlerinnen und Künstler",
+    "latitude": 51.203472,
+    "longitude": 7.073624,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0028": {
     "description_en": "Pavilions scattered through open landscape",
-    "description_de": "Pavillons, verstreut in der Landschaft"
+    "description_de": "Pavillons, verstreut in der Landschaft",
+    "latitude": 51.14461,
+    "longitude": 6.658218,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0029": {
     "description_en": "Architecture and art on a former missile base",
-    "description_de": "Architektur und Kunst auf einer ehemaligen Raketenstation"
+    "description_de": "Architektur und Kunst auf einer ehemaligen Raketenstation",
+    "latitude": 51.152891,
+    "longitude": 6.643139,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0030": {
     "description_en": "Japanese art and modern and contemporary art",
-    "description_de": "Japanische Kunst, Moderne und Gegenwartskunst"
+    "description_de": "Japanische Kunst, Moderne und Gegenwartskunst",
+    "latitude": 51.152276,
+    "longitude": 6.644517,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0031": {
     "description_en": "Symbolism, naive art and local history",
-    "description_de": "Symbolismus, naive Kunst und Regionalgeschichte"
+    "description_de": "Symbolismus, naive Kunst und Regionalgeschichte",
+    "latitude": 51.194235,
+    "longitude": 6.698405,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0032": {
     "description_en": "A hall for sculpture",
-    "description_de": "Ausstellungshalle für Skulptur"
+    "description_de": "Ausstellungshalle für Skulptur",
+    "latitude": 51.150927,
+    "longitude": 6.647202,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0033": {
     "description_en": "Middle Ages to today, including early Beuys",
-    "description_de": "Vom Mittelalter bis heute, darunter frühe Werke von Beuys"
+    "description_de": "Vom Mittelalter bis heute, darunter frühe Werke von Beuys",
+    "latitude": 51.795613,
+    "longitude": 6.125295,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0034": {
     "description_en": "Romantic landscape painting",
-    "description_de": "Landschaftsmalerei der Romantik"
+    "description_de": "Landschaftsmalerei der Romantik",
+    "latitude": 51.78989,
+    "longitude": 6.13779,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0035": {
     "description_en": "The Beuys collection",
-    "description_de": "Sammlung Beuys"
+    "description_de": "Sammlung Beuys",
+    "latitude": 51.755296,
+    "longitude": 6.236573,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0036": {
     "description_en": "Local art and history",
-    "description_de": "Kunst und Geschichte der Region"
+    "description_de": "Kunst und Geschichte der Region",
+    "latitude": 51.738816,
+    "longitude": 6.2935,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0037": {
     "description_en": "Local art and temporary shows",
-    "description_de": "Kunst der Region und Wechselausstellungen"
+    "description_de": "Kunst der Region und Wechselausstellungen",
+    "latitude": 51.675293,
+    "longitude": 6.161694,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0038": {
     "description_en": "Local art and temporary shows",
-    "description_de": "Kunst der Region und Wechselausstellungen"
+    "description_de": "Kunst der Region und Wechselausstellungen",
+    "latitude": 51.788832,
+    "longitude": 6.007735,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0039": {
     "description_en": "Otto Pankok",
-    "description_de": "Otto Pankok"
+    "description_de": "Otto Pankok",
+    "latitude": 51.709983,
+    "longitude": 6.699679,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0040": {
     "description_en": "Local art and history",
-    "description_de": "Kunst und Geschichte der Region"
+    "description_de": "Kunst und Geschichte der Region",
+    "latitude": 51.75955,
+    "longitude": 6.399387,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0041": {
     "description_en": "Contemporary art",
-    "description_de": "Gegenwartskunst"
+    "description_de": "Gegenwartskunst",
+    "latitude": 51.833843,
+    "longitude": 6.242005,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0042": {
     "description_en": "20th-century art, Pop Art and Picasso",
-    "description_de": "Kunst des 20. Jahrhunderts, Pop Art und Picasso"
+    "description_de": "Kunst des 20. Jahrhunderts, Pop Art und Picasso",
+    "latitude": 50.940835,
+    "longitude": 6.960022,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0043": {
     "description_en": "Painting from the Middle Ages to Impressionism",
-    "description_de": "Malerei vom Mittelalter bis zum Impressionismus"
+    "description_de": "Malerei vom Mittelalter bis zum Impressionismus",
+    "latitude": 50.93741,
+    "longitude": 6.958443,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0044": {
     "description_en": "Medieval Christian art",
-    "description_de": "Christliche Kunst des Mittelalters"
+    "description_de": "Christliche Kunst des Mittelalters",
+    "latitude": 50.934791,
+    "longitude": 6.951663,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0045": {
     "description_en": "Applied arts and design",
-    "description_de": "Kunsthandwerk und Design"
+    "description_de": "Kunsthandwerk und Design",
+    "latitude": 50.939764,
+    "longitude": 6.954842,
+    "coordinate_status": "verified",
+    "coordinate_source": "Wikipedia · OpenStreetMap (street) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0046": {
     "description_en": "Art from China, Japan and Korea",
-    "description_de": "Kunst aus China, Japan und Korea"
+    "description_de": "Kunst aus China, Japan und Korea",
+    "latitude": 50.935203,
+    "longitude": 6.925869,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0047": {
     "description_en": "Antiquity to today (the archdiocese's art museum)",
-    "description_de": "Von der Antike bis heute (Kunstmuseum des Erzbistums)"
+    "description_de": "Von der Antike bis heute (Kunstmuseum des Erzbistums)",
+    "latitude": 50.938586,
+    "longitude": 6.953989,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0048": {
     "description_en": "Käthe Kollwitz",
-    "description_de": "Käthe Kollwitz"
+    "description_de": "Käthe Kollwitz",
+    "latitude": 50.936951,
+    "longitude": 6.946371,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0049": {
     "description_en": "A building of artists' studios",
-    "description_de": "Haus mit Künstlerateliers"
+    "description_de": "Haus mit Künstlerateliers",
+    "latitude": 50.924819,
+    "longitude": 6.966199,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0050": {
     "description_en": "Macke and Rhenish Expressionism, postwar German art",
-    "description_de": "Macke und der Rheinische Expressionismus, deutsche Nachkriegskunst"
+    "description_de": "Macke und der Rheinische Expressionismus, deutsche Nachkriegskunst",
+    "latitude": 50.715234,
+    "longitude": 7.120898,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0051": {
     "description_en": "Large temporary exhibitions",
-    "description_de": "Große Wechselausstellungen"
+    "description_de": "Große Wechselausstellungen",
+    "latitude": 50.714182,
+    "longitude": 7.122022,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0052": {
     "description_en": "August Macke",
-    "description_de": "August Macke"
+    "description_de": "August Macke",
+    "latitude": 50.737472,
+    "longitude": 7.08632,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0053": {
     "description_en": "Ancient sculpture and plaster casts",
-    "description_de": "Antike Skulptur und Gipsabgüsse"
+    "description_de": "Antike Skulptur und Gipsabgüsse",
+    "latitude": 50.752052,
+    "longitude": 7.097383,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0054": {
     "description_en": "The history of calculating machines, and Constructivist art",
-    "description_de": "Geschichte der Rechenmaschinen und konstruktive Kunst"
+    "description_de": "Geschichte der Rechenmaschinen und konstruktive Kunst",
+    "latitude": 50.730541,
+    "longitude": 7.104941,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0055": {
     "description_en": "Art by women",
-    "description_de": "Kunst von Frauen"
+    "description_de": "Kunst von Frauen",
+    "latitude": 50.740744,
+    "longitude": 7.092344,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0056": {
     "description_en": "Painting from the Rhineland",
-    "description_de": "Malerei aus dem Rheinland"
+    "description_de": "Malerei aus dem Rheinland",
+    "latitude": 50.735681,
+    "longitude": 7.093869,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0057": {
     "description_en": "Contemporary art",
-    "description_de": "Gegenwartskunst"
+    "description_de": "Gegenwartskunst",
+    "latitude": 50.739006,
+    "longitude": 7.086525,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0058": {
     "description_en": "International contemporary art",
-    "description_de": "Internationale Gegenwartskunst"
+    "description_de": "Internationale Gegenwartskunst",
+    "latitude": 50.781115,
+    "longitude": 6.101733,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0059": {
     "description_en": "From medieval sculpture to Baroque painting",
-    "description_de": "Von der mittelalterlichen Skulptur bis zur Malerei des Barock"
+    "description_de": "Von der mittelalterlichen Skulptur bis zur Malerei des Barock",
+    "latitude": 50.773485,
+    "longitude": 6.095271,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0060": {
     "description_en": "Contemporary art collected by the state of NRW",
-    "description_de": "Gegenwartskunst aus der Sammlung des Landes NRW"
+    "description_de": "Gegenwartskunst aus der Sammlung des Landes NRW",
+    "latitude": 50.729085,
+    "longitude": 6.181938,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0061": {
     "description_en": "Contemporary art in a palace",
-    "description_de": "Gegenwartskunst in einem Schloss"
+    "description_de": "Gegenwartskunst in einem Schloss",
+    "latitude": 51.036135,
+    "longitude": 7.032294,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0062": {
     "description_en": "Art on paper",
-    "description_de": "Kunst auf Papier"
+    "description_de": "Kunst auf Papier",
+    "latitude": 50.990886,
+    "longitude": 7.130569,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0063": {
     "description_en": "Max Ernst",
-    "description_de": "Max Ernst"
+    "description_de": "Max Ernst",
+    "latitude": 50.830238,
+    "longitude": 6.909426,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0064": {
     "description_en": "Contemporary ceramics",
-    "description_de": "Zeitgenössische Keramik"
+    "description_de": "Zeitgenössische Keramik",
+    "latitude": 50.909858,
+    "longitude": 6.829238,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0065": {
     "description_en": "Original picture-book illustrations",
-    "description_de": "Originalillustrationen aus Bilderbüchern"
+    "description_de": "Originalillustrationen aus Bilderbüchern",
+    "latitude": 50.817297,
+    "longitude": 7.165823,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0066": {
     "description_en": "Modern and contemporary art, art on paper",
-    "description_de": "Moderne und Gegenwartskunst, Kunst auf Papier"
+    "description_de": "Moderne und Gegenwartskunst, Kunst auf Papier",
+    "latitude": 50.801448,
+    "longitude": 6.47925,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0067": {
     "description_en": "Stained glass",
-    "description_de": "Glasmalerei"
+    "description_de": "Glasmalerei",
+    "latitude": 50.979722,
+    "longitude": 6.269167,
+    "coordinate_status": "verified",
+    "coordinate_source": "Wikipedia · OpenStreetMap (street) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0068": {
     "description_en": "Local pottery",
-    "description_de": "Töpferware aus der Region"
+    "description_de": "Töpferware aus der Region",
+    "latitude": 50.815674,
+    "longitude": 6.354269,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0069": {
     "description_en": "Art of the Begas family and local history",
-    "description_de": "Kunst der Familie Begas und Regionalgeschichte"
+    "description_de": "Kunst der Familie Begas und Regionalgeschichte",
+    "latitude": 51.060208,
+    "longitude": 6.092452,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0070": {
     "description_en": "Photography and contemporary art",
-    "description_de": "Fotografie und Gegenwartskunst"
+    "description_de": "Fotografie und Gegenwartskunst",
+    "latitude": 50.554901,
+    "longitude": 6.244292,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0071": {
     "description_en": "Middle Ages to today",
-    "description_de": "Vom Mittelalter bis heute"
+    "description_de": "Vom Mittelalter bis heute",
+    "latitude": 51.961382,
+    "longitude": 7.62427,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0072": {
     "description_en": "Picasso's prints",
-    "description_de": "Druckgrafik von Picasso"
+    "description_de": "Druckgrafik von Picasso",
+    "latitude": 51.960215,
+    "longitude": 7.626378,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0073": {
     "description_en": "Contemporary art",
-    "description_de": "Gegenwartskunst"
+    "description_de": "Gegenwartskunst",
+    "latitude": 51.951982,
+    "longitude": 7.644271,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0074": {
     "description_en": "Outsider art",
-    "description_de": "Outsider Art"
+    "description_de": "Outsider Art",
+    "latitude": 51.877261,
+    "longitude": 7.564014,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0075": {
     "description_en": "Porcelain",
@@ -301,23 +671,48 @@
   },
   "nrw-0076": {
     "description_en": "Modern and contemporary art, kinetic art",
-    "description_de": "Moderne und Gegenwartskunst, kinetische Kunst"
+    "description_de": "Moderne und Gegenwartskunst, kinetische Kunst",
+    "latitude": 51.57683,
+    "longitude": 7.054108,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0077": {
     "description_en": "Josef Albers",
-    "description_de": "Josef Albers"
+    "description_de": "Josef Albers",
+    "latitude": 51.5317,
+    "longitude": 6.918264,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0078": {
     "description_en": "Contemporary art",
-    "description_de": "Gegenwartskunst"
+    "description_de": "Gegenwartskunst",
+    "latitude": 51.617107,
+    "longitude": 7.20276,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0079": {
     "description_en": "Icons",
-    "description_de": "Ikonen"
+    "description_de": "Ikonen",
+    "latitude": 51.615432,
+    "longitude": 7.19723,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0080": {
     "description_en": "The Polish avant-garde",
-    "description_de": "Polnische Avantgarde"
+    "description_de": "Polnische Avantgarde",
+    "latitude": 51.615246,
+    "longitude": 7.196698,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0081": {
     "description_en": "Outdoor sculpture and an exhibition hall",
@@ -325,206 +720,461 @@
   },
   "nrw-0082": {
     "description_en": "Modern and contemporary art",
-    "description_de": "Moderne und Gegenwartskunst"
+    "description_de": "Moderne und Gegenwartskunst",
+    "latitude": 51.76323,
+    "longitude": 7.885688,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0083": {
     "description_en": "Fritz Winter",
-    "description_de": "Fritz Winter"
+    "description_de": "Fritz Winter",
+    "latitude": 51.758629,
+    "longitude": 7.902803,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0084": {
     "description_en": "Medieval religious art and local history",
-    "description_de": "Sakrale Kunst des Mittelalters und Regionalgeschichte"
+    "description_de": "Sakrale Kunst des Mittelalters und Regionalgeschichte",
+    "latitude": 51.712617,
+    "longitude": 8.259323,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0085": {
     "description_en": "Contemporary art in a former monastery",
-    "description_de": "Gegenwartskunst in einem ehemaligen Kloster"
+    "description_de": "Gegenwartskunst in einem ehemaligen Kloster",
+    "latitude": 52.287126,
+    "longitude": 7.623819,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0086": {
     "description_en": "Bauhaus",
-    "description_de": "Bauhaus"
+    "description_de": "Bauhaus",
+    "latitude": 52.12697,
+    "longitude": 7.397138,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0087": {
     "description_en": "Contemporary art",
-    "description_de": "Gegenwartskunst"
+    "description_de": "Gegenwartskunst",
+    "latitude": 52.093033,
+    "longitude": 7.610767,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0088": {
     "description_en": "Modern and contemporary art",
-    "description_de": "Moderne und Gegenwartskunst"
+    "description_de": "Moderne und Gegenwartskunst",
+    "latitude": 52.018123,
+    "longitude": 8.526148,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0089": {
     "description_en": "European applied arts and design",
-    "description_de": "Europäisches Kunsthandwerk und Design"
+    "description_de": "Europäisches Kunsthandwerk und Design",
+    "latitude": 52.022467,
+    "longitude": 8.545716,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0090": {
     "description_en": "Art and design",
-    "description_de": "Kunst und Design"
+    "description_de": "Kunst und Design",
+    "latitude": 52.121016,
+    "longitude": 8.6683,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0091": {
     "description_en": "A house covered inside with wood carving",
-    "description_de": "Ein Wohnhaus, innen ganz mit Schnitzwerk bedeckt"
+    "description_de": "Ein Wohnhaus, innen ganz mit Schnitzwerk bedeckt",
+    "latitude": 52.02585,
+    "longitude": 8.917571,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0092": {
     "description_en": "The Weser Renaissance",
-    "description_de": "Weserrenaissance"
+    "description_de": "Weserrenaissance",
+    "latitude": 52.021359,
+    "longitude": 8.916291,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0093": {
     "description_en": "Religious art from the diocese",
-    "description_de": "Sakrale Kunst aus dem Erzbistum"
+    "description_de": "Sakrale Kunst aus dem Erzbistum",
+    "latitude": 51.718465,
+    "longitude": 8.755227,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0094": {
     "description_en": "Contemporary art",
-    "description_de": "Gegenwartskunst"
+    "description_de": "Gegenwartskunst",
+    "latitude": 51.716674,
+    "longitude": 8.754913,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0095": {
     "description_en": "Church furnishings and the sculpture workshops",
-    "description_de": "Kirchenausstattung und Bildhauerwerkstätten"
+    "description_de": "Kirchenausstattung und Bildhauerwerkstätten",
+    "latitude": 51.834454,
+    "longitude": 8.31582,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0096": {
     "description_en": "Temporary shows",
-    "description_de": "Wechselausstellungen"
+    "description_de": "Wechselausstellungen",
+    "latitude": 51.867933,
+    "longitude": 8.31339,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0097": {
     "description_en": "Sculpture park and temporary shows",
-    "description_de": "Skulpturenpark und Wechselausstellungen"
+    "description_de": "Skulpturenpark und Wechselausstellungen",
+    "latitude": 51.808898,
+    "longitude": 8.429092,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0098": {
     "description_en": "Childhood work by well-known artists",
-    "description_de": "Kinder- und Jugendwerke bekannter Künstler"
+    "description_de": "Kinder- und Jugendwerke bekannter Künstler",
+    "latitude": 52.060943,
+    "longitude": 8.362755,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0099": {
     "description_en": "Peter August Böckstiegel",
-    "description_de": "Peter August Böckstiegel"
+    "description_de": "Peter August Böckstiegel",
+    "latitude": 52.073563,
+    "longitude": 8.43798,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0100": {
     "description_en": "Local art and history",
-    "description_de": "Kunst und Geschichte der Region"
+    "description_de": "Kunst und Geschichte der Region",
+    "latitude": 51.487801,
+    "longitude": 9.147661,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0101": {
     "description_en": "Glass",
-    "description_de": "Glas"
+    "description_de": "Glas",
+    "latitude": 51.73601,
+    "longitude": 9.01997,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0102": {
     "description_en": "Expressionism and Fluxus",
-    "description_de": "Expressionismus und Fluxus"
+    "description_de": "Expressionismus und Fluxus",
+    "latitude": 51.515,
+    "longitude": 7.453619,
+    "coordinate_status": "verified",
+    "coordinate_source": "Wikipedia · OpenStreetMap (street) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0103": {
     "description_en": "Painting, applied arts and cultural history",
-    "description_de": "Malerei, Kunsthandwerk und Kulturgeschichte"
+    "description_de": "Malerei, Kunsthandwerk und Kulturgeschichte",
+    "latitude": 51.516669,
+    "longitude": 7.462981,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0104": {
     "description_en": "Famous paintings shown as digital projections",
-    "description_de": "Berühmte Gemälde als digitale Projektion"
+    "description_de": "Berühmte Gemälde als digitale Projektion",
+    "latitude": 51.488599,
+    "longitude": 7.488634,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0105": {
     "description_en": "Postwar art",
-    "description_de": "Kunst nach 1945"
+    "description_de": "Kunst nach 1945",
+    "latitude": 51.486824,
+    "longitude": 7.220942,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0106": {
     "description_en": "Modern and contemporary art",
-    "description_de": "Moderne und Gegenwartskunst"
+    "description_de": "Moderne und Gegenwartskunst",
+    "latitude": 51.444158,
+    "longitude": 7.261005,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0107": {
     "description_en": "Pavilions in a park and an underground gallery",
-    "description_de": "Pavillons im Park und Räume unter der Erde"
+    "description_de": "Pavillons im Park und Räume unter der Erde",
+    "latitude": 51.448372,
+    "longitude": 7.189246,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0108": {
     "description_en": "Expressionism, modern and contemporary art",
-    "description_de": "Expressionismus, Moderne und Gegenwart"
+    "description_de": "Expressionismus, Moderne und Gegenwart",
+    "latitude": 51.355685,
+    "longitude": 7.473471,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0109": {
     "description_en": "Emil Schumacher",
-    "description_de": "Emil Schumacher"
+    "description_de": "Emil Schumacher",
+    "latitude": 51.355685,
+    "longitude": 7.473471,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0110": {
     "description_en": "Modern and contemporary art, and Egypt",
-    "description_de": "Moderne und Gegenwartskunst, dazu Ägypten"
+    "description_de": "Moderne und Gegenwartskunst, dazu Ägypten",
+    "latitude": 51.676922,
+    "longitude": 7.810462,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0111": {
     "description_en": "Modern and contemporary art",
-    "description_de": "Moderne und Gegenwartskunst"
+    "description_de": "Moderne und Gegenwartskunst",
+    "latitude": 51.551425,
+    "longitude": 7.211371,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0112": {
     "description_en": "Contemporary art",
-    "description_de": "Gegenwartskunst"
+    "description_de": "Gegenwartskunst",
+    "latitude": 51.522378,
+    "longitude": 7.225627,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0113": {
     "description_en": "German modern and contemporary art",
-    "description_de": "Deutsche Kunst der Moderne und Gegenwart"
+    "description_de": "Deutsche Kunst der Moderne und Gegenwart",
+    "latitude": 51.434545,
+    "longitude": 7.338438,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0114": {
     "description_en": "Light art",
-    "description_de": "Lichtkunst"
+    "description_de": "Lichtkunst",
+    "latitude": 51.535001,
+    "longitude": 7.685532,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0115": {
     "description_en": "Temporary shows of modern art",
-    "description_de": "Wechselausstellungen zur Moderne"
+    "description_de": "Wechselausstellungen zur Moderne",
+    "latitude": 51.487988,
+    "longitude": 7.646116,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · Wikipedia · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0116": {
     "description_en": "Morgner and modern art",
-    "description_de": "Morgner und die Kunst der Moderne"
+    "description_de": "Morgner und die Kunst der Moderne",
+    "latitude": 51.571131,
+    "longitude": 8.108298,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0117": {
     "description_en": "A collection built around the Rubens Prize winners",
-    "description_de": "Sammlung der Rubenspreisträger"
+    "description_de": "Sammlung der Rubenspreisträger",
+    "latitude": 50.873782,
+    "longitude": 8.022386,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0118": {
     "description_en": "Temporary shows",
-    "description_de": "Wechselausstellungen"
+    "description_de": "Wechselausstellungen",
+    "latitude": 51.145829,
+    "longitude": 8.287051,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0119": {
     "description_en": "Founded in 1829, one of the oldest Kunstvereine in Germany",
-    "description_de": "Gegründet 1829, einer der ältesten Kunstvereine in Deutschland"
+    "description_de": "Gegründet 1829, einer der ältesten Kunstvereine in Deutschland",
+    "latitude": 51.227542,
+    "longitude": 6.77578,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0120": {
     "description_en": "Contemporary art shows, founded in 1839",
-    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1839"
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1839",
+    "latitude": 50.93609,
+    "longitude": 6.943953,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0121": {
     "description_en": "Contemporary art shows, founded in 1831",
-    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1831"
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1831",
+    "latitude": 51.960801,
+    "longitude": 7.624139,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0122": {
     "description_en": "Contemporary art shows, founded in 1963",
-    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1963"
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1963",
+    "latitude": 50.739006,
+    "longitude": 7.086525,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0123": {
     "description_en": "Founded in 1984, showing young artists",
-    "description_de": "Gegründet 1984, Ausstellungen junger Künstlerinnen und Künstler"
+    "description_de": "Gegründet 1984, Ausstellungen junger Künstlerinnen und Künstler",
+    "latitude": 51.514177,
+    "longitude": 7.454416,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0124": {
     "description_en": "Contemporary art shows, founded in 1986",
-    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1986"
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1986",
+    "latitude": 50.781666,
+    "longitude": 6.096506,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0125": {
     "description_en": "Contemporary art shows, founded in 1929",
-    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1929"
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1929",
+    "latitude": 52.019184,
+    "longitude": 8.528587,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0126": {
     "description_en": "Contemporary art shows, founded in 1968",
-    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1968"
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1968",
+    "latitude": 51.535128,
+    "longitude": 7.675738,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0127": {
     "description_en": "Contemporary art shows, founded in 1980",
-    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1980"
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1980",
+    "latitude": 50.874246,
+    "longitude": 8.025349,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0128": {
     "description_en": "Contemporary art shows, founded in 1987",
-    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1987"
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1987",
+    "latitude": 51.394147,
+    "longitude": 8.062791,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0129": {
     "description_en": "Contemporary art shows",
-    "description_de": "Ausstellungen zur Gegenwartskunst"
+    "description_de": "Ausstellungen zur Gegenwartskunst",
+    "latitude": 51.458827,
+    "longitude": 7.011734,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0130": {
     "description_en": "Contemporary art shows",
-    "description_de": "Ausstellungen zur Gegenwartskunst"
+    "description_de": "Ausstellungen zur Gegenwartskunst",
+    "latitude": 51.941738,
+    "longitude": 7.16686,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address and place) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0131": {
     "description_en": "Contemporary art shows, founded in 1989",
-    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1989"
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1989",
+    "latitude": 51.152361,
+    "longitude": 7.058207,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   },
   "nrw-0132": {
     "description_en": "Contemporary art shows, founded in 1968",
-    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1968"
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1968",
+    "latitude": 51.57683,
+    "longitude": 7.054108,
+    "coordinate_status": "verified",
+    "coordinate_source": "OpenStreetMap (address) · © OpenStreetMap contributors (ODbL)",
+    "coordinate_checked_at": "2026-12-13"
   }
 }

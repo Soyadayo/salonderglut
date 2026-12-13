@@ -16,7 +16,7 @@ class NRWDataTests(unittest.TestCase):
             self.assertEqual(sum(not r[key] for r in data),count)
 
     def test_reject_corrupt_data(self):
-        for changes in [{'latitude':100,'longitude':7},{'name':None},{'website_url':'javascript:alert(1)'},{'coordinate_status':'verified'}]:
+        for changes in [{'latitude':100,'longitude':7},{'name':None},{'website_url':'javascript:alert(1)'},{'coordinate_status':'verified','coordinate_source':None}]:
             data=copy.deepcopy(load())
             data[0].update(changes)
             with self.assertRaises(ValueError):validate(data)
