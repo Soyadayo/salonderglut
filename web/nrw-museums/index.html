@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NRWの美術を探す | NRW Art Map</title><meta name="description" content="提供された資料の132施設を掲載しています。すべての施設を網羅する一覧ではありません。分類は暫定で、情報とリンクには未確認の項目があります。">
+<meta name="theme-color" content="#f8f9f6"><link rel="canonical" href="https://www.salonderglut.de/web/nrw-museums/"><link rel="alternate" hreflang="ja" href="https://www.salonderglut.de/web/nrw-museums/"><link rel="alternate" hreflang="en" href="https://www.salonderglut.de/en/web/nrw-museums/"><link rel="alternate" hreflang="de" href="https://www.salonderglut.de/de/web/nrw-museums/">
+<link rel="icon" href="../../assets/favicon.png"><link rel="stylesheet" href="../../assets/nrw-museums/map.css?v=95e85c77">
+<script type="module" src="../../assets/nrw-museums/app.js"></script></head><body class="nrw-app">
+<a class="nrw-skip" href="#main">本文へ</a>
+<header class="nrw-header"><a class="nrw-brand" href="./"><span class="nrw-brand-mark" aria-hidden="true"><svg viewBox="0 0 20 24"><path d="M4 20V4L16 20V4"/></svg></span><span>NRW <strong>Art Map</strong></span></a>
+<nav aria-label="言語" class="lang"><span lang="ja" aria-current="page">JA</span><a lang="en" hreflang="en" href="../../en/web/nrw-museums/">EN</a><a lang="de" hreflang="de" href="../../de/web/nrw-museums/">DE</a></nav><a class="nrw-studio" href="../../web/">Salon der Glut <span aria-hidden="true">↗</span></a></header>
+<main id="main"><!-- TODO 本文 --><div class="nrw-heading"><div><h1>NRWの美術を探す</h1><p>美術館、美術協会、展示施設。次に訪れる場所を見つける。</p></div><span class="nrw-area">Nordrhein-Westfalen</span></div>
+<section class="nrw" data-nrw data-locale="ja" data-source="../../data/nrw-museums.json">
+<noscript><p class="nrw-notice">JavaScriptがなくても全施設と詳細を読めます。絞り込みと地図にはJavaScriptが必要です。</p></noscript>
+<div class="nrw-controls" hidden><div class="nrw-search-row"><label class="nrw-search"><span class="nrw-sr">施設名、都市、テーマで検索</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input type="search" id="nrw-search" placeholder="施設名、都市、テーマで検索" autocomplete="off"></label>
+<button id="nrw-filters"><span aria-hidden="true">☷</span> 絞り込み<span id="nrw-filter-count" hidden></span></button><button id="nrw-reset">リセット</button></div>
+<div class="nrw-discovery"><div class="nrw-cities" role="group" aria-label="都市で探す"><button type="button" data-city="Düsseldorf">Düsseldorf</button><button type="button" data-city="Köln">Köln</button><button type="button" data-city="Essen">Essen</button><button type="button" data-city="Bonn">Bonn</button><button type="button" data-city="Dortmund">Dortmund</button></div><div class="nrw-views"><button data-view="list" aria-pressed="true">一覧</button><button data-view="map" aria-pressed="false">地図</button></div></div>
+<div id="nrw-active-filters" role="group" aria-label="適用中の条件"></div></div>
+<div class="nrw-result-bar"><p id="nrw-count" role="status" aria-live="polite">132 件 · 0 件の確認済み座標</p><span class="nrw-sort">施設名順 AからZ</span></div>
+<dialog id="nrw-dialog" aria-labelledby="nrw-filter-title"><form method="dialog" id="nrw-filter-form"><h2 id="nrw-filter-title">絞り込み</h2><fieldset><legend>行政管区</legend><label><input type="checkbox" name="region" value="Düsseldorf"> Düsseldorf</label><label><input type="checkbox" name="region" value="Köln"> Köln</label><label><input type="checkbox" name="region" value="Arnsberg"> Arnsberg</label><label><input type="checkbox" name="region" value="Münster"> Münster</label><label><input type="checkbox" name="region" value="Detmold"> Detmold</label></fieldset><fieldset><legend>施設形態</legend><label><input type="checkbox" name="type" value="museum"> 美術館</label><label><input type="checkbox" name="type" value="kunstverein"> 美術協会</label><label><input type="checkbox" name="type" value="kunsthalle"> 展示館</label><label><input type="checkbox" name="type" value="off_space"> オフスペース</label><label><input type="checkbox" name="type" value="artist_house"> 作家館</label><label><input type="checkbox" name="type" value="private_collection"> 私設コレクション</label><label><input type="checkbox" name="type" value="sculpture_park"> 彫刻公園</label><label><input type="checkbox" name="type" value="other"> その他</label><label><input type="checkbox" name="type" value="unknown"> 未分類</label></fieldset><fieldset><legend>美術ジャンル</legend><label><input type="checkbox" name="genre" value="contemporary"> 現代美術</label><label><input type="checkbox" name="genre" value="modern"> モダン</label><label><input type="checkbox" name="genre" value="historical"> 歴史美術</label><label><input type="checkbox" name="genre" value="painting"> 絵画</label><label><input type="checkbox" name="genre" value="sculpture"> 彫刻</label><label><input type="checkbox" name="genre" value="photography"> 写真</label><label><input type="checkbox" name="genre" value="media"> メディアアート</label><label><input type="checkbox" name="genre" value="craft_ceramics"> 工芸と陶芸</label><label><input type="checkbox" name="genre" value="design"> デザイン</label><label><input type="checkbox" name="genre" value="religious"> 宗教美術</label><label><input type="checkbox" name="genre" value="non_european"> 非欧州美術</label><label><input type="checkbox" name="genre" value="ancient"> 古代美術</label><label><input type="checkbox" name="genre" value="unknown"> 未分類</label></fieldset>
+<label><input type="checkbox" name="ruhr" value="1"> RuhrKunstMuseenの加盟確認ありのみ</label><div class="nrw-toolbar"><button value="apply">適用</button><button type="button" id="nrw-filter-reset">リセット</button><button value="cancel">キャンセル</button></div></form></dialog>
+<div class="nrw-layout" data-view="list"><div class="nrw-list"><p id="nrw-empty" hidden>該当する施設がありません。条件を解除するか、検索語を変えてください。</p><ul id="nrw-results"><li class="nrw-card" id="nrw-0001" data-id="nrw-0001"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0001/">K20 Kunstsammlung Nordrhein-Westfalen</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">20世紀美術(クレー、カンディンスキー、ポロックなど)</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0001" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0002" data-id="nrw-0002"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0002/">K21 Kunstsammlung Nordrhein-Westfalen</a></h2>
+<div class="nrw-tags"><span>美術館</span><span>現代美術</span></div><p class="nrw-card-description" lang="ja">国際的な現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0002" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0003" data-id="nrw-0003"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0003/">Kunstpalast</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">中世から現代の絵画、ガラス、デザイン</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0003" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0004" data-id="nrw-0004"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0004/">NRW-Forum Düsseldorf</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">写真とデジタル文化</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0004" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0005" data-id="nrw-0005"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0005/">Kunsthalle Düsseldorf</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">現代美術の企画展</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0005" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0006" data-id="nrw-0006"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0006/">Hetjens Museum (Deutsches Keramikmuseum)</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>工芸と陶芸</span></div><p class="nrw-card-description" lang="ja">世界の陶磁器</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0006" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0007" data-id="nrw-0007"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0007/">KIT Kunst im Tunnel</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">若手の現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0007" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0008" data-id="nrw-0008"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0008/">Julia Stoschek Foundation</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">映像とタイムベースドアート</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0008" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0009" data-id="nrw-0009"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0009/">KAI 10 Arthena Foundation</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">現代美術の企画展</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0009" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0010" data-id="nrw-0010"><div class="nrw-card-meta"><span>Essen</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0010/">Museum Folkwang</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">19世紀から現代、写真、ポスター</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0010" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0011" data-id="nrw-0011"><div class="nrw-card-meta"><span>Essen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0011/">Red Dot Design Museum</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>デザイン</span></div><p class="nrw-card-description" lang="ja">現代のプロダクトデザイン</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0011" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0012" data-id="nrw-0012"><div class="nrw-card-meta"><span>Essen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0012/">Domschatzkammer Essen</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>宗教美術</span></div><p class="nrw-card-description" lang="ja">中世の大聖堂宝物</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0012" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0013" data-id="nrw-0013"><div class="nrw-card-meta"><span>Essen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0013/">Soul of Africa Museum</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>非欧州美術</span></div><p class="nrw-card-description" lang="ja">アフリカの美術と儀礼具</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0013" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0014" data-id="nrw-0014"><div class="nrw-card-meta"><span>Duisburg</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0014/">Lehmbruck Museum</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>彫刻</span></div><p class="nrw-card-description" lang="ja">レームブルックと近現代彫刻</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0014" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0015" data-id="nrw-0015"><div class="nrw-card-meta"><span>Duisburg</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0015/">MKM Museum Küppersmühle für Moderne Kunst</a></h2>
+<div class="nrw-tags"><span>美術館</span><span>現代美術</span></div><p class="nrw-card-description" lang="ja">戦後ドイツ美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0015" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0016" data-id="nrw-0016"><div class="nrw-card-meta"><span>Duisburg</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0016/">Museum DKM</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">古代から現代までを対置する展示</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0016" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0017" data-id="nrw-0017"><div class="nrw-card-meta"><span>Mülheim an der Ruhr</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0017/">Kunstmuseum Mülheim an der Ruhr</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">近現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0017" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0018" data-id="nrw-0018"><div class="nrw-card-meta"><span>Oberhausen</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0018/">LUDWIGGALERIE Schloss Oberhausen</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">写真、コミック、ポップなどの企画展</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0018" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0019" data-id="nrw-0019"><div class="nrw-card-meta"><span>Oberhausen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0019/">Verein für aktuelle Kunst / Ruhrgebiet e.V.</a></h2>
+<div class="nrw-tags"><span>美術協会</span></div><p class="nrw-card-description" lang="ja">現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0019" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0020" data-id="nrw-0020"><div class="nrw-card-meta"><span>Krefeld</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0020/">Kaiser Wilhelm Museum</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">近現代美術と工芸</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0020" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0021" data-id="nrw-0021"><div class="nrw-card-meta"><span>Krefeld</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0021/">Museum Haus Lange und Haus Esters</a></h2>
+<div class="nrw-tags"><span>美術館</span><span>現代美術</span></div><p class="nrw-card-description" lang="ja">ミース設計の邸宅で現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0021" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0022" data-id="nrw-0022"><div class="nrw-card-meta"><span>Krefeld</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0022/">Deutsches Textilmuseum</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>工芸と陶芸</span></div><p class="nrw-card-description" lang="ja">世界の染織</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0022" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0023" data-id="nrw-0023"><div class="nrw-card-meta"><span>Mönchengladbach</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0023/">Museum Abteiberg</a></h2>
+<div class="nrw-tags"><span>美術館</span><span>現代美術</span></div><p class="nrw-card-description" lang="ja">20世紀以降の美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0023" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0024" data-id="nrw-0024"><div class="nrw-card-meta"><span>Mönchengladbach</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0024/">Städtisches Museum Schloss Rheydt</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">ルネサンスとバロックの美術工芸</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0024" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0025" data-id="nrw-0025"><div class="nrw-card-meta"><span>Wuppertal</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0025/">Von der Heydt-Museum</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">19世紀から現代、表現主義</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0025" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0026" data-id="nrw-0026"><div class="nrw-card-meta"><span>Wuppertal</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0026/">Skulpturenpark Waldfrieden</a></h2>
+<div class="nrw-tags"><span>彫刻公園</span><span>彫刻</span></div><p class="nrw-card-description" lang="ja">彫刻の屋外展示と企画展</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0026" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0027" data-id="nrw-0027"><div class="nrw-card-meta"><span>Solingen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0027/">Kunstmuseum Solingen (Zentrum für verfolgte Künste)</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">迫害された芸術家の作品</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0027" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0028" data-id="nrw-0028"><div class="nrw-card-meta"><span>Neuss</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0028/">Museum Insel Hombroich</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">自然の中に点在するパヴィリオン</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0028" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0029" data-id="nrw-0029"><div class="nrw-card-meta"><span>Neuss</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0029/">Raketenstation Hombroich</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">旧ミサイル基地の建築と美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0029" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0030" data-id="nrw-0030"><div class="nrw-card-meta"><span>Neuss</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0030/">Langen Foundation</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">日本美術と近現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0030" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0031" data-id="nrw-0031"><div class="nrw-card-meta"><span>Neuss</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0031/">Clemens Sels Museum</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">象徴主義、素朴派、地域史</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0031" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0032" data-id="nrw-0032"><div class="nrw-card-meta"><span>Neuss</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0032/">Skulpturenhalle (Thomas Schütte Stiftung)</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>彫刻</span></div><p class="nrw-card-description" lang="ja">彫刻の展示館</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0032" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0033" data-id="nrw-0033"><div class="nrw-card-meta"><span>Kleve</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0033/">Museum Kurhaus Kleve</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">中世から現代、ボイス初期作品</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0033" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0034" data-id="nrw-0034"><div class="nrw-card-meta"><span>Kleve</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0034/">B.C. Koekkoek-Haus</a></h2>
+<div class="nrw-tags"><span>作家館</span></div><p class="nrw-card-description" lang="ja">ロマン派の風景画</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0034" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0035" data-id="nrw-0035"><div class="nrw-card-meta"><span>Bedburg-Hau</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0035/">Museum Schloss Moyland</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">ボイスのコレクション</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0035" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0036" data-id="nrw-0036"><div class="nrw-card-meta"><span>Kalkar</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0036/">Städtisches Museum Kalkar</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">地域の美術と歴史</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0036" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0037" data-id="nrw-0037"><div class="nrw-card-meta"><span>Goch</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0037/">Museum Goch</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">地域の美術と企画展</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0037" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0038" data-id="nrw-0038"><div class="nrw-card-meta"><span>Kranenburg</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0038/">Museum Katharinenhof</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">地域の美術と企画展</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0038" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0039" data-id="nrw-0039"><div class="nrw-card-meta"><span>Hünxe</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0039/">Otto-Pankok-Museum</a></h2>
+<div class="nrw-tags"><span>作家館</span></div><p class="nrw-card-description" lang="ja">オットー・パンコック</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0039" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0040" data-id="nrw-0040"><div class="nrw-card-meta"><span>Rees</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0040/">Koenraad Bosman Museum</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">地域の美術と歴史</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0040" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0041" data-id="nrw-0041"><div class="nrw-card-meta"><span>Emmerich am Rhein</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0041/">PAN kunstforum niederrhein</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0041" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0042" data-id="nrw-0042"><div class="nrw-card-meta"><span>Köln</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0042/">Museum Ludwig</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">20世紀美術、ポップアート、ピカソ</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0042" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0043" data-id="nrw-0043"><div class="nrw-card-meta"><span>Köln</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0043/">Wallraf-Richartz-Museum &amp; Fondation Corboud</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">中世から印象派までの絵画</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0043" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0044" data-id="nrw-0044"><div class="nrw-card-meta"><span>Köln</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0044/">Museum Schnütgen</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>宗教美術</span></div><p class="nrw-card-description" lang="ja">中世のキリスト教美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0044" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0045" data-id="nrw-0045"><div class="nrw-card-meta"><span>Köln</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0045/">MAKK Museum für Angewandte Kunst Köln</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>工芸と陶芸</span></div><p class="nrw-card-description" lang="ja">工芸とデザイン</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0045" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0046" data-id="nrw-0046"><div class="nrw-card-meta"><span>Köln</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0046/">Museum für Ostasiatische Kunst</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>非欧州美術</span></div><p class="nrw-card-description" lang="ja">中国、日本、韓国の美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0046" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0047" data-id="nrw-0047"><div class="nrw-card-meta"><span>Köln</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0047/">Kolumba</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>宗教美術</span></div><p class="nrw-card-description" lang="ja">古代から現代まで(大司教区美術館)</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0047" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0048" data-id="nrw-0048"><div class="nrw-card-meta"><span>Köln</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0048/">Käthe Kollwitz Museum Köln</a></h2>
+<div class="nrw-tags"><span>作家館</span></div><p class="nrw-card-description" lang="ja">ケーテ・コルヴィッツ</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0048" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0049" data-id="nrw-0049"><div class="nrw-card-meta"><span>Köln</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0049/">Kunsthaus Rhenania</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">アーティストのアトリエ棟</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0049" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0050" data-id="nrw-0050"><div class="nrw-card-meta"><span>Bonn</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0050/">Kunstmuseum Bonn</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">マッケとライン表現主義、戦後ドイツ美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0050" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0051" data-id="nrw-0051"><div class="nrw-card-meta"><span>Bonn</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0051/">Bundeskunsthalle</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">大型の企画展</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0051" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0052" data-id="nrw-0052"><div class="nrw-card-meta"><span>Bonn</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0052/">August Macke Haus</a></h2>
+<div class="nrw-tags"><span>作家館</span></div><p class="nrw-card-description" lang="ja">アウグスト・マッケ</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0052" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0053" data-id="nrw-0053"><div class="nrw-card-meta"><span>Bonn</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0053/">Akademisches Kunstmuseum</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>古代美術</span></div><p class="nrw-card-description" lang="ja">古代彫刻と石膏像</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0053" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0054" data-id="nrw-0054"><div class="nrw-card-meta"><span>Bonn</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0054/">Arithmeum</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">計算機の歴史と構成主義の美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0054" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0055" data-id="nrw-0055"><div class="nrw-card-meta"><span>Bonn</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0055/">Frauenmuseum</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">女性作家の美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0055" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0056" data-id="nrw-0056"><div class="nrw-card-meta"><span>Bonn</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0056/">Rheinisches Malermuseum</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">ラインラントの絵画</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0056" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0057" data-id="nrw-0057"><div class="nrw-card-meta"><span>Bonn</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0057/">Künstlerforum Bonn</a></h2>
+<div class="nrw-tags"><span>美術協会</span></div><p class="nrw-card-description" lang="ja">現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0057" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0058" data-id="nrw-0058"><div class="nrw-card-meta"><span>Aachen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0058/">Ludwig Forum für Internationale Kunst</a></h2>
+<div class="nrw-tags"><span>美術館</span><span>現代美術</span></div><p class="nrw-card-description" lang="ja">国際的な現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0058" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0059" data-id="nrw-0059"><div class="nrw-card-meta"><span>Aachen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0059/">Suermondt-Ludwig-Museum</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">中世彫刻からバロック絵画</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0059" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0060" data-id="nrw-0060"><div class="nrw-card-meta"><span>Aachen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0060/">Kunsthaus NRW Kornelimünster</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">州が収集する現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0060" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0061" data-id="nrw-0061"><div class="nrw-card-meta"><span>Leverkusen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0061/">Museum Morsbroich</a></h2>
+<div class="nrw-tags"><span>美術館</span><span>現代美術</span></div><p class="nrw-card-description" lang="ja">城館で現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0061" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0062" data-id="nrw-0062"><div class="nrw-card-meta"><span>Bergisch Gladbach</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0062/">Kunstmuseum Villa Zanders</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">紙の美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0062" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0063" data-id="nrw-0063"><div class="nrw-card-meta"><span>Brühl</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0063/">Max Ernst Museum Brühl des LVR</a></h2>
+<div class="nrw-tags"><span>作家館</span></div><p class="nrw-card-description" lang="ja">マックス・エルンスト</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0063" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0064" data-id="nrw-0064"><div class="nrw-card-meta"><span>Frechen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0064/">Keramion</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>工芸と陶芸</span></div><p class="nrw-card-description" lang="ja">現代陶芸</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0064" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0065" data-id="nrw-0065"><div class="nrw-card-meta"><span>Troisdorf</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0065/">Bilderbuchmuseum Burg Wissem</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">絵本の原画</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0065" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0066" data-id="nrw-0066"><div class="nrw-card-meta"><span>Düren</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0066/">Leopold-Hoesch-Museum</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">近現代美術と紙の美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0066" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0067" data-id="nrw-0067"><div class="nrw-card-meta"><span>Linnich</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0067/">Deutsches Glasmalerei-Museum</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>工芸と陶芸</span></div><p class="nrw-card-description" lang="ja">ステンドグラス</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0067" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0068" data-id="nrw-0068"><div class="nrw-card-meta"><span>Langerwehe</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0068/">Töpfereimuseum Langerwehe</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>工芸と陶芸</span></div><p class="nrw-card-description" lang="ja">地域の陶器</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0068" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0069" data-id="nrw-0069"><div class="nrw-card-meta"><span>Heinsberg</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0069/">BEGAS HAUS</a></h2>
+<div class="nrw-tags"><span>作家館</span></div><p class="nrw-card-description" lang="ja">ベガス一族の美術と地域史</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0069" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0070" data-id="nrw-0070"><div class="nrw-card-meta"><span>Monschau</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0070/">Kunst- und Kulturzentrum KuK</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">写真と現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0070" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0071" data-id="nrw-0071"><div class="nrw-card-meta"><span>Münster</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0071/">LWL-Museum für Kunst und Kultur</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">中世から現代</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0071" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0072" data-id="nrw-0072"><div class="nrw-card-meta"><span>Münster</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0072/">Kunstmuseum Pablo Picasso Münster</a></h2>
+<div class="nrw-tags"><span>作家館</span></div><p class="nrw-card-description" lang="ja">ピカソの版画</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0072" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0073" data-id="nrw-0073"><div class="nrw-card-meta"><span>Münster</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0073/">Kunsthalle Münster</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0073" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0074" data-id="nrw-0074"><div class="nrw-card-meta"><span>Münster</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0074/">Kunsthaus Kannen</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">アウトサイダーアート</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0074" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0075" data-id="nrw-0075"><div class="nrw-card-meta"><span>Münster</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0075/">Porzellanmuseum Münster</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>工芸と陶芸</span></div><p class="nrw-card-description" lang="ja">磁器</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0075" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0076" data-id="nrw-0076"><div class="nrw-card-meta"><span>Gelsenkirchen</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0076/">Kunstmuseum Gelsenkirchen</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">近現代美術、キネティックアート</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0076" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0077" data-id="nrw-0077"><div class="nrw-card-meta"><span>Bottrop</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0077/">Josef Albers Museum Quadrat</a></h2>
+<div class="nrw-tags"><span>作家館</span></div><p class="nrw-card-description" lang="ja">ヨゼフ・アルバース</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0077" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0078" data-id="nrw-0078"><div class="nrw-card-meta"><span>Recklinghausen</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0078/">Kunsthalle Recklinghausen</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0078" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0079" data-id="nrw-0079"><div class="nrw-card-meta"><span>Recklinghausen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0079/">Ikonen-Museum</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>宗教美術</span></div><p class="nrw-card-description" lang="ja">イコン</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0079" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0080" data-id="nrw-0080"><div class="nrw-card-meta"><span>Recklinghausen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0080/">Museum Jerke</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">ポーランドの前衛美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0080" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0081" data-id="nrw-0081"><div class="nrw-card-meta"><span>Marl</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0081/">Skulpturenmuseum Marl</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>彫刻</span></div><p class="nrw-card-description" lang="ja">屋外彫刻と展示館</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0081" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0082" data-id="nrw-0082"><div class="nrw-card-meta"><span>Ahlen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0082/">Kunstmuseum Ahlen</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">近現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">住所のみ確認</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0082" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0083" data-id="nrw-0083"><div class="nrw-card-meta"><span>Ahlen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0083/">Fritz-Winter-Haus</a></h2>
+<div class="nrw-tags"><span>作家館</span></div><p class="nrw-card-description" lang="ja">フリッツ・ヴィンター</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0083" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0084" data-id="nrw-0084"><div class="nrw-card-meta"><span>Wadersloh</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0084/">Museum Abtei Liesborn</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">中世の宗教美術と地域史</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0084" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0085" data-id="nrw-0085"><div class="nrw-card-meta"><span>Hörstel</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0085/">DA Kunsthaus Kloster Gravenhorst</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">修道院跡で現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0085" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0086" data-id="nrw-0086"><div class="nrw-card-meta"><span>Steinfurt</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0086/">Heinrich-Neuy-Bauhaus-Museum</a></h2>
+<div class="nrw-tags"><span>作家館</span></div><p class="nrw-card-description" lang="ja">バウハウス</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0086" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0087" data-id="nrw-0087"><div class="nrw-card-meta"><span>Greven</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0087/">Kunstverein Greven e.V.</a></h2>
+<div class="nrw-tags"><span>美術協会</span></div><p class="nrw-card-description" lang="ja">現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0087" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0088" data-id="nrw-0088"><div class="nrw-card-meta"><span>Bielefeld</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0088/">Kunsthalle Bielefeld</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">近現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0088" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0089" data-id="nrw-0089"><div class="nrw-card-meta"><span>Bielefeld</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0089/">Museum Huelsmann</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>工芸と陶芸</span></div><p class="nrw-card-description" lang="ja">ヨーロッパの工芸とデザイン</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0089" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0090" data-id="nrw-0090"><div class="nrw-card-meta"><span>Herford</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0090/">Marta Herford</a></h2>
+<div class="nrw-tags"><span>美術館</span><span>現代美術</span></div><p class="nrw-card-description" lang="ja">美術とデザイン</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0090" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0091" data-id="nrw-0091"><div class="nrw-card-meta"><span>Lemgo</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0091/">Museum Junkerhaus</a></h2>
+<div class="nrw-tags"><span>作家館</span></div><p class="nrw-card-description" lang="ja">木彫で埋め尽くされた住居</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0091" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0092" data-id="nrw-0092"><div class="nrw-card-meta"><span>Lemgo</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0092/">Weserrenaissance-Museum Schloss Brake</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">ヴェーザー・ルネサンス</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0092" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0093" data-id="nrw-0093"><div class="nrw-card-meta"><span>Paderborn</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0093/">Erzbischöfliches Diözesanmuseum</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>宗教美術</span></div><p class="nrw-card-description" lang="ja">教区の宗教美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0093" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0094" data-id="nrw-0094"><div class="nrw-card-meta"><span>Paderborn</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0094/">Kunstverein Paderborn</a></h2>
+<div class="nrw-tags"><span>美術協会</span></div><p class="nrw-card-description" lang="ja">現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0094" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0095" data-id="nrw-0095"><div class="nrw-card-meta"><span>Rheda-Wiedenbrück</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0095/">Museum Wiedenbrücker Schule</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>工芸と陶芸</span></div><p class="nrw-card-description" lang="ja">教会家具と彫刻工房</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0095" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0096" data-id="nrw-0096"><div class="nrw-card-meta"><span>Rheda-Wiedenbrück</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0096/">Galerie im Mertenshof</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">企画展</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0096" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0097" data-id="nrw-0097"><div class="nrw-card-meta"><span>Rietberg</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0097/">Kunsthaus Rietberg – Museum Wilfried Koch</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">彫刻公園と企画展</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0097" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0098" data-id="nrw-0098"><div class="nrw-card-meta"><span>Halle (Westf.)</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0098/">Museum für Kindheits- und Jugendwerke bedeutender Künstler</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">著名作家の子ども時代の作品</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0098" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0099" data-id="nrw-0099"><div class="nrw-card-meta"><span>Werther (Westf.)</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0099/">Museum Peter August Böckstiegel</a></h2>
+<div class="nrw-tags"><span>作家館</span></div><p class="nrw-card-description" lang="ja">ペーター・アウグスト・ベックスティーゲル</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0099" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0100" data-id="nrw-0100"><div class="nrw-card-meta"><span>Warburg</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0100/">Museum im Stern</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">地域の美術と歴史</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0100" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0101" data-id="nrw-0101"><div class="nrw-card-meta"><span>Bad Driburg</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0101/">Glasmuseum Bad Driburg</a></h2>
+<div class="nrw-tags"><span>未分類</span><span>工芸と陶芸</span></div><p class="nrw-card-description" lang="ja">ガラス</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0101" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0102" data-id="nrw-0102"><div class="nrw-card-meta"><span>Dortmund</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0102/">Museum Ostwall im Dortmunder U</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">表現主義、フルクサス</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0102" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0103" data-id="nrw-0103"><div class="nrw-card-meta"><span>Dortmund</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0103/">Museum für Kunst und Kulturgeschichte</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">絵画、工芸、文化史</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0103" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0104" data-id="nrw-0104"><div class="nrw-card-meta"><span>Dortmund</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0104/">Phoenix des Lumières</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">デジタル投影による名画展示</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0104" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0105" data-id="nrw-0105"><div class="nrw-card-meta"><span>Bochum</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0105/">Kunstmuseum Bochum</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">戦後美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0105" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0106" data-id="nrw-0106"><div class="nrw-card-meta"><span>Bochum</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0106/">Kunstsammlungen der Ruhr-Universität Bochum, Museum moderner und zeitgenössischer Kunst</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">近現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0106" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0107" data-id="nrw-0107"><div class="nrw-card-meta"><span>Bochum</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0107/">Situation Kunst (für Max Imdahl) mit Museum unter Tage</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">公園の展示館と地下展示</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0107" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0108" data-id="nrw-0108"><div class="nrw-card-meta"><span>Hagen</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0108/">Osthaus Museum Hagen</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">表現主義と近現代</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0108" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0109" data-id="nrw-0109"><div class="nrw-card-meta"><span>Hagen</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0109/">Emil Schumacher Museum</a></h2>
+<div class="nrw-tags"><span>作家館</span></div><p class="nrw-card-description" lang="ja">エミール・シューマッハー</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0109" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0110" data-id="nrw-0110"><div class="nrw-card-meta"><span>Hamm</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0110/">Gustav-Lübcke-Museum</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">近現代美術とエジプト</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0110" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0111" data-id="nrw-0111"><div class="nrw-card-meta"><span>Herne</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0111/">Emschertal-Museum, Städtische Galerie im Schlosspark Strünkede</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">近現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0111" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0112" data-id="nrw-0112"><div class="nrw-card-meta"><span>Herne</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0112/">Flottmann-Hallen</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0112" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0113" data-id="nrw-0113"><div class="nrw-card-meta"><span>Witten</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0113/">Märkisches Museum Witten</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">ドイツ近現代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0113" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0114" data-id="nrw-0114"><div class="nrw-card-meta"><span>Unna</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0114/">Zentrum für Internationale Lichtkunst</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">光の芸術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0114" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0115" data-id="nrw-0115"><div class="nrw-card-meta"><span>Holzwickede</span><span class="nrw-member">RuhrKunstMuseen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0115/">Museum Haus Opherdicke</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">近代美術の企画展</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0115" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0116" data-id="nrw-0116"><div class="nrw-card-meta"><span>Soest</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0116/">Museum Wilhelm Morgner mit RAUM SCHROTH</a></h2>
+<div class="nrw-tags"><span>美術館</span></div><p class="nrw-card-description" lang="ja">モルゲナーと近代美術</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0116" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0117" data-id="nrw-0117"><div class="nrw-card-meta"><span>Siegen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0117/">Museum für Gegenwartskunst Siegen</a></h2>
+<div class="nrw-tags"><span>美術館</span><span>現代美術</span></div><p class="nrw-card-description" lang="ja">ルーベンス賞受賞作家のコレクション</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">今回未検証</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0117" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0118" data-id="nrw-0118"><div class="nrw-card-meta"><span>Schmallenberg</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0118/">Kunsthaus Alte Mühle</a></h2>
+<div class="nrw-tags"><span>未分類</span></div><p class="nrw-card-description" lang="ja">企画展</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0118" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0119" data-id="nrw-0119"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0119/">Kunstverein für die Rheinlande und Westfalen</a></h2>
+<div class="nrw-tags"><span>美術協会</span></div><p class="nrw-card-description" lang="ja">1829年創立、ドイツでも最古級のKunstverein</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0119" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0120" data-id="nrw-0120"><div class="nrw-card-meta"><span>Köln</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0120/">Kölnischer Kunstverein</a></h2>
+<div class="nrw-tags"><span>美術協会</span></div><p class="nrw-card-description" lang="ja">1839年創立の現代美術の展示</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0120" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0121" data-id="nrw-0121"><div class="nrw-card-meta"><span>Münster</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0121/">Westfälischer Kunstverein</a></h2>
+<div class="nrw-tags"><span>美術協会</span></div><p class="nrw-card-description" lang="ja">1831年創立の現代美術の展示</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0121" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0122" data-id="nrw-0122"><div class="nrw-card-meta"><span>Bonn</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0122/">Bonner Kunstverein</a></h2>
+<div class="nrw-tags"><span>美術協会</span></div><p class="nrw-card-description" lang="ja">1963年創立の現代美術の展示</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0122" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0123" data-id="nrw-0123"><div class="nrw-card-meta"><span>Dortmund</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0123/">Dortmunder Kunstverein</a></h2>
+<div class="nrw-tags"><span>美術協会</span></div><p class="nrw-card-description" lang="ja">1984年創立、若手作家の展示</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0123" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0124" data-id="nrw-0124"><div class="nrw-card-meta"><span>Aachen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0124/">NAK Neuer Aachener Kunstverein</a></h2>
+<div class="nrw-tags"><span>美術協会</span></div><p class="nrw-card-description" lang="ja">1986年創立の現代美術の展示</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0124" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0125" data-id="nrw-0125"><div class="nrw-card-meta"><span>Bielefeld</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0125/">Kunstverein Bielefeld</a></h2>
+<div class="nrw-tags"><span>美術協会</span></div><p class="nrw-card-description" lang="ja">1929年創立の現代美術の展示</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0125" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0126" data-id="nrw-0126"><div class="nrw-card-meta"><span>Unna</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0126/">Kunstverein Unna</a></h2>
+<div class="nrw-tags"><span>美術協会</span></div><p class="nrw-card-description" lang="ja">1968年創立の現代美術の展示</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0126" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0127" data-id="nrw-0127"><div class="nrw-card-meta"><span>Siegen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0127/">Kunstverein Siegen</a></h2>
+<div class="nrw-tags"><span>美術協会</span></div><p class="nrw-card-description" lang="ja">1980年創立の現代美術の展示</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0127" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0128" data-id="nrw-0128"><div class="nrw-card-meta"><span>Arnsberg</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0128/">Kunstverein Arnsberg</a></h2>
+<div class="nrw-tags"><span>美術協会</span></div><p class="nrw-card-description" lang="ja">1987年創立の現代美術の展示</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0128" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0129" data-id="nrw-0129"><div class="nrw-card-meta"><span>Essen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0129/">Kunstverein Ruhr</a></h2>
+<div class="nrw-tags"><span>美術協会</span></div><p class="nrw-card-description" lang="ja">現代美術の展示</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0129" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0130" data-id="nrw-0130"><div class="nrw-card-meta"><span>Coesfeld</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0130/">Kunstverein Münsterland</a></h2>
+<div class="nrw-tags"><span>美術協会</span></div><p class="nrw-card-description" lang="ja">現代美術の展示</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0130" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0131" data-id="nrw-0131"><div class="nrw-card-meta"><span>Solingen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0131/">Solinger Kunstverein</a></h2>
+<div class="nrw-tags"><span>美術協会</span></div><p class="nrw-card-description" lang="ja">1989年創立の現代美術の展示</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0131" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0132" data-id="nrw-0132"><div class="nrw-card-meta"><span>Gelsenkirchen</span></div>
+<h2><a class="nrw-detail-link" href="places/nrw-0132/">Kunstverein Gelsenkirchen</a></h2>
+<div class="nrw-tags"><span>美術協会</span></div><p class="nrw-card-description" lang="ja">1968年創立の現代美術の展示</p>
+<div class="nrw-card-bottom"><details class="nrw-check"><summary>確認状況</summary><p>元資料の確認状況: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<button type="button" class="nrw-select" data-select="nrw-0132" hidden>プレビュー <span aria-hidden="true">↗</span></button></div></li></ul></div>
+<section class="nrw-map" aria-label="地図" hidden><div class="nrw-map-top"><span>ノルトライン＝ヴェストファーレン州</span><span class="nrw-map-kind">概略図</span></div>
+<div class="nrw-map-stage"><div id="nrw-map-canvas" role="group" aria-label="確認済み施設を示すNRWの概略図"></div><div class="nrw-map-zoom"><button data-zoom="in">+ <span class="nrw-sr">拡大</span></button><button data-zoom="out">− <span class="nrw-sr">縮小</span></button><button data-zoom="home">NRW全域</button></div>
+<div class="nrw-map-message"><span class="nrw-map-message-icon" aria-hidden="true">i</span><p id="nrw-map-status" role="status">この検索結果には確認済み座標がありません。施設情報は一覧からご覧いただけます。</p></div></div>
+<div class="nrw-map-bottom"><button id="nrw-extent">この範囲で検索</button><button id="nrw-extent-reset">範囲を解除</button></div><p class="nrw-map-note">道路地図ではなく概略図です。外部の地図サービスには接続しません。</p></section></div>
+<section id="nrw-preview" aria-label="選択中の施設" hidden></section>
+<div class="nrw-about"><details><summary>この一覧について</summary><p>提供された資料の132施設を掲載しています。すべての施設を網羅する一覧ではありません。分類は暫定で、情報とリンクには未確認の項目があります。</p></details><details class="nrw-source"><summary>データの出典</summary><p>提供CSVの132件。公開前にデータの利用権と出典の確認が必要です。写真や外部の地図データは使用していません。</p><p>data/nrw-museums/source.csv</p></details></div></section></main>
+<footer class="nrw-footer"><span>NRW Art Map <span class="nrw-muted">by <a class="nrw-muted" href="../../web/">Salon der Glut</a></span></span><nav aria-label="法務と連絡先"><a href="mailto:haustacorari@gmail.com">お問い合わせ</a><a href="../../privacy/">プライバシー</a><a href="../../impressum/">Impressum</a></nav></footer>
+</body></html>

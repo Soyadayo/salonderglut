@@ -1,4 +1,5 @@
 .impeccable/
 __pycache__/
 *.pyc
+.nrw-verification/
 docs/stage5-codex-brief.md

@@ -9,6 +9,7 @@ images/web/ (1280 px wide).
 import hashlib
 import html
 import os
+import nrw_pages
 
 from PIL import Image
 
@@ -40,7 +41,9 @@ PATH = {"home": "", "localization": "localization/", "institutions": "institutio
 # The game pages have no German version yet (spec, stage 1): German links to them go to the English page.
 AVAIL = {"stella": ("ja", "en"), "oribe": ("ja", "en"), "tsukumogami": ("ja", "en")}
 NAV = ("localization", "institutions", "games", "web", "about")
-PARENT = {"stella": "games", "oribe": "games", "tsukumogami": "games"}
+PARENT = {"stella": "games", "oribe": "games", "tsukumogami": "games", "nrw_museums": "web"}
+PAGES.append("nrw_museums")
+PATH["nrw_museums"] = "web/nrw-museums/"
 TODO = "<!-- TODO 本文 -->"  # draft copy: Soya writes the final text
 
 
@@ -854,7 +857,8 @@ def institutions(lang, depth):
 def web(lang, depth):
     t = WEB[lang]
     cards = "".join(f'<li class="webcard"><h2 class="webcard__name">{e(name)}</h2><p class="webcard__status">{e(status)}</p>'
-                    + "".join(f"<p>{e(p)}</p>" for p in text) + "</li>"
+                    + "".join(f"<p>{e(p)}</p>" for p in text)
+                    + f'<p><a href="{href(lang, "nrw_museums", depth)}">{e(nrw_pages.STRINGS[lang]["title"])} &rarr;</a></p></li>'
                     for name, status, text in t["cards"])
     return "\n".join([
         TODO,
@@ -933,15 +937,28 @@ def impressum(lang):
 
 def main():
     sizes = web_images()
+    facilities = nrw_pages.load()
+    detail_pages = {"nrw_" + r["id"]: r for r in facilities}
+    for key, record in detail_pages.items():
+        PATH[key] = "web/nrw-museums/places/" + record["id"] + "/"
+        PARENT[key] = "web"
     count = 0
     for lang in LANGS:
-        for page in PAGES:
+        for page in PAGES + list(detail_pages):
             if lang not in avail(page):
                 continue
             depth = depth_of(lang, page)
             if page == "home":
                 h = SITE_HOME[lang]
                 title, desc, body = h["title"], h["desc"], home(lang, sizes, depth)
+            elif page == "nrw_museums":
+                t = nrw_pages.STRINGS[lang]
+                title, desc, body = t["title"], t["intro"], nrw_pages.listing(lang, depth, prompt)
+            elif page in detail_pages:
+                record = detail_pages[page]
+                title = record["name"]
+                desc = record["name"] + " · " + record["city"] + ". " + nrw_pages.STRINGS[lang]["intro"]
+                body = nrw_pages.detail(record, lang, depth, prompt, MAIL)
             elif page == "games":
                 title, desc, body = HOME[lang]["title"], HOME[lang]["reply"], games_page(lang, sizes, depth)
             elif page in ("localization", "institutions", "web"):
@@ -961,9 +978,21 @@ def main():
             folder = os.path.join(ROOT, PREFIX[lang], PATH[page])
             os.makedirs(folder, exist_ok=True)
             with open(os.path.join(folder, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-                f.write(shell(lang, page, depth, title, desc, body))
+                if page == "nrw_museums" or page in detail_pages:
+                    f.write(nrw_pages.shell(lang, depth, title, desc, body, absolute(lang, page),
+                                            {L: absolute(L, page) for L in LANGS}, MAIL))
+                else:
+                    f.write(shell(lang, page, depth, title, desc, body))
             count += 1
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
+    urls = [absolute(lang, page) for page in PAGES + list(detail_pages) for lang in avail(page)]
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                + "".join("<url><loc>" + e(url) + "</loc></url>" for url in urls) + "</urlset>\n")
+    not_found = '<h1>404</h1><p lang="de">Diese Seite wurde nicht gefunden.</p><p lang="en">This page could not be found.</p><p lang="ja">ページが見つかりません。</p>'
+    not_found += ''.join(f'<p><a href="/{PREFIX[lang]}web/nrw-museums/">{e(nrw_pages.STRINGS[lang]["title"])}</a></p>' for lang in LANGS)
+    with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
+        f.write(shell("de", "nrw_museums", 0, "404", "Seite nicht gefunden", not_found).replace('<head>', '<head><base href="/"><meta name="robots" content="noindex">'))
     print("wrote", count, "pages")
 
 
