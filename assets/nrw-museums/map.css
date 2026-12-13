@@ -82,9 +82,28 @@ h1 { margin: 0; font-size: clamp(28px,3vw,40px); line-height: 1.2; letter-spacin
 .nrw-map-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 21px; font-size: 12px; background: #f2f5ef; border-bottom: 1px solid var(--rule); }
 .nrw-map-kind { color: var(--dim); font-size: 10px; }
 .nrw-map-stage { position: relative; }
-#nrw-map-canvas { position: relative; aspect-ratio: 600 / 440; touch-action: pan-y; overflow: hidden; background: #eaf0e6; }
+#nrw-map-canvas { position: relative; aspect-ratio: 1 / 1; max-height: 70dvh; width: 100%; touch-action: none; overflow: hidden; background: #eaf0e6; cursor: grab; user-select: none; -webkit-user-select: none; }
+#nrw-map-canvas.is-dragging { cursor: grabbing; }
 #nrw-map-canvas svg { width: 100%; height: 100%; display: block; }
 #nrw-map-canvas polygon { fill: #f9fbf5; stroke: #8baf9a; stroke-width: 1.5; }
+#nrw-map-canvas .nrw-land { fill: #f9fbf5; stroke: #8baf9a; stroke-width: 1.5; stroke-linejoin: round; }
+#nrw-map-canvas .nrw-city circle { fill: #7d9487; }
+#nrw-map-canvas .nrw-city text { fill: #4d6457; font: 11px 'Segoe UI', system-ui, sans-serif; paint-order: stroke; stroke: #f9fbf5; stroke-width: 3px; stroke-linejoin: round; }
+#nrw-map-canvas .nrw-city-1 text { font-size: 12.5px; font-weight: 600; fill: #34493d; }
+#nrw-map-canvas .nrw-attribution { fill: #7a8b80; font: 9px 'Segoe UI', system-ui, sans-serif; }
+.nrw-pins { position: absolute; inset: 0; pointer-events: none; }
+.nrw .nrw-pins .nrw-pin { pointer-events: auto; }
+.nrw .nrw-pin--one { min-width: 28px; min-height: 28px; width: 28px; height: 28px; padding: 0; border-width: 2px; font-size: 11px; display: grid; place-items: center; }
+.nrw .nrw-pin--group { min-width: 38px; min-height: 38px; font-size: 13px; font-weight: 600; }
+.nrw .nrw-pin.is-selected { background: var(--ink); z-index: 2; }
+.nrw .nrw-pin:hover, .nrw .nrw-pin:focus-visible { z-index: 3; }
+.nrw-pin-label { position: absolute; left: calc(100% + 4px); top: 50%; transform: translateY(-50%); display: none; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 3px 7px; border-radius: 4px; background: #fff; color: var(--ink, #1c302c); border: 1px solid var(--rule); font-size: 11px; font-weight: 500; box-shadow: 0 2px 6px #1c302c14; pointer-events: none; }
+.nrw-pin-label.is-shown, .nrw-pin:hover .nrw-pin-label, .nrw-pin:focus-visible .nrw-pin-label { display: block; }
+.nrw-map-popup { position: absolute; z-index: 5; max-height: 60%; overflow: auto; background: #fff; border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 20px #1c302c22; cursor: auto; }
+.nrw-map-popup ul { list-style: none; margin: 0; padding: 4px; }
+.nrw-map-popup button { display: flex; flex-direction: column; align-items: start; gap: 1px; width: 100%; min-height: 40px; padding: 7px 10px; border: 0; border-radius: 5px; background: transparent; text-align: left; font-size: 12px; }
+.nrw-map-popup button:hover, .nrw-map-popup button:focus-visible { background: #eef2eb; }
+.nrw-map-popup small { color: var(--dim); font-size: 10px; }
 #nrw-map-canvas .nrw-grid { stroke: #d5e0d1; stroke-width: .7; }
 #nrw-map-canvas .nrw-map-caption { fill: #426853; font: 15px 'Segoe UI', sans-serif; letter-spacing: 3px; }
 #nrw-map-canvas .nrw-map-subcaption { fill: #586e60; font: 10px 'Segoe UI', sans-serif; letter-spacing: 1px; }
@@ -142,7 +161,7 @@ h1 { margin: 0; font-size: clamp(28px,3vw,40px); line-height: 1.2; letter-spacin
  .nrw-layout { grid-template-columns: minmax(340px, .7fr) minmax(0,1.3fr); }
  .nrw-list { max-height: max(450px, calc(100dvh - 350px)); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #b5c5b9 transparent; padding: 2px 12px 2px 2px; }
  .nrw-map { position: sticky; top: 18px; }
- #nrw-map-canvas { aspect-ratio: auto; height: clamp(280px, calc(100dvh - 550px), 500px); }
+ #nrw-map-canvas { aspect-ratio: auto; height: clamp(360px, calc(100dvh - 250px), 760px); }
 }
 @media (max-width: 1023px) {
  .nrw-layout[data-view="map"] .nrw-list { display: none; }

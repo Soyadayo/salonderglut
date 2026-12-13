@@ -87,7 +87,7 @@ if(root){
         if(!map)return;
         const current=searchRecords(records,state).filter(verified);
         $('#nrw-map-status').textContent=current.length?`${current.length} ${t.mapped}`:t.noCoordinates;
-        map.update(current,state.selected);
+        map.update(current,state.selected,{fit:!state.bbox});
       });
       preview();updateLanguages(writeState(state));
       if(focused instanceof HTMLElement && focused!==document.body && focused.isConnected && focused.getClientRects().length)focused.focus({preventScroll:true});

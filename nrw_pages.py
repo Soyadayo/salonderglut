@@ -27,6 +27,7 @@ def shell(lang,depth,title,desc,body,url,alternates,mail):
 <title>{e(title)} | NRW Art Map</title><meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#f8f9f6"><link rel="canonical" href="{e(url)}">{meta}
 <link rel="icon" href="{root}assets/favicon.png"><link rel="stylesheet" href="{root}assets/nrw-museums/map.css?v={version}">
+<script type="importmap">{{"imports":{{"{root}assets/nrw-museums/core.mjs":"{root}assets/nrw-museums/core.mjs?v={_hash('assets/nrw-museums/core.mjs')}"}}}}</script>
 <script type="module" src="{root}assets/nrw-museums/app.js?v={_hash('assets/nrw-museums/app.js','assets/nrw-museums/core.mjs','assets/nrw-museums/map.mjs','assets/nrw-museums/strings.json')}"></script></head><body class="nrw-app">
 <a class="nrw-skip" href="#main">{e(labels['skip'])}</a>
 <header class="nrw-header"><a class="nrw-brand" href="{'../../' if 'data-detail=' in body else './'}"><span class="nrw-brand-mark" aria-hidden="true"><svg viewBox="0 0 20 24"><path d="M4 20V4L16 20V4"/></svg></span><span>NRW <strong>Art Map</strong></span></a>

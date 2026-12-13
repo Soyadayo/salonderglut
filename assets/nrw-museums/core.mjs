@@ -26,7 +26,7 @@ export function writeState(s) {
 export function searchRecords(records,s) {
   const terms=normalize(s.q).split(/\s+/).filter(Boolean);
   return records.filter(r=>{
-    const text=normalize([r.name,r.city,r.region,r.source_type,r.facility_type,...r.genres,r.description_ja,r.description_de,r.description_en].filter(Boolean).join(' '));
+    const text=normalize([r.name,r.city,r.source_type,r.facility_type,...r.genres,r.description_ja,r.description_de,r.description_en].filter(Boolean).join(' '));
     return terms.every(t=>text.includes(t)) && (!s.region.length||s.region.includes(r.region)) && (!s.type.length||s.type.includes(r.facility_type)) && (!s.genre.length||(r.genres.length?r.genres.some(g=>s.genre.includes(g)):s.genre.includes('unknown'))) && (!s.ruhr||r.ruhr_member===true) && (!s.bbox||(verified(r)&&r.longitude>=s.bbox[0]&&r.latitude>=s.bbox[1]&&r.longitude<=s.bbox[2]&&r.latitude<=s.bbox[3]));
   }).sort((a,b)=>a.name.localeCompare(b.name,'de')||a.id.localeCompare(b.id));
 }
