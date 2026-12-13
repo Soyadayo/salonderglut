@@ -22,6 +22,7 @@ A page ends the way a video ends. First comes the title card: the name large in 
 | `--rule` | `#4a423d` | Hairlines, scrollbar thumb |
 | `--gold` | `#d9ad5e` (the sand facet of the flame logo) | The only action color: links on hover, the YouTube button, "see this game", focus ring, text selection |
 | `--steel` | `#b0bec8` | The AI reply line, and nothing else |
+| `--ember` | `#e5742f` | The four squares of the home opening, and nothing else (user decision 2026-12-13, plan E). Lines and text there stay in greys. |
 
 The page is dark because visitors arrive from dark vertical videos, mostly on phones. It should feel continuous with the video they just watched.
 
@@ -52,6 +53,7 @@ Display sizes use clamp():
 - **Shop** (`.channel.shop`). Same as the channel block, with a shirt icon, linking to Redbubble. On home it sits above the YouTube block; on game pages, below it.
 - **Title card and sign-off** (`.titlecard`, `.verdict`).
 - **Root** (about page, `.root`). One gold word in mincho (民話 / 食 / 器), then a picture window from the game that grew from it, a short dim paragraph, and a gold link to that game. On Japanese pages at 48rem and wider the word stands vertical (`writing-mode: vertical-rl`) to the left of the picture; elsewhere it sits centered above. The gold here is a word, not a fill, so it stays within the one-accent rule.
+- **Home opening** (`assets/ember.js`, spec stage 3, plan E). The second authored motion. The registered business description is read for 2 s, then the other words shrink to grey lines (30 ms apart), the four business phrases fold into ember squares, the squares scatter to hand-placed spots, a small drawing appears in each (manuscript grid, floor plan, sequencer grid with playhead, NRW outline with real museum locations), and the business names fade in as links. About 6.5 s. It plays only when the visitor arrives from outside the site (decided in `<head>` from `document.referrer`, nothing stored on the device); inside the site and with reduced motion the last state shows at once. Any click, key, wheel, touch or scroll jumps to the end. Hovering a square redraws its picture once. The real sentence stays in the h1 for screen readers.
 - **Section title** (`.section-title`). Centered mincho heading for the about page's two sections.
 
 ## Layout

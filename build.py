@@ -620,7 +620,7 @@ def shell(lang, page, depth, title, desc, body):
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">{(chr(10) + EMBER_HEAD) if page == "home" else ""}
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#080606">
@@ -650,7 +650,7 @@ def shell(lang, page, depth, title, desc, body):
 <a class="spacer" href="{href(lang, "privacy", depth)}">{u["privacy"]}</a>
 <a href="{href(lang, "impressum", depth)}" lang="de">Impressum</a>
 </footer>
-<script src="{rel(depth)}assets/type.js" defer></script>
+<script src="{rel(depth)}assets/type.js" defer></script>{f'{chr(10)}<script src="{rel(depth)}assets/ember.js" defer></script>' if page == "home" else ""}
 </body>
 </html>
 """
@@ -722,6 +722,70 @@ def elsewhere(lang, title):
             + "</ul></section>")
 
 
+# ---------- home: the four squares (spec, stage 3, plan E) ----------
+# Each business gets one ember square with a small drawing inside. Strokes carry pathLength="1" so
+# assets/ember.js can draw them in. Positions are hand-placed (not a grid): x %, y % of the field,
+# first pair for wide screens, second for phones.
+EMBER_POS = {"localization": (15, 26, 24, 15), "web": (68, 20, 77, 33),
+             "institutions": (40, 62, 25, 60), "games": (85, 58, 76, 79)}
+
+
+def _nrw():
+    # North Rhine-Westphalia, a rough outline from real border points (lon, lat), and real museum
+    # locations. Projected into an 80 x 80 box inside the 100 x 100 square.
+    border = [(6.99, 52.24), (7.55, 52.42), (8.30, 52.45), (8.70, 52.53), (9.00, 52.40), (9.17, 52.12),
+              (9.46, 51.65), (9.15, 51.45), (8.70, 51.22), (8.47, 51.00), (8.25, 50.86), (8.05, 50.70),
+              (7.65, 50.78), (7.25, 50.60), (6.90, 50.38), (6.40, 50.32), (6.25, 50.55), (6.02, 50.75),
+              (5.87, 51.05), (6.17, 51.35), (6.05, 51.62), (5.95, 51.80), (6.40, 51.86), (6.83, 51.97)]
+    museums = [(6.96, 50.94), (6.78, 51.23), (7.00, 51.44), (7.63, 51.96), (7.13, 50.71),  # Ludwig, K20, Folkwang, LWL, Kunstmuseum Bonn
+               (8.54, 52.02), (7.47, 51.51), (6.56, 51.33), (6.09, 50.78), (6.77, 51.43)]  # Kunsthalle Bielefeld, Ostwall, Krefeld, Ludwig Forum, Lehmbruck
+
+    def p(lon, lat):
+        return 10 + (lon - 5.85) * 0.62 / 2.3 * 80 * 1.05, 10 + (52.56 - lat) / 2.3 * 80
+
+    d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in (p(*b) for b in border)) + " Z"
+    dots = "".join(f'<circle class="ember__dot" cx="{x:.1f}" cy="{y:.1f}" r="2.6"/>' for x, y in (p(*m) for m in museums))
+    return f'<path pathLength="1" d="{d}"/>{dots}'
+
+
+def ember_icon(service):
+    if service == "localization":  # a manuscript grid (genkō yōshi), with a few strokes written into it
+        cols = "".join(f'<path pathLength="1" d="M{x} 18 V82"/>' for x in (34, 50, 66))
+        rows = "".join(f'<path pathLength="1" d="M18 {y} H82"/>' for y in (34, 50, 66))
+        ink = ('<path pathLength="1" class="ember__ink" d="M74 22 v8 M74 38 v8 M58 22 v8 M58 38 v6 M58 54 v8"/>')
+        body = f'<rect pathLength="1" x="18" y="18" width="64" height="64"/>{cols}{rows}{ink}'
+    elif service == "institutions":  # a floor plan; one room has a piece in it
+        body = ('<rect pathLength="1" x="16" y="20" width="68" height="60"/>'
+                '<path pathLength="1" d="M48 20 V40 M48 52 V80 M16 52 H34 M42 52 H48 M48 44 H70 M78 44 H84"/>'
+                '<circle class="ember__dot" cx="66" cy="64" r="5"/>')
+    elif service == "games":  # a fine grid with a playhead
+        lines = "".join(f'<path pathLength="1" d="M{v} 20 V80"/>' for v in range(28, 80, 8))
+        lines += "".join(f'<path pathLength="1" d="M20 {v} H80"/>' for v in range(32, 80, 12))
+        body = (f'<rect pathLength="1" x="20" y="20" width="60" height="60"/>{lines}'
+                '<rect class="ember__playhead" x="19" y="16" width="4" height="68"/>')
+    else:  # web: the NRW map with museums lit up
+        body = _nrw()
+    return f'<svg class="ember__icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false">{body}</svg>'
+
+
+def ember_field(lang, depth):
+    items = []
+    for s in ("localization", "institutions", "games", "web"):
+        x, y, mx, my = EMBER_POS[s]
+        items.append(f'<li class="ember__item" data-service="{s}" style="--x:{x}%;--y:{y}%;--mx:{mx}%;--my:{my}%">'
+                     f'<a href="{href(lang, s, depth)}"><span class="ember__sq">{ember_icon(s)}</span>'
+                     f'<span class="ember__label">{e(UI[lang]["nav"][s])}</span></a></li>')
+    return f'<ul class="ember__field">{"".join(items)}</ul>'
+
+
+# Decides before the first paint whether the opening plays (no flash of the wrong state). Plays when the
+# visitor comes from outside the site; inside the site, or with reduced motion, the last state shows at
+# once. Nothing is stored on the visitor's device.
+EMBER_HEAD = ("<script>(function(){var d=document.documentElement,p=!matchMedia('(prefers-reduced-motion: reduce)').matches;"
+              "try{if(document.referrer&&new URL(document.referrer).host===location.host)p=false}catch(x){}"
+              "d.classList.add(p?'ember-play':'ember-final')})()</script>")
+
+
 def home(lang, sizes, depth):
     h = SITE_HOME[lang]
     trans = (f'{TODO}<p class="gewerbe__trans">{e(h["trans"])}</p>' if h["trans"] else "")
@@ -729,7 +793,8 @@ def home(lang, sizes, depth):
              f'<section class="prompt prompt--gewerbe" aria-labelledby="gewerbe">'
              f'<div class="prompt__meta"><span>{e(h["meta"])}</span><span>Haus Tacorari</span></div>'
              f'<div class="prompt__box"><span class="prompt__caret" aria-hidden="true">&gt;</span>'
-             f'<div><h1 class="prompt__line gewerbe" id="gewerbe" lang="de">{GEWERBE}</h1>{trans}</div></div></section>',
+             f'<div><div class="gewerbe-wrap"><h1 class="prompt__line gewerbe" id="gewerbe" lang="de">{GEWERBE}</h1>'
+             f'{ember_field(lang, depth)}</div>{trans}</div></div></section>',
              f'<h2 class="section-title">{e(h["services_title"])}</h2>',
              '<ul class="services">'
              + "".join(f'<li><a href="{href(lang, s, depth)}"><h3 class="services__name">{e(UI[lang]["nav"][s])}</h3>'

@@ -9,6 +9,7 @@
   --rule: #4a423d;
   --gold: #d9ad5e;          /* the sand facet of the flame logo */
   --steel: #b0bec8;        /* the AI reply line */
+  --ember: #e5742f;        /* the four squares on home, and nothing else (user decision 2026-12-13) */
   --col: 52rem;
   --mincho: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Noto Serif JP", "Palatino Linotype", "Book Antiqua", Palatino, serif;
   --gothic: "Yu Gothic", "YuGothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif;
@@ -260,6 +261,41 @@ html:not([lang="ja"]) .root__text { font-family: var(--latin); font-size: 1.1rem
 .prompt--gewerbe .gewerbe { font-family: var(--latin); font-weight: 400; letter-spacing: 0; text-wrap: pretty; hyphens: auto; }
 .gewerbe__trans { margin: 1.1rem 0 0; color: var(--dim); font-size: .95rem; line-height: 1.75; }
 html:not([lang="ja"]) .gewerbe__trans { font-family: var(--latin); font-size: 1rem; }
+
+/* home opening (spec stage 3, plan E): the sentence shrinks to lines, four ember squares stay.
+   Without JS the sentence is simply there. ember-play / ember-final are set in <head> before paint. */
+.gewerbe-wrap { position: relative; }
+.ember__field { display: none; list-style: none; margin: 0; padding: 0; }
+.ember-play .gewerbe-wrap, .ember-final .gewerbe-wrap { min-height: 17rem; margin-bottom: 1.25rem; }
+.ember-play .ember__field, .ember-final .ember__field { display: block; position: absolute; inset: 0; }
+.ember-final .gewerbe { opacity: 0; }  /* still read by screen readers and search engines */
+.ember__item {
+  --sq: 84px;
+  position: absolute; left: var(--x); top: var(--y);
+  width: 11em; margin: calc(var(--sq) / -2) 0 0 -5.5em;
+}
+.ember__item a { display: flex; flex-direction: column; align-items: center; gap: .7rem; text-decoration: none; color: var(--ink); }
+.ember__sq { display: block; width: var(--sq); height: var(--sq); background: var(--ember); border-radius: 3px; will-change: transform; }
+.ember__icon { display: block; width: 100%; height: 100%; fill: none; stroke: var(--ground); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.ember__icon .ember__ink { stroke-width: 3.2; }
+.ember__icon .ember__dot { fill: var(--ground); stroke: none; }
+.ember__icon .ember__playhead { fill: var(--ground); stroke: none; opacity: 0; }
+.ember__label { font-family: var(--mincho); font-weight: 600; font-size: 1rem; line-height: 1.4; text-align: center; text-wrap: balance; }
+html:not([lang="ja"]) .ember__label { font-family: var(--latin); font-weight: 400; font-size: 1.05rem; }
+.ember__item a:hover .ember__label, .ember__item a:focus-visible .ember__label { color: var(--ember); }
+.ember-play .ember__sq, .ember-play .ember__label { opacity: 0; }
+.ember-play .ember__icon path, .ember-play .ember__icon rect:not(.ember__playhead) { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ember-play .ember__icon .ember__dot { opacity: 0; }
+/* the animated copy of the sentence (aria-hidden), laid over the real one */
+.ember__text { position: absolute; inset: 0 auto auto 0; width: 100%; margin: 0; pointer-events: none; }
+.ember__w { position: relative; display: inline-block; }
+.ember__w > b { display: inline-block; font-weight: inherit; transform-origin: 50% 60%; }
+.ember__w > i { position: absolute; left: 0; right: 0; top: 58%; height: 2px; margin-top: -1px; background: #6b625c; transform: scaleX(0); transform-origin: 0 50%; }
+@media (max-width: 40rem) {
+  .ember-play .gewerbe-wrap, .ember-final .gewerbe-wrap { min-height: 21rem; }
+  .ember__item { --sq: 64px; left: var(--mx); top: var(--my); width: 9.5em; margin-left: -4.75em; }
+  .ember__label { font-size: .9rem; }
+}
 
 /* the four businesses: one linked row each, over a hairline */
 .services { list-style: none; max-width: 38rem; margin: clamp(1.5rem, 4vw, 2.25rem) auto 0; padding: 0; }
