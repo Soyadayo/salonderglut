@@ -77,7 +77,7 @@ if(root){
       root.querySelectorAll('[data-city]').forEach(b=>b.setAttribute('aria-pressed',String(state.q===b.dataset.city)));
       for(const [id,card]of cards){card.hidden=!matching.has(id);card.classList.toggle('is-selected',id===state.selected);card.querySelector('.nrw-select').setAttribute('aria-pressed',String(id===state.selected));const link=card.querySelector('.nrw-detail-link');link.href=`places/${id}/?${writeState({...state,selected:id})}`;}
       const fragment=document.createDocumentFragment();for(const r of rows)fragment.append(cards.get(r.id));$('#nrw-results').prepend(fragment);
-      $('#nrw-count').textContent=`${rows.length} ${t.results} · ${rows.filter(verified).length} ${t.mapped}`;
+      $('#nrw-count').textContent=`${rows.length} ${t.results}`;
       $('#nrw-empty').hidden=rows.length!==0;
       $('.nrw-layout').dataset.view=state.view;
       root.querySelectorAll('button[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===state.view)));

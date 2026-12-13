@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kunst in NRW entdecken | NRW Art Map</title><meta name="description" content="132 Einträge aus der bereitgestellten Sammlung. Die Auswahl ist nicht vollständig. Klassifikationen sind vorläufig; Angaben und Links sind nicht durchgehend geprüft.">
+<title>Kunst in NRW entdecken | NRW Art Map</title><meta name="description" content="132 Museen, Kunstvereine und Ausstellungsorte in NRW. Die Auswahl ist nicht vollständig.">
 <meta name="theme-color" content="#f8f9f6"><link rel="canonical" href="https://www.salonderglut.de/de/web/nrw-museums/"><link rel="alternate" hreflang="ja" href="https://www.salonderglut.de/web/nrw-museums/"><link rel="alternate" hreflang="en" href="https://www.salonderglut.de/en/web/nrw-museums/"><link rel="alternate" hreflang="de" href="https://www.salonderglut.de/de/web/nrw-museums/">
 <link rel="icon" href="../../../assets/favicon.png"><link rel="stylesheet" href="../../../assets/nrw-museums/map.css?v=ff69748b">
 <script type="importmap">{"imports":{"../../../assets/nrw-museums/core.mjs":"../../../assets/nrw-museums/core.mjs?v=21ec4b9e"}}</script>
-<script type="module" src="../../../assets/nrw-museums/app.js?v=aaf59d92"></script></head><body class="nrw-app">
+<script type="module" src="../../../assets/nrw-museums/app.js?v=0fbbf744"></script></head><body class="nrw-app">
 <a class="nrw-skip" href="#main">Zum Inhalt</a>
 <header class="nrw-header"><a class="nrw-brand" href="./"><span class="nrw-brand-mark" aria-hidden="true"><svg viewBox="0 0 20 24"><path d="M4 20V4L16 20V4"/></svg></span><span>NRW <strong>Art Map</strong></span></a>
 <nav aria-label="Sprache" class="lang"><a lang="ja" hreflang="ja" href="../../../web/nrw-museums/">JA</a><a lang="en" hreflang="en" href="../../../en/web/nrw-museums/">EN</a><span lang="de" aria-current="page">DE</span></nav><a class="nrw-studio" href="../../../de/web/">Salon der Glut <span aria-hidden="true">↗</span></a></header>
@@ -15,543 +15,543 @@
 <button id="nrw-filters"><span aria-hidden="true">☷</span> Filter<span id="nrw-filter-count" hidden></span></button><button id="nrw-reset">Zurücksetzen</button></div>
 <div class="nrw-discovery"><div class="nrw-cities" role="group" aria-label="Nach Stadt suchen"><button type="button" data-city="Düsseldorf">Düsseldorf</button><button type="button" data-city="Köln">Köln</button><button type="button" data-city="Essen">Essen</button><button type="button" data-city="Bonn">Bonn</button><button type="button" data-city="Dortmund">Dortmund</button></div><div class="nrw-views"><button data-view="list" aria-pressed="true">Liste</button><button data-view="map" aria-pressed="false">Karte</button></div></div>
 <div id="nrw-active-filters" role="group" aria-label="Aktive Filter"></div></div>
-<div class="nrw-result-bar"><p id="nrw-count" role="status" aria-live="polite">132 Treffer · 0 mit bestätigten Koordinaten</p><span class="nrw-sort">Name A bis Z</span></div>
+<div class="nrw-result-bar"><p id="nrw-count" role="status" aria-live="polite">132 Treffer</p><span class="nrw-sort">Name A bis Z</span></div>
 <dialog id="nrw-dialog" aria-labelledby="nrw-filter-title"><form method="dialog" id="nrw-filter-form"><h2 id="nrw-filter-title">Filter</h2><fieldset><legend>Einrichtungsform</legend><label><input type="checkbox" name="type" value="museum"> Museum</label><label><input type="checkbox" name="type" value="kunstverein"> Kunstverein</label><label><input type="checkbox" name="type" value="kunsthalle"> Kunsthalle</label><label><input type="checkbox" name="type" value="off_space"> Off-Space</label><label><input type="checkbox" name="type" value="artist_house"> Künstlerhaus</label><label><input type="checkbox" name="type" value="private_collection"> Privatsammlung</label><label><input type="checkbox" name="type" value="sculpture_park"> Skulpturenpark</label><label><input type="checkbox" name="type" value="other"> Andere</label><label><input type="checkbox" name="type" value="unknown"> Nicht zugeordnet</label></fieldset><fieldset><legend>Kunstsparten</legend><label><input type="checkbox" name="genre" value="contemporary"> Gegenwartskunst</label><label><input type="checkbox" name="genre" value="modern"> Moderne</label><label><input type="checkbox" name="genre" value="historical"> Historische Kunst</label><label><input type="checkbox" name="genre" value="painting"> Malerei</label><label><input type="checkbox" name="genre" value="sculpture"> Skulptur</label><label><input type="checkbox" name="genre" value="photography"> Fotografie</label><label><input type="checkbox" name="genre" value="media"> Medienkunst</label><label><input type="checkbox" name="genre" value="craft_ceramics"> Kunsthandwerk und Keramik</label><label><input type="checkbox" name="genre" value="design"> Design</label><label><input type="checkbox" name="genre" value="religious"> Religiöse Kunst</label><label><input type="checkbox" name="genre" value="non_european"> Außereuropäische Kunst</label><label><input type="checkbox" name="genre" value="ancient"> Antike</label><label><input type="checkbox" name="genre" value="unknown"> Nicht zugeordnet</label></fieldset>
-<label><input type="checkbox" name="ruhr" value="1"> Nur bestätigte RuhrKunstMuseen-Mitglieder</label><div class="nrw-toolbar"><button value="apply">Anwenden</button><button type="button" id="nrw-filter-reset">Zurücksetzen</button><button value="cancel">Abbrechen</button></div></form></dialog>
+<label><input type="checkbox" name="ruhr" value="1"> Nur RuhrKunstMuseen-Mitglieder</label><div class="nrw-toolbar"><button value="apply">Anwenden</button><button type="button" id="nrw-filter-reset">Zurücksetzen</button><button value="cancel">Abbrechen</button></div></form></dialog>
 <div class="nrw-layout" data-view="list"><div class="nrw-list"><p id="nrw-empty" hidden>Keine Treffer. Setzen Sie die Filter zurück oder ändern Sie Ihre Suche.</p><ul id="nrw-results"><li class="nrw-card" id="nrw-0001" data-id="nrw-0001"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0001/">K20 Kunstsammlung Nordrhein-Westfalen</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Kunst des 20. Jahrhunderts, etwa Klee, Kandinsky und Pollock</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0001" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0002" data-id="nrw-0002"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0002/">K21 Kunstsammlung Nordrhein-Westfalen</a></h2>
 <div class="nrw-tags"><span>Museum</span><span>Gegenwartskunst</span></div><p class="nrw-card-description" lang="de">Internationale Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0002" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0003" data-id="nrw-0003"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0003/">Kunstpalast</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Malerei, Glas und Design vom Mittelalter bis heute</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0003" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0004" data-id="nrw-0004"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0004/">NRW-Forum Düsseldorf</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Fotografie und digitale Kultur</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0004" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0005" data-id="nrw-0005"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0005/">Kunsthalle Düsseldorf</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Wechselausstellungen zur Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0005" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0006" data-id="nrw-0006"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0006/">Hetjens Museum (Deutsches Keramikmuseum)</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Kunsthandwerk und Keramik</span></div><p class="nrw-card-description" lang="de">Keramik aus aller Welt</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0006" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0007" data-id="nrw-0007"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0007/">KIT Kunst im Tunnel</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Junge Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0007" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0008" data-id="nrw-0008"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0008/">Julia Stoschek Foundation</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Video und zeitbasierte Kunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0008" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0009" data-id="nrw-0009"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0009/">KAI 10 Arthena Foundation</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Wechselausstellungen zur Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0009" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0010" data-id="nrw-0010"><div class="nrw-card-meta"><span>Essen</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0010/">Museum Folkwang</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Vom 19. Jahrhundert bis heute, dazu Fotografie und Plakate</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0010" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0011" data-id="nrw-0011"><div class="nrw-card-meta"><span>Essen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0011/">Red Dot Design Museum</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Design</span></div><p class="nrw-card-description" lang="de">Zeitgenössisches Produktdesign</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0011" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0012" data-id="nrw-0012"><div class="nrw-card-meta"><span>Essen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0012/">Domschatzkammer Essen</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Religiöse Kunst</span></div><p class="nrw-card-description" lang="de">Mittelalterlicher Domschatz</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0012" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0013" data-id="nrw-0013"><div class="nrw-card-meta"><span>Essen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0013/">Soul of Africa Museum</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Außereuropäische Kunst</span></div><p class="nrw-card-description" lang="de">Afrikanische Kunst und Ritualobjekte</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0013" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0014" data-id="nrw-0014"><div class="nrw-card-meta"><span>Duisburg</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0014/">Lehmbruck Museum</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Skulptur</span></div><p class="nrw-card-description" lang="de">Lehmbruck und Skulptur der Moderne und Gegenwart</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0014" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0015" data-id="nrw-0015"><div class="nrw-card-meta"><span>Duisburg</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0015/">MKM Museum Küppersmühle für Moderne Kunst</a></h2>
 <div class="nrw-tags"><span>Museum</span><span>Gegenwartskunst</span></div><p class="nrw-card-description" lang="de">Deutsche Nachkriegskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0015" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0016" data-id="nrw-0016"><div class="nrw-card-meta"><span>Duisburg</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0016/">Museum DKM</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Antike und Gegenwart im direkten Gegenüber</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0016" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0017" data-id="nrw-0017"><div class="nrw-card-meta"><span>Mülheim an der Ruhr</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0017/">Kunstmuseum Mülheim an der Ruhr</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Moderne und Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0017" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0018" data-id="nrw-0018"><div class="nrw-card-meta"><span>Oberhausen</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0018/">LUDWIGGALERIE Schloss Oberhausen</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Wechselausstellungen zu Fotografie, Comic, Pop Art und mehr</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0018" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0019" data-id="nrw-0019"><div class="nrw-card-meta"><span>Oberhausen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0019/">Verein für aktuelle Kunst / Ruhrgebiet e.V.</a></h2>
 <div class="nrw-tags"><span>Kunstverein</span></div><p class="nrw-card-description" lang="de">Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0019" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0020" data-id="nrw-0020"><div class="nrw-card-meta"><span>Krefeld</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0020/">Kaiser Wilhelm Museum</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Moderne und Gegenwartskunst, Kunsthandwerk</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0020" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0021" data-id="nrw-0021"><div class="nrw-card-meta"><span>Krefeld</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0021/">Museum Haus Lange und Haus Esters</a></h2>
 <div class="nrw-tags"><span>Museum</span><span>Gegenwartskunst</span></div><p class="nrw-card-description" lang="de">Gegenwartskunst in zwei Villen von Mies</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0021" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0022" data-id="nrw-0022"><div class="nrw-card-meta"><span>Krefeld</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0022/">Deutsches Textilmuseum</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Kunsthandwerk und Keramik</span></div><p class="nrw-card-description" lang="de">Textilien aus aller Welt</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0022" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0023" data-id="nrw-0023"><div class="nrw-card-meta"><span>Mönchengladbach</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0023/">Museum Abteiberg</a></h2>
 <div class="nrw-tags"><span>Museum</span><span>Gegenwartskunst</span></div><p class="nrw-card-description" lang="de">Kunst ab dem 20. Jahrhundert</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0023" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0024" data-id="nrw-0024"><div class="nrw-card-meta"><span>Mönchengladbach</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0024/">Städtisches Museum Schloss Rheydt</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Kunst und Kunsthandwerk aus Renaissance und Barock</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0024" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0025" data-id="nrw-0025"><div class="nrw-card-meta"><span>Wuppertal</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0025/">Von der Heydt-Museum</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Vom 19. Jahrhundert bis heute, Schwerpunkt Expressionismus</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0025" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0026" data-id="nrw-0026"><div class="nrw-card-meta"><span>Wuppertal</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0026/">Skulpturenpark Waldfrieden</a></h2>
 <div class="nrw-tags"><span>Skulpturenpark</span><span>Skulptur</span></div><p class="nrw-card-description" lang="de">Skulpturen im Freien und Wechselausstellungen</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0026" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0027" data-id="nrw-0027"><div class="nrw-card-meta"><span>Solingen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0027/">Kunstmuseum Solingen (Zentrum für verfolgte Künste)</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Werke verfolgter Künstlerinnen und Künstler</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0027" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0028" data-id="nrw-0028"><div class="nrw-card-meta"><span>Neuss</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0028/">Museum Insel Hombroich</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Pavillons, verstreut in der Landschaft</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0028" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0029" data-id="nrw-0029"><div class="nrw-card-meta"><span>Neuss</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0029/">Raketenstation Hombroich</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Architektur und Kunst auf einer ehemaligen Raketenstation</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0029" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0030" data-id="nrw-0030"><div class="nrw-card-meta"><span>Neuss</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0030/">Langen Foundation</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Japanische Kunst, Moderne und Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0030" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0031" data-id="nrw-0031"><div class="nrw-card-meta"><span>Neuss</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0031/">Clemens Sels Museum</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Symbolismus, naive Kunst und Regionalgeschichte</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0031" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0032" data-id="nrw-0032"><div class="nrw-card-meta"><span>Neuss</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0032/">Skulpturenhalle (Thomas Schütte Stiftung)</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Skulptur</span></div><p class="nrw-card-description" lang="de">Ausstellungshalle für Skulptur</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0032" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0033" data-id="nrw-0033"><div class="nrw-card-meta"><span>Kleve</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0033/">Museum Kurhaus Kleve</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Vom Mittelalter bis heute, darunter frühe Werke von Beuys</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0033" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0034" data-id="nrw-0034"><div class="nrw-card-meta"><span>Kleve</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0034/">B.C. Koekkoek-Haus</a></h2>
 <div class="nrw-tags"><span>Künstlerhaus</span></div><p class="nrw-card-description" lang="de">Landschaftsmalerei der Romantik</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0034" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0035" data-id="nrw-0035"><div class="nrw-card-meta"><span>Bedburg-Hau</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0035/">Museum Schloss Moyland</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Sammlung Beuys</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0035" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0036" data-id="nrw-0036"><div class="nrw-card-meta"><span>Kalkar</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0036/">Städtisches Museum Kalkar</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Kunst und Geschichte der Region</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0036" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0037" data-id="nrw-0037"><div class="nrw-card-meta"><span>Goch</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0037/">Museum Goch</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Kunst der Region und Wechselausstellungen</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0037" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0038" data-id="nrw-0038"><div class="nrw-card-meta"><span>Kranenburg</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0038/">Museum Katharinenhof</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Kunst der Region und Wechselausstellungen</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0038" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0039" data-id="nrw-0039"><div class="nrw-card-meta"><span>Hünxe</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0039/">Otto-Pankok-Museum</a></h2>
 <div class="nrw-tags"><span>Künstlerhaus</span></div><p class="nrw-card-description" lang="de">Otto Pankok</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0039" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0040" data-id="nrw-0040"><div class="nrw-card-meta"><span>Rees</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0040/">Koenraad Bosman Museum</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Kunst und Geschichte der Region</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0040" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0041" data-id="nrw-0041"><div class="nrw-card-meta"><span>Emmerich am Rhein</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0041/">PAN kunstforum niederrhein</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0041" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0042" data-id="nrw-0042"><div class="nrw-card-meta"><span>Köln</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0042/">Museum Ludwig</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Kunst des 20. Jahrhunderts, Pop Art und Picasso</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0042" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0043" data-id="nrw-0043"><div class="nrw-card-meta"><span>Köln</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0043/">Wallraf-Richartz-Museum &amp; Fondation Corboud</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Malerei vom Mittelalter bis zum Impressionismus</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0043" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0044" data-id="nrw-0044"><div class="nrw-card-meta"><span>Köln</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0044/">Museum Schnütgen</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Religiöse Kunst</span></div><p class="nrw-card-description" lang="de">Christliche Kunst des Mittelalters</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0044" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0045" data-id="nrw-0045"><div class="nrw-card-meta"><span>Köln</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0045/">MAKK Museum für Angewandte Kunst Köln</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Kunsthandwerk und Keramik</span></div><p class="nrw-card-description" lang="de">Kunsthandwerk und Design</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0045" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0046" data-id="nrw-0046"><div class="nrw-card-meta"><span>Köln</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0046/">Museum für Ostasiatische Kunst</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Außereuropäische Kunst</span></div><p class="nrw-card-description" lang="de">Kunst aus China, Japan und Korea</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0046" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0047" data-id="nrw-0047"><div class="nrw-card-meta"><span>Köln</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0047/">Kolumba</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Religiöse Kunst</span></div><p class="nrw-card-description" lang="de">Von der Antike bis heute (Kunstmuseum des Erzbistums)</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0047" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0048" data-id="nrw-0048"><div class="nrw-card-meta"><span>Köln</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0048/">Käthe Kollwitz Museum Köln</a></h2>
 <div class="nrw-tags"><span>Künstlerhaus</span></div><p class="nrw-card-description" lang="de">Käthe Kollwitz</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0048" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0049" data-id="nrw-0049"><div class="nrw-card-meta"><span>Köln</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0049/">Kunsthaus Rhenania</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Haus mit Künstlerateliers</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0049" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0050" data-id="nrw-0050"><div class="nrw-card-meta"><span>Bonn</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0050/">Kunstmuseum Bonn</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Macke und der Rheinische Expressionismus, deutsche Nachkriegskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0050" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0051" data-id="nrw-0051"><div class="nrw-card-meta"><span>Bonn</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0051/">Bundeskunsthalle</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Große Wechselausstellungen</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0051" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0052" data-id="nrw-0052"><div class="nrw-card-meta"><span>Bonn</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0052/">August Macke Haus</a></h2>
 <div class="nrw-tags"><span>Künstlerhaus</span></div><p class="nrw-card-description" lang="de">August Macke</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0052" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0053" data-id="nrw-0053"><div class="nrw-card-meta"><span>Bonn</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0053/">Akademisches Kunstmuseum</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Antike</span></div><p class="nrw-card-description" lang="de">Antike Skulptur und Gipsabgüsse</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0053" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0054" data-id="nrw-0054"><div class="nrw-card-meta"><span>Bonn</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0054/">Arithmeum</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Geschichte der Rechenmaschinen und konstruktive Kunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0054" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0055" data-id="nrw-0055"><div class="nrw-card-meta"><span>Bonn</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0055/">Frauenmuseum</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Kunst von Frauen</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0055" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0056" data-id="nrw-0056"><div class="nrw-card-meta"><span>Bonn</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0056/">Rheinisches Malermuseum</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Malerei aus dem Rheinland</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0056" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0057" data-id="nrw-0057"><div class="nrw-card-meta"><span>Bonn</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0057/">Künstlerforum Bonn</a></h2>
 <div class="nrw-tags"><span>Kunstverein</span></div><p class="nrw-card-description" lang="de">Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0057" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0058" data-id="nrw-0058"><div class="nrw-card-meta"><span>Aachen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0058/">Ludwig Forum für Internationale Kunst</a></h2>
 <div class="nrw-tags"><span>Museum</span><span>Gegenwartskunst</span></div><p class="nrw-card-description" lang="de">Internationale Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0058" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0059" data-id="nrw-0059"><div class="nrw-card-meta"><span>Aachen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0059/">Suermondt-Ludwig-Museum</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Von der mittelalterlichen Skulptur bis zur Malerei des Barock</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0059" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0060" data-id="nrw-0060"><div class="nrw-card-meta"><span>Aachen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0060/">Kunsthaus NRW Kornelimünster</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Gegenwartskunst aus der Sammlung des Landes NRW</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0060" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0061" data-id="nrw-0061"><div class="nrw-card-meta"><span>Leverkusen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0061/">Museum Morsbroich</a></h2>
 <div class="nrw-tags"><span>Museum</span><span>Gegenwartskunst</span></div><p class="nrw-card-description" lang="de">Gegenwartskunst in einem Schloss</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0061" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0062" data-id="nrw-0062"><div class="nrw-card-meta"><span>Bergisch Gladbach</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0062/">Kunstmuseum Villa Zanders</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Kunst auf Papier</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0062" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0063" data-id="nrw-0063"><div class="nrw-card-meta"><span>Brühl</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0063/">Max Ernst Museum Brühl des LVR</a></h2>
 <div class="nrw-tags"><span>Künstlerhaus</span></div><p class="nrw-card-description" lang="de">Max Ernst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0063" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0064" data-id="nrw-0064"><div class="nrw-card-meta"><span>Frechen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0064/">Keramion</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Kunsthandwerk und Keramik</span></div><p class="nrw-card-description" lang="de">Zeitgenössische Keramik</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0064" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0065" data-id="nrw-0065"><div class="nrw-card-meta"><span>Troisdorf</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0065/">Bilderbuchmuseum Burg Wissem</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Originalillustrationen aus Bilderbüchern</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0065" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0066" data-id="nrw-0066"><div class="nrw-card-meta"><span>Düren</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0066/">Leopold-Hoesch-Museum</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Moderne und Gegenwartskunst, Kunst auf Papier</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0066" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0067" data-id="nrw-0067"><div class="nrw-card-meta"><span>Linnich</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0067/">Deutsches Glasmalerei-Museum</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Kunsthandwerk und Keramik</span></div><p class="nrw-card-description" lang="de">Glasmalerei</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0067" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0068" data-id="nrw-0068"><div class="nrw-card-meta"><span>Langerwehe</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0068/">Töpfereimuseum Langerwehe</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Kunsthandwerk und Keramik</span></div><p class="nrw-card-description" lang="de">Töpferware aus der Region</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0068" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0069" data-id="nrw-0069"><div class="nrw-card-meta"><span>Heinsberg</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0069/">BEGAS HAUS</a></h2>
 <div class="nrw-tags"><span>Künstlerhaus</span></div><p class="nrw-card-description" lang="de">Kunst der Familie Begas und Regionalgeschichte</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0069" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0070" data-id="nrw-0070"><div class="nrw-card-meta"><span>Monschau</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0070/">Kunst- und Kulturzentrum KuK</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Fotografie und Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0070" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0071" data-id="nrw-0071"><div class="nrw-card-meta"><span>Münster</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0071/">LWL-Museum für Kunst und Kultur</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Vom Mittelalter bis heute</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0071" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0072" data-id="nrw-0072"><div class="nrw-card-meta"><span>Münster</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0072/">Kunstmuseum Pablo Picasso Münster</a></h2>
 <div class="nrw-tags"><span>Künstlerhaus</span></div><p class="nrw-card-description" lang="de">Druckgrafik von Picasso</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0072" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0073" data-id="nrw-0073"><div class="nrw-card-meta"><span>Münster</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0073/">Kunsthalle Münster</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0073" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0074" data-id="nrw-0074"><div class="nrw-card-meta"><span>Münster</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0074/">Kunsthaus Kannen</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Outsider Art</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0074" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0075" data-id="nrw-0075"><div class="nrw-card-meta"><span>Münster</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0075/">Porzellanmuseum Münster</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Kunsthandwerk und Keramik</span></div><p class="nrw-card-description" lang="de">Porzellan</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0075" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0076" data-id="nrw-0076"><div class="nrw-card-meta"><span>Gelsenkirchen</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0076/">Kunstmuseum Gelsenkirchen</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Moderne und Gegenwartskunst, kinetische Kunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0076" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0077" data-id="nrw-0077"><div class="nrw-card-meta"><span>Bottrop</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0077/">Josef Albers Museum Quadrat</a></h2>
 <div class="nrw-tags"><span>Künstlerhaus</span></div><p class="nrw-card-description" lang="de">Josef Albers</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0077" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0078" data-id="nrw-0078"><div class="nrw-card-meta"><span>Recklinghausen</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0078/">Kunsthalle Recklinghausen</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0078" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0079" data-id="nrw-0079"><div class="nrw-card-meta"><span>Recklinghausen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0079/">Ikonen-Museum</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Religiöse Kunst</span></div><p class="nrw-card-description" lang="de">Ikonen</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0079" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0080" data-id="nrw-0080"><div class="nrw-card-meta"><span>Recklinghausen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0080/">Museum Jerke</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Polnische Avantgarde</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0080" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0081" data-id="nrw-0081"><div class="nrw-card-meta"><span>Marl</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0081/">Skulpturenmuseum Marl</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Skulptur</span></div><p class="nrw-card-description" lang="de">Skulpturen im Freien und eine Ausstellungshalle</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0081" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0082" data-id="nrw-0082"><div class="nrw-card-meta"><span>Ahlen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0082/">Kunstmuseum Ahlen</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Moderne und Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">住所のみ確認</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0082" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0083" data-id="nrw-0083"><div class="nrw-card-meta"><span>Ahlen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0083/">Fritz-Winter-Haus</a></h2>
 <div class="nrw-tags"><span>Künstlerhaus</span></div><p class="nrw-card-description" lang="de">Fritz Winter</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0083" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0084" data-id="nrw-0084"><div class="nrw-card-meta"><span>Wadersloh</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0084/">Museum Abtei Liesborn</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Sakrale Kunst des Mittelalters und Regionalgeschichte</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0084" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0085" data-id="nrw-0085"><div class="nrw-card-meta"><span>Hörstel</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0085/">DA Kunsthaus Kloster Gravenhorst</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Gegenwartskunst in einem ehemaligen Kloster</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0085" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0086" data-id="nrw-0086"><div class="nrw-card-meta"><span>Steinfurt</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0086/">Heinrich-Neuy-Bauhaus-Museum</a></h2>
 <div class="nrw-tags"><span>Künstlerhaus</span></div><p class="nrw-card-description" lang="de">Bauhaus</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0086" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0087" data-id="nrw-0087"><div class="nrw-card-meta"><span>Greven</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0087/">Kunstverein Greven e.V.</a></h2>
 <div class="nrw-tags"><span>Kunstverein</span></div><p class="nrw-card-description" lang="de">Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0087" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0088" data-id="nrw-0088"><div class="nrw-card-meta"><span>Bielefeld</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0088/">Kunsthalle Bielefeld</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Moderne und Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0088" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0089" data-id="nrw-0089"><div class="nrw-card-meta"><span>Bielefeld</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0089/">Museum Huelsmann</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Kunsthandwerk und Keramik</span></div><p class="nrw-card-description" lang="de">Europäisches Kunsthandwerk und Design</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0089" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0090" data-id="nrw-0090"><div class="nrw-card-meta"><span>Herford</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0090/">Marta Herford</a></h2>
 <div class="nrw-tags"><span>Museum</span><span>Gegenwartskunst</span></div><p class="nrw-card-description" lang="de">Kunst und Design</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0090" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0091" data-id="nrw-0091"><div class="nrw-card-meta"><span>Lemgo</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0091/">Museum Junkerhaus</a></h2>
 <div class="nrw-tags"><span>Künstlerhaus</span></div><p class="nrw-card-description" lang="de">Ein Wohnhaus, innen ganz mit Schnitzwerk bedeckt</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0091" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0092" data-id="nrw-0092"><div class="nrw-card-meta"><span>Lemgo</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0092/">Weserrenaissance-Museum Schloss Brake</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Weserrenaissance</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0092" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0093" data-id="nrw-0093"><div class="nrw-card-meta"><span>Paderborn</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0093/">Erzbischöfliches Diözesanmuseum</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Religiöse Kunst</span></div><p class="nrw-card-description" lang="de">Sakrale Kunst aus dem Erzbistum</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0093" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0094" data-id="nrw-0094"><div class="nrw-card-meta"><span>Paderborn</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0094/">Kunstverein Paderborn</a></h2>
 <div class="nrw-tags"><span>Kunstverein</span></div><p class="nrw-card-description" lang="de">Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0094" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0095" data-id="nrw-0095"><div class="nrw-card-meta"><span>Rheda-Wiedenbrück</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0095/">Museum Wiedenbrücker Schule</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Kunsthandwerk und Keramik</span></div><p class="nrw-card-description" lang="de">Kirchenausstattung und Bildhauerwerkstätten</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0095" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0096" data-id="nrw-0096"><div class="nrw-card-meta"><span>Rheda-Wiedenbrück</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0096/">Galerie im Mertenshof</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Wechselausstellungen</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0096" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0097" data-id="nrw-0097"><div class="nrw-card-meta"><span>Rietberg</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0097/">Kunsthaus Rietberg – Museum Wilfried Koch</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Skulpturenpark und Wechselausstellungen</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0097" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0098" data-id="nrw-0098"><div class="nrw-card-meta"><span>Halle (Westf.)</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0098/">Museum für Kindheits- und Jugendwerke bedeutender Künstler</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Kinder- und Jugendwerke bekannter Künstler</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0098" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0099" data-id="nrw-0099"><div class="nrw-card-meta"><span>Werther (Westf.)</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0099/">Museum Peter August Böckstiegel</a></h2>
 <div class="nrw-tags"><span>Künstlerhaus</span></div><p class="nrw-card-description" lang="de">Peter August Böckstiegel</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0099" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0100" data-id="nrw-0100"><div class="nrw-card-meta"><span>Warburg</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0100/">Museum im Stern</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Kunst und Geschichte der Region</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0100" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0101" data-id="nrw-0101"><div class="nrw-card-meta"><span>Bad Driburg</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0101/">Glasmuseum Bad Driburg</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span><span>Kunsthandwerk und Keramik</span></div><p class="nrw-card-description" lang="de">Glas</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0101" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0102" data-id="nrw-0102"><div class="nrw-card-meta"><span>Dortmund</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0102/">Museum Ostwall im Dortmunder U</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Expressionismus und Fluxus</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0102" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0103" data-id="nrw-0103"><div class="nrw-card-meta"><span>Dortmund</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0103/">Museum für Kunst und Kulturgeschichte</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Malerei, Kunsthandwerk und Kulturgeschichte</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0103" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0104" data-id="nrw-0104"><div class="nrw-card-meta"><span>Dortmund</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0104/">Phoenix des Lumières</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Berühmte Gemälde als digitale Projektion</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0104" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0105" data-id="nrw-0105"><div class="nrw-card-meta"><span>Bochum</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0105/">Kunstmuseum Bochum</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Kunst nach 1945</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0105" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0106" data-id="nrw-0106"><div class="nrw-card-meta"><span>Bochum</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0106/">Kunstsammlungen der Ruhr-Universität Bochum, Museum moderner und zeitgenössischer Kunst</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Moderne und Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0106" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0107" data-id="nrw-0107"><div class="nrw-card-meta"><span>Bochum</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0107/">Situation Kunst (für Max Imdahl) mit Museum unter Tage</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Pavillons im Park und Räume unter der Erde</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0107" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0108" data-id="nrw-0108"><div class="nrw-card-meta"><span>Hagen</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0108/">Osthaus Museum Hagen</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Expressionismus, Moderne und Gegenwart</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0108" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0109" data-id="nrw-0109"><div class="nrw-card-meta"><span>Hagen</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0109/">Emil Schumacher Museum</a></h2>
 <div class="nrw-tags"><span>Künstlerhaus</span></div><p class="nrw-card-description" lang="de">Emil Schumacher</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0109" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0110" data-id="nrw-0110"><div class="nrw-card-meta"><span>Hamm</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0110/">Gustav-Lübcke-Museum</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Moderne und Gegenwartskunst, dazu Ägypten</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0110" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0111" data-id="nrw-0111"><div class="nrw-card-meta"><span>Herne</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0111/">Emschertal-Museum, Städtische Galerie im Schlosspark Strünkede</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Moderne und Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0111" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0112" data-id="nrw-0112"><div class="nrw-card-meta"><span>Herne</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0112/">Flottmann-Hallen</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0112" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0113" data-id="nrw-0113"><div class="nrw-card-meta"><span>Witten</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0113/">Märkisches Museum Witten</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Deutsche Kunst der Moderne und Gegenwart</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0113" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0114" data-id="nrw-0114"><div class="nrw-card-meta"><span>Unna</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0114/">Zentrum für Internationale Lichtkunst</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Lichtkunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0114" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0115" data-id="nrw-0115"><div class="nrw-card-meta"><span>Holzwickede</span><span class="nrw-member">RuhrKunstMuseen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0115/">Museum Haus Opherdicke</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Wechselausstellungen zur Moderne</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0115" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0116" data-id="nrw-0116"><div class="nrw-card-meta"><span>Soest</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0116/">Museum Wilhelm Morgner mit RAUM SCHROTH</a></h2>
 <div class="nrw-tags"><span>Museum</span></div><p class="nrw-card-description" lang="de">Morgner und die Kunst der Moderne</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0116" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0117" data-id="nrw-0117"><div class="nrw-card-meta"><span>Siegen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0117/">Museum für Gegenwartskunst Siegen</a></h2>
 <div class="nrw-tags"><span>Museum</span><span>Gegenwartskunst</span></div><p class="nrw-card-description" lang="de">Sammlung der Rubenspreisträger</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">今回未検証</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0117" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0118" data-id="nrw-0118"><div class="nrw-card-meta"><span>Schmallenberg</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0118/">Kunsthaus Alte Mühle</a></h2>
 <div class="nrw-tags"><span>Nicht zugeordnet</span></div><p class="nrw-card-description" lang="de">Wechselausstellungen</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">公式・公的情報を照合（一部項目）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0118" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0119" data-id="nrw-0119"><div class="nrw-card-meta"><span>Düsseldorf</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0119/">Kunstverein für die Rheinlande und Westfalen</a></h2>
 <div class="nrw-tags"><span>Kunstverein</span></div><p class="nrw-card-description" lang="de">Gegründet 1829, einer der ältesten Kunstvereine in Deutschland</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0119" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0120" data-id="nrw-0120"><div class="nrw-card-meta"><span>Köln</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0120/">Kölnischer Kunstverein</a></h2>
 <div class="nrw-tags"><span>Kunstverein</span></div><p class="nrw-card-description" lang="de">Ausstellungen zur Gegenwartskunst, gegründet 1839</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0120" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0121" data-id="nrw-0121"><div class="nrw-card-meta"><span>Münster</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0121/">Westfälischer Kunstverein</a></h2>
 <div class="nrw-tags"><span>Kunstverein</span></div><p class="nrw-card-description" lang="de">Ausstellungen zur Gegenwartskunst, gegründet 1831</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0121" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0122" data-id="nrw-0122"><div class="nrw-card-meta"><span>Bonn</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0122/">Bonner Kunstverein</a></h2>
 <div class="nrw-tags"><span>Kunstverein</span></div><p class="nrw-card-description" lang="de">Ausstellungen zur Gegenwartskunst, gegründet 1963</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0122" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0123" data-id="nrw-0123"><div class="nrw-card-meta"><span>Dortmund</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0123/">Dortmunder Kunstverein</a></h2>
 <div class="nrw-tags"><span>Kunstverein</span></div><p class="nrw-card-description" lang="de">Gegründet 1984, Ausstellungen junger Künstlerinnen und Künstler</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0123" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0124" data-id="nrw-0124"><div class="nrw-card-meta"><span>Aachen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0124/">NAK Neuer Aachener Kunstverein</a></h2>
 <div class="nrw-tags"><span>Kunstverein</span></div><p class="nrw-card-description" lang="de">Ausstellungen zur Gegenwartskunst, gegründet 1986</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0124" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0125" data-id="nrw-0125"><div class="nrw-card-meta"><span>Bielefeld</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0125/">Kunstverein Bielefeld</a></h2>
 <div class="nrw-tags"><span>Kunstverein</span></div><p class="nrw-card-description" lang="de">Ausstellungen zur Gegenwartskunst, gegründet 1929</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0125" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0126" data-id="nrw-0126"><div class="nrw-card-meta"><span>Unna</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0126/">Kunstverein Unna</a></h2>
 <div class="nrw-tags"><span>Kunstverein</span></div><p class="nrw-card-description" lang="de">Ausstellungen zur Gegenwartskunst, gegründet 1968</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0126" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0127" data-id="nrw-0127"><div class="nrw-card-meta"><span>Siegen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0127/">Kunstverein Siegen</a></h2>
 <div class="nrw-tags"><span>Kunstverein</span></div><p class="nrw-card-description" lang="de">Ausstellungen zur Gegenwartskunst, gegründet 1980</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0127" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0128" data-id="nrw-0128"><div class="nrw-card-meta"><span>Arnsberg</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0128/">Kunstverein Arnsberg</a></h2>
 <div class="nrw-tags"><span>Kunstverein</span></div><p class="nrw-card-description" lang="de">Ausstellungen zur Gegenwartskunst, gegründet 1987</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0128" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0129" data-id="nrw-0129"><div class="nrw-card-meta"><span>Essen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0129/">Kunstverein Ruhr</a></h2>
 <div class="nrw-tags"><span>Kunstverein</span></div><p class="nrw-card-description" lang="de">Ausstellungen zur Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0129" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0130" data-id="nrw-0130"><div class="nrw-card-meta"><span>Coesfeld</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0130/">Kunstverein Münsterland</a></h2>
 <div class="nrw-tags"><span>Kunstverein</span></div><p class="nrw-card-description" lang="de">Ausstellungen zur Gegenwartskunst</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0130" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0131" data-id="nrw-0131"><div class="nrw-card-meta"><span>Solingen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0131/">Solinger Kunstverein</a></h2>
 <div class="nrw-tags"><span>Kunstverein</span></div><p class="nrw-card-description" lang="de">Ausstellungen zur Gegenwartskunst, gegründet 1989</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0131" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li><li class="nrw-card" id="nrw-0132" data-id="nrw-0132"><div class="nrw-card-meta"><span>Gelsenkirchen</span></div>
 <h2><a class="nrw-detail-link" href="places/nrw-0132/">Kunstverein Gelsenkirchen</a></h2>
 <div class="nrw-tags"><span>Kunstverein</span></div><p class="nrw-card-description" lang="de">Ausstellungen zur Gegenwartskunst, gegründet 1968</p>
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>Prüfstatus</summary><p>Prüfstatus aus der Quelle: <span lang="ja">2026-12-11 公式・公的資料照合（Wikipedia未検証）</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="nrw-0132" hidden>Vorschau <span aria-hidden="true">↗</span></button></div></li></ul></div>
 <section class="nrw-map" aria-label="Karte" hidden><div class="nrw-map-top"><span>Nordrhein-Westfalen</span><span class="nrw-map-kind">Übersichtskarte</span></div>
-<div class="nrw-map-stage"><div id="nrw-map-canvas" role="group" aria-label="Schematische NRW-Karte mit bestätigten Standorten"></div><div class="nrw-map-zoom"><button data-zoom="in">+ <span class="nrw-sr">Vergrößern</span></button><button data-zoom="out">− <span class="nrw-sr">Verkleinern</span></button><button data-zoom="home">Ganz NRW</button></div>
-<div class="nrw-map-message"><span class="nrw-map-message-icon" aria-hidden="true">i</span><p id="nrw-map-status" role="status">Für diese Auswahl liegen keine bestätigten Koordinaten vor. Alle Einrichtungen bleiben in der Liste erreichbar.</p></div></div>
+<div class="nrw-map-stage"><div id="nrw-map-canvas" role="group" aria-label="Schematische NRW-Karte mit Kunstorten"></div><div class="nrw-map-zoom"><button data-zoom="in">+ <span class="nrw-sr">Vergrößern</span></button><button data-zoom="out">− <span class="nrw-sr">Verkleinern</span></button><button data-zoom="home">Ganz NRW</button></div>
+<div class="nrw-map-message"><span class="nrw-map-message-icon" aria-hidden="true">i</span><p id="nrw-map-status" role="status">Für diese Auswahl gibt es keine Orte auf der Karte. Alle Einrichtungen finden Sie in der Liste.</p></div></div>
 <div class="nrw-map-bottom"><button id="nrw-extent">In diesem Kartenausschnitt suchen</button><button id="nrw-extent-reset">Kartenausschnitt aufheben</button></div><p class="nrw-map-note">Schematische Übersicht, keine Straßenkarte. Keine externen Kartenanfragen.</p></section></div>
 <section id="nrw-preview" aria-label="Ausgewählte Einrichtung" hidden></section>
-<div class="nrw-about"><details><summary>Über diese Sammlung</summary><p>132 Einträge aus der bereitgestellten Sammlung. Die Auswahl ist nicht vollständig. Klassifikationen sind vorläufig; Angaben und Links sind nicht durchgehend geprüft.</p></details><details class="nrw-source"><summary>Datenquelle</summary><p>Bereitgestellte CSV mit 132 Einträgen. Nutzungsrechte und Quellenbelege müssen vor einer Veröffentlichung geprüft werden. Keine Fotos eingebunden. Koordinaten: OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL) und Wikipedia, abgeglichen mit der Adresse.</p><p>data/nrw-museums/source.csv</p></details></div></section></main>
+<div class="nrw-about"><details><summary>Über diese Sammlung</summary><p>132 Museen, Kunstvereine und Ausstellungsorte in NRW. Die Auswahl ist nicht vollständig.</p></details><details class="nrw-source"><summary>Datenquelle</summary><p>Koordinaten nach OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL) und Wikipedia. Keine Fotos eingebunden.</p><p>data/nrw-museums/source.csv</p></details></div></section></main>
 <footer class="nrw-footer"><span>NRW Art Map <span class="nrw-muted">by <a class="nrw-muted" href="../../../de/web/">Salon der Glut</a></span></span><nav aria-label="Rechtliches und Kontakt"><a href="mailto:haustacorari@gmail.com">Kontakt</a><a href="../../../de/privacy/">Datenschutz</a><a href="../../../de/impressum/">Impressum</a></nav></footer>
 </body></html>

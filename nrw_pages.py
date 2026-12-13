@@ -58,7 +58,7 @@ def card(r,lang):
     return f'''<li class="nrw-card" id="{r['id']}" data-id="{r['id']}"><div class="nrw-card-meta"><span>{e(r['city'])}</span>{badge}</div>
 <h2><a class="nrw-detail-link" href="places/{r['id']}/">{e(r['name'])}</a></h2>
 <div class="nrw-tags"><span>{e(typ)}</span>{tags}</div><p class="nrw-card-description" lang="{lang if r.get('description_'+lang) else 'ja'}">{e(desc)}</p>{original}
-<div class="nrw-card-bottom"><details class="nrw-check"><summary>{e(t['verificationShort'])}</summary><p>{e(t['verification'])}: <span lang="ja">{e(r['verification_status'])}</span></p></details>
+<div class="nrw-card-bottom">
 <button type="button" class="nrw-select" data-select="{r['id']}" hidden>{e(t['select'])} <span aria-hidden="true">↗</span></button></div></li>'''
 
 def listing(lang,depth,prompt):
@@ -74,7 +74,7 @@ def listing(lang,depth,prompt):
 <button id="nrw-filters"><span aria-hidden="true">☷</span> {e(t['filters'])}<span id="nrw-filter-count" hidden></span></button><button id="nrw-reset">{e(t['reset'])}</button></div>
 <div class="nrw-discovery"><div class="nrw-cities" role="group" aria-label="{e(t['cityShortcuts'])}">{cities}</div><div class="nrw-views"><button data-view="list" aria-pressed="true">{e(t['list'])}</button><button data-view="map" aria-pressed="false">{e(t['map'])}</button></div></div>
 <div id="nrw-active-filters" role="group" aria-label="{e(t['activeFilters'])}"></div></div>
-<div class="nrw-result-bar"><p id="nrw-count" role="status" aria-live="polite">132 {e(t['results'])} · 0 {e(t['mapped'])}</p><span class="nrw-sort">{e(t['sort'])}</span></div>
+<div class="nrw-result-bar"><p id="nrw-count" role="status" aria-live="polite">132 {e(t['results'])}</p><span class="nrw-sort">{e(t['sort'])}</span></div>
 <dialog id="nrw-dialog" aria-labelledby="nrw-filter-title"><form method="dialog" id="nrw-filter-form"><h2 id="nrw-filter-title">{e(t['filters'])}</h2>{groups}
 <label><input type="checkbox" name="ruhr" value="1"> {e(t['ruhr'])}</label><div class="nrw-toolbar"><button value="apply">{e(t['apply'])}</button><button type="button" id="nrw-filter-reset">{e(t['reset'])}</button><button value="cancel">{e(t['cancel'])}</button></div></form></dialog>
 <div class="nrw-layout" data-view="list"><div class="nrw-list"><p id="nrw-empty" hidden>{e(t['empty'])}</p><ul id="nrw-results">{''.join(card(r,lang) for r in load())}</ul></div>
@@ -90,7 +90,6 @@ def detail(r,lang,depth,prompt,mail):
     subject=quote('NRW Art Map correction '+r['id'])
     return f'''<!-- TODO 本文 --><article class="nrw nrw-detail" data-detail="{r['id']}">
 <p><a class="nrw-back" href="../../">← {e(t['back'])}</a></p><p class="nrw-detail-location">{e(r['city'])} · {e(r['region'])}</p><h1>{e(r['name'])}</h1><p class="nrw-detail-category">{e(category(r,t))}</p>
-<div class="nrw-detail-grid"><section class="nrw-detail-main">{description(r,lang)}<h2>{e(t['address'])}</h2><p>{e(r['address'] or t['unconfirmed'])}</p>
-<p>{e(t['verification'])}: <span lang="ja">{e(r['verification_status'])}</span></p><p>{e(t['noCoordinates']) if r['coordinate_status']!='verified' else e(r['coordinate_source'])}</p></section><aside class="nrw-detail-aside"><h2>{e(t['visit'])}</h2><div class="nrw-links">{links(r,t)}</div><p><a href="mailto:{mail}?subject={subject}">{e(t['correction'])} ({r['id']})</a></p>
+<div class="nrw-detail-grid"><section class="nrw-detail-main">{description(r,lang)}{f"<h2>{e(t['address'])}</h2><p>{e(r['address'])}</p>" if r['address'] else ''}</section><aside class="nrw-detail-aside"><h2>{e(t['visit'])}</h2><div class="nrw-links">{links(r,t)}</div><p><a href="mailto:{mail}?subject={subject}">{e(t['correction'])} ({r['id']})</a></p>
 <button id="nrw-share" hidden>{e(t['share'])}</button><p id="nrw-share-status" role="status"></p>
 <details><summary>{e(t['source'])}</summary><p>{e(t['sourceNote'])}</p></details></aside></div></article>'''
