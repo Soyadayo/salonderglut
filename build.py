@@ -6,6 +6,7 @@ The output is plain HTML (index.html, localization/, games/, stella/, ..., en/..
 the HTML by hand, but the next run overwrites it, so put lasting changes here. Web-sized images go to
 images/web/ (1280 px wide).
 """
+import hashlib
 import html
 import os
 
@@ -568,6 +569,13 @@ def rel(depth):
     return "../" * depth
 
 
+def asset(depth, name):
+    # a version from the file's content, so browsers fetch a changed CSS or JS file instead of a cached one
+    with open(os.path.join(ROOT, "assets", name), "rb") as f:
+        v = hashlib.sha1(f.read()).hexdigest()[:8]
+    return f"{rel(depth)}assets/{name}?v={v}"
+
+
 def href(lang, page, depth):
     # a page that has no version in this language links to its English version
     if lang not in avail(page):
@@ -629,7 +637,7 @@ def shell(lang, page, depth, title, desc, body):
 {alternates}
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(desc)}">
-<link rel="stylesheet" href="{rel(depth)}assets/site.css">
+<link rel="stylesheet" href="{asset(depth, "site.css")}">
 </head>
 <body>
 {CONTRACT}
@@ -650,7 +658,7 @@ def shell(lang, page, depth, title, desc, body):
 <a class="spacer" href="{href(lang, "privacy", depth)}">{u["privacy"]}</a>
 <a href="{href(lang, "impressum", depth)}" lang="de">Impressum</a>
 </footer>
-<script src="{rel(depth)}assets/type.js" defer></script>{f'{chr(10)}<script src="{rel(depth)}assets/ember.js" defer></script>' if page == "home" else ""}
+<script src="{asset(depth, "type.js")}" defer></script>{f'{chr(10)}<script src="{asset(depth, "ember.js")}" defer></script>' if page == "home" else ""}
 </body>
 </html>
 """
