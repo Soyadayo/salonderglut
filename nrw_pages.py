@@ -63,7 +63,7 @@ def card(r,lang):
 def listing(lang,depth,prompt):
     t=STRINGS[lang]
     groups=''
-    for key,values,labels in [('region',REGIONS,REGIONS),('type',TYPE_KEYS,t['types']),('genre',GENRE_KEYS+['unknown'],t['genres']+[t['unknown']])]:
+    for key,values,labels in [('type',TYPE_KEYS,t['types']),('genre',GENRE_KEYS+['unknown'],t['genres']+[t['unknown']])]:
         groups+=f'<fieldset><legend>{e(t[key])}</legend>'+''.join(f'<label><input type="checkbox" name="{key}" value="{e(v)}"> {e(label)}</label>' for v,label in zip(values,labels))+'</fieldset>'
     cities=''.join(f'<button type="button" data-city="{e(city)}">{e(city)}</button>' for city in ['Düsseldorf','Köln','Essen','Bonn','Dortmund'])
     return f'''<!-- TODO 本文 --><div class="nrw-heading"><div><h1>{e(t['title'])}</h1><p>{e(t['subtitle'])}</p></div><span class="nrw-area">Nordrhein-Westfalen</span></div>
