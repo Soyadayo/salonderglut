@@ -87,12 +87,10 @@ def listing(lang,depth,prompt):
 
 def detail(r,lang,depth,prompt,mail):
     t=STRINGS[lang]
-    source=''.join(f'<dt lang="ja">{e(k)}</dt><dd lang="ja">{e(str(v)) if v else e(t["unconfirmed"])}</dd>' for k,v in r['raw_source'].items())
     subject=quote('NRW Art Map correction '+r['id'])
     return f'''<!-- TODO 本文 --><article class="nrw nrw-detail" data-detail="{r['id']}">
 <p><a class="nrw-back" href="../../">← {e(t['back'])}</a></p><p class="nrw-detail-location">{e(r['city'])} · {e(r['region'])}</p><h1>{e(r['name'])}</h1><p class="nrw-detail-category">{e(category(r,t))}</p>
 <div class="nrw-detail-grid"><section class="nrw-detail-main">{description(r,lang)}<h2>{e(t['address'])}</h2><p>{e(r['address'] or t['unconfirmed'])}</p>
-<p>{e(t['verification'])}: <span lang="ja">{e(r['verification_status'])}</span></p><p>{e(t['noCoordinates']) if r['coordinate_status']!='verified' else e(r['coordinate_source'])}</p>
-<details><summary>{e(t['sourceText'])}</summary><dl>{source}</dl></details></section><aside class="nrw-detail-aside"><h2>{e(t['visit'])}</h2><div class="nrw-links">{links(r,t)}</div><p><a href="mailto:{mail}?subject={subject}">{e(t['correction'])} ({r['id']})</a></p>
+<p>{e(t['verification'])}: <span lang="ja">{e(r['verification_status'])}</span></p><p>{e(t['noCoordinates']) if r['coordinate_status']!='verified' else e(r['coordinate_source'])}</p></section><aside class="nrw-detail-aside"><h2>{e(t['visit'])}</h2><div class="nrw-links">{links(r,t)}</div><p><a href="mailto:{mail}?subject={subject}">{e(t['correction'])} ({r['id']})</a></p>
 <button id="nrw-share" hidden>{e(t['share'])}</button><p id="nrw-share-status" role="status"></p>
 <details><summary>{e(t['source'])}</summary><p>{e(t['sourceNote'])}</p></details></aside></div></article>'''
