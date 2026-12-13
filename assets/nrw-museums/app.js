@@ -1,5 +1,5 @@
 import {readState,writeState,searchRecords,verified,safeURL,TYPES,GENRES} from './core.mjs';
-const dictionaries=await fetch(new URL('./strings.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Dictionary unavailable');return r.json();});
+const dictionaries=await fetch(new URL('./strings.json'+new URL(import.meta.url).search,import.meta.url)).then(r=>{if(!r.ok)throw Error('Dictionary unavailable');return r.json();});
 const lang=document.documentElement.lang,t=dictionaries[lang];
 const root=document.querySelector('[data-nrw]');
 const detail=document.querySelector('[data-detail]');
@@ -31,7 +31,7 @@ if(root){
     };
     async function ensureMap(){
       if(localMap)return localMap;
-      if(!mapLoading)mapLoading=import('./map.mjs').then(({LocalMap})=>localMap=new LocalMap($('#nrw-map-canvas'),id=>select(id,true),t)).catch(()=>{$('#nrw-map-status').textContent=t.mapError;return null;});
+      if(!mapLoading)mapLoading=import('./map.mjs'+new URL(import.meta.url).search).then(({LocalMap})=>localMap=new LocalMap($('#nrw-map-canvas'),id=>select(id,true),t)).catch(()=>{$('#nrw-map-status').textContent=t.mapError;return null;});
       return mapLoading;
     }
     function preview(){

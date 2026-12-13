@@ -8,6 +8,11 @@ from tools.import_nrw import load, safe_url, TYPE_KEYS, GENRE_KEYS
 
 ROOT=Path(__file__).resolve().parent
 STRINGS=json.loads((ROOT/'assets/nrw-museums/strings.json').read_text(encoding='utf-8'))
+def _hash(*paths):
+    h=hashlib.sha256()
+    for path in paths: h.update((ROOT/path).read_bytes())
+    return h.hexdigest()[:8]
+
 REGIONS=['Düsseldorf','Köln','Arnsberg','Münster','Detmold']
 
 def shell(lang,depth,title,desc,body,url,alternates,mail):
@@ -22,7 +27,7 @@ def shell(lang,depth,title,desc,body,url,alternates,mail):
 <title>{e(title)} | NRW Art Map</title><meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#f8f9f6"><link rel="canonical" href="{e(url)}">{meta}
 <link rel="icon" href="{root}assets/favicon.png"><link rel="stylesheet" href="{root}assets/nrw-museums/map.css?v={version}">
-<script type="module" src="{root}assets/nrw-museums/app.js"></script></head><body class="nrw-app">
+<script type="module" src="{root}assets/nrw-museums/app.js?v={_hash('assets/nrw-museums/app.js','assets/nrw-museums/core.mjs','assets/nrw-museums/map.mjs','assets/nrw-museums/strings.json')}"></script></head><body class="nrw-app">
 <a class="nrw-skip" href="#main">{e(labels['skip'])}</a>
 <header class="nrw-header"><a class="nrw-brand" href="{'../../' if 'data-detail=' in body else './'}"><span class="nrw-brand-mark" aria-hidden="true"><svg viewBox="0 0 20 24"><path d="M4 20V4L16 20V4"/></svg></span><span>NRW <strong>Art Map</strong></span></a>
 <nav aria-label="{e(labels['language'])}" class="lang">{langs}</nav><a class="nrw-studio" href="{site}web/">Salon der Glut <span aria-hidden="true">↗</span></a></header>
@@ -62,7 +67,7 @@ def listing(lang,depth,prompt):
         groups+=f'<fieldset><legend>{e(t[key])}</legend>'+''.join(f'<label><input type="checkbox" name="{key}" value="{e(v)}"> {e(label)}</label>' for v,label in zip(values,labels))+'</fieldset>'
     cities=''.join(f'<button type="button" data-city="{e(city)}">{e(city)}</button>' for city in ['Düsseldorf','Köln','Essen','Bonn','Dortmund'])
     return f'''<!-- TODO 本文 --><div class="nrw-heading"><div><h1>{e(t['title'])}</h1><p>{e(t['subtitle'])}</p></div><span class="nrw-area">Nordrhein-Westfalen</span></div>
-<section class="nrw" data-nrw data-locale="{lang}" data-source="{'../'*depth}data/nrw-museums.json">
+<section class="nrw" data-nrw data-locale="{lang}" data-source="{'../'*depth}data/nrw-museums.json?v={_hash('data/nrw-museums.json')}">
 <noscript><p class="nrw-notice">{e(t['noscript'])}</p></noscript>
 <div class="nrw-controls" hidden><div class="nrw-search-row"><label class="nrw-search"><span class="nrw-sr">{e(t['search'])}</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input type="search" id="nrw-search" placeholder="{e(t['search'])}" autocomplete="off"></label>
 <button id="nrw-filters"><span aria-hidden="true">☷</span> {e(t['filters'])}<span id="nrw-filter-count" hidden></span></button><button id="nrw-reset">{e(t['reset'])}</button></div>
