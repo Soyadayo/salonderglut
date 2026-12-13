@@ -1,1 +1,530 @@
-{}
+{
+  "nrw-0001": {
+    "description_en": "20th-century art: Klee, Kandinsky, Pollock and more",
+    "description_de": "Kunst des 20. Jahrhunderts, etwa Klee, Kandinsky und Pollock"
+  },
+  "nrw-0002": {
+    "description_en": "International contemporary art",
+    "description_de": "Internationale Gegenwartskunst"
+  },
+  "nrw-0003": {
+    "description_en": "Painting, glass and design from the Middle Ages to today",
+    "description_de": "Malerei, Glas und Design vom Mittelalter bis heute"
+  },
+  "nrw-0004": {
+    "description_en": "Photography and digital culture",
+    "description_de": "Fotografie und digitale Kultur"
+  },
+  "nrw-0005": {
+    "description_en": "Temporary shows of contemporary art",
+    "description_de": "Wechselausstellungen zur Gegenwartskunst"
+  },
+  "nrw-0006": {
+    "description_en": "Ceramics from around the world",
+    "description_de": "Keramik aus aller Welt"
+  },
+  "nrw-0007": {
+    "description_en": "Young contemporary art",
+    "description_de": "Junge Gegenwartskunst"
+  },
+  "nrw-0008": {
+    "description_en": "Video and time-based art",
+    "description_de": "Video und zeitbasierte Kunst"
+  },
+  "nrw-0009": {
+    "description_en": "Temporary shows of contemporary art",
+    "description_de": "Wechselausstellungen zur Gegenwartskunst"
+  },
+  "nrw-0010": {
+    "description_en": "19th century to today, plus photography and posters",
+    "description_de": "Vom 19. Jahrhundert bis heute, dazu Fotografie und Plakate"
+  },
+  "nrw-0011": {
+    "description_en": "Contemporary product design",
+    "description_de": "Zeitgenössisches Produktdesign"
+  },
+  "nrw-0012": {
+    "description_en": "Medieval cathedral treasures",
+    "description_de": "Mittelalterlicher Domschatz"
+  },
+  "nrw-0013": {
+    "description_en": "African art and ritual objects",
+    "description_de": "Afrikanische Kunst und Ritualobjekte"
+  },
+  "nrw-0014": {
+    "description_en": "Lehmbruck and modern and contemporary sculpture",
+    "description_de": "Lehmbruck und Skulptur der Moderne und Gegenwart"
+  },
+  "nrw-0015": {
+    "description_en": "Postwar German art",
+    "description_de": "Deutsche Nachkriegskunst"
+  },
+  "nrw-0016": {
+    "description_en": "Ancient and contemporary works set side by side",
+    "description_de": "Antike und Gegenwart im direkten Gegenüber"
+  },
+  "nrw-0017": {
+    "description_en": "Modern and contemporary art",
+    "description_de": "Moderne und Gegenwartskunst"
+  },
+  "nrw-0018": {
+    "description_en": "Temporary shows of photography, comics, pop art and more",
+    "description_de": "Wechselausstellungen zu Fotografie, Comic, Pop Art und mehr"
+  },
+  "nrw-0019": {
+    "description_en": "Contemporary art",
+    "description_de": "Gegenwartskunst"
+  },
+  "nrw-0020": {
+    "description_en": "Modern and contemporary art and applied arts",
+    "description_de": "Moderne und Gegenwartskunst, Kunsthandwerk"
+  },
+  "nrw-0021": {
+    "description_en": "Contemporary art in two villas by Mies",
+    "description_de": "Gegenwartskunst in zwei Villen von Mies"
+  },
+  "nrw-0022": {
+    "description_en": "Textiles from around the world",
+    "description_de": "Textilien aus aller Welt"
+  },
+  "nrw-0023": {
+    "description_en": "Art from the 20th century on",
+    "description_de": "Kunst ab dem 20. Jahrhundert"
+  },
+  "nrw-0024": {
+    "description_en": "Renaissance and Baroque art and applied arts",
+    "description_de": "Kunst und Kunsthandwerk aus Renaissance und Barock"
+  },
+  "nrw-0025": {
+    "description_en": "19th century to today, with a focus on Expressionism",
+    "description_de": "Vom 19. Jahrhundert bis heute, Schwerpunkt Expressionismus"
+  },
+  "nrw-0026": {
+    "description_en": "Outdoor sculpture and temporary shows",
+    "description_de": "Skulpturen im Freien und Wechselausstellungen"
+  },
+  "nrw-0027": {
+    "description_en": "Work by persecuted artists",
+    "description_de": "Werke verfolgter Künstlerinnen und Künstler"
+  },
+  "nrw-0028": {
+    "description_en": "Pavilions scattered through open landscape",
+    "description_de": "Pavillons, verstreut in der Landschaft"
+  },
+  "nrw-0029": {
+    "description_en": "Architecture and art on a former missile base",
+    "description_de": "Architektur und Kunst auf einer ehemaligen Raketenstation"
+  },
+  "nrw-0030": {
+    "description_en": "Japanese art and modern and contemporary art",
+    "description_de": "Japanische Kunst, Moderne und Gegenwartskunst"
+  },
+  "nrw-0031": {
+    "description_en": "Symbolism, naive art and local history",
+    "description_de": "Symbolismus, naive Kunst und Regionalgeschichte"
+  },
+  "nrw-0032": {
+    "description_en": "A hall for sculpture",
+    "description_de": "Ausstellungshalle für Skulptur"
+  },
+  "nrw-0033": {
+    "description_en": "Middle Ages to today, including early Beuys",
+    "description_de": "Vom Mittelalter bis heute, darunter frühe Werke von Beuys"
+  },
+  "nrw-0034": {
+    "description_en": "Romantic landscape painting",
+    "description_de": "Landschaftsmalerei der Romantik"
+  },
+  "nrw-0035": {
+    "description_en": "The Beuys collection",
+    "description_de": "Sammlung Beuys"
+  },
+  "nrw-0036": {
+    "description_en": "Local art and history",
+    "description_de": "Kunst und Geschichte der Region"
+  },
+  "nrw-0037": {
+    "description_en": "Local art and temporary shows",
+    "description_de": "Kunst der Region und Wechselausstellungen"
+  },
+  "nrw-0038": {
+    "description_en": "Local art and temporary shows",
+    "description_de": "Kunst der Region und Wechselausstellungen"
+  },
+  "nrw-0039": {
+    "description_en": "Otto Pankok",
+    "description_de": "Otto Pankok"
+  },
+  "nrw-0040": {
+    "description_en": "Local art and history",
+    "description_de": "Kunst und Geschichte der Region"
+  },
+  "nrw-0041": {
+    "description_en": "Contemporary art",
+    "description_de": "Gegenwartskunst"
+  },
+  "nrw-0042": {
+    "description_en": "20th-century art, Pop Art and Picasso",
+    "description_de": "Kunst des 20. Jahrhunderts, Pop Art und Picasso"
+  },
+  "nrw-0043": {
+    "description_en": "Painting from the Middle Ages to Impressionism",
+    "description_de": "Malerei vom Mittelalter bis zum Impressionismus"
+  },
+  "nrw-0044": {
+    "description_en": "Medieval Christian art",
+    "description_de": "Christliche Kunst des Mittelalters"
+  },
+  "nrw-0045": {
+    "description_en": "Applied arts and design",
+    "description_de": "Kunsthandwerk und Design"
+  },
+  "nrw-0046": {
+    "description_en": "Art from China, Japan and Korea",
+    "description_de": "Kunst aus China, Japan und Korea"
+  },
+  "nrw-0047": {
+    "description_en": "Antiquity to today (the archdiocese's art museum)",
+    "description_de": "Von der Antike bis heute (Kunstmuseum des Erzbistums)"
+  },
+  "nrw-0048": {
+    "description_en": "Käthe Kollwitz",
+    "description_de": "Käthe Kollwitz"
+  },
+  "nrw-0049": {
+    "description_en": "A building of artists' studios",
+    "description_de": "Haus mit Künstlerateliers"
+  },
+  "nrw-0050": {
+    "description_en": "Macke and Rhenish Expressionism, postwar German art",
+    "description_de": "Macke und der Rheinische Expressionismus, deutsche Nachkriegskunst"
+  },
+  "nrw-0051": {
+    "description_en": "Large temporary exhibitions",
+    "description_de": "Große Wechselausstellungen"
+  },
+  "nrw-0052": {
+    "description_en": "August Macke",
+    "description_de": "August Macke"
+  },
+  "nrw-0053": {
+    "description_en": "Ancient sculpture and plaster casts",
+    "description_de": "Antike Skulptur und Gipsabgüsse"
+  },
+  "nrw-0054": {
+    "description_en": "The history of calculating machines, and Constructivist art",
+    "description_de": "Geschichte der Rechenmaschinen und konstruktive Kunst"
+  },
+  "nrw-0055": {
+    "description_en": "Art by women",
+    "description_de": "Kunst von Frauen"
+  },
+  "nrw-0056": {
+    "description_en": "Painting from the Rhineland",
+    "description_de": "Malerei aus dem Rheinland"
+  },
+  "nrw-0057": {
+    "description_en": "Contemporary art",
+    "description_de": "Gegenwartskunst"
+  },
+  "nrw-0058": {
+    "description_en": "International contemporary art",
+    "description_de": "Internationale Gegenwartskunst"
+  },
+  "nrw-0059": {
+    "description_en": "From medieval sculpture to Baroque painting",
+    "description_de": "Von der mittelalterlichen Skulptur bis zur Malerei des Barock"
+  },
+  "nrw-0060": {
+    "description_en": "Contemporary art collected by the state of NRW",
+    "description_de": "Gegenwartskunst aus der Sammlung des Landes NRW"
+  },
+  "nrw-0061": {
+    "description_en": "Contemporary art in a palace",
+    "description_de": "Gegenwartskunst in einem Schloss"
+  },
+  "nrw-0062": {
+    "description_en": "Art on paper",
+    "description_de": "Kunst auf Papier"
+  },
+  "nrw-0063": {
+    "description_en": "Max Ernst",
+    "description_de": "Max Ernst"
+  },
+  "nrw-0064": {
+    "description_en": "Contemporary ceramics",
+    "description_de": "Zeitgenössische Keramik"
+  },
+  "nrw-0065": {
+    "description_en": "Original picture-book illustrations",
+    "description_de": "Originalillustrationen aus Bilderbüchern"
+  },
+  "nrw-0066": {
+    "description_en": "Modern and contemporary art, art on paper",
+    "description_de": "Moderne und Gegenwartskunst, Kunst auf Papier"
+  },
+  "nrw-0067": {
+    "description_en": "Stained glass",
+    "description_de": "Glasmalerei"
+  },
+  "nrw-0068": {
+    "description_en": "Local pottery",
+    "description_de": "Töpferware aus der Region"
+  },
+  "nrw-0069": {
+    "description_en": "Art of the Begas family and local history",
+    "description_de": "Kunst der Familie Begas und Regionalgeschichte"
+  },
+  "nrw-0070": {
+    "description_en": "Photography and contemporary art",
+    "description_de": "Fotografie und Gegenwartskunst"
+  },
+  "nrw-0071": {
+    "description_en": "Middle Ages to today",
+    "description_de": "Vom Mittelalter bis heute"
+  },
+  "nrw-0072": {
+    "description_en": "Picasso's prints",
+    "description_de": "Druckgrafik von Picasso"
+  },
+  "nrw-0073": {
+    "description_en": "Contemporary art",
+    "description_de": "Gegenwartskunst"
+  },
+  "nrw-0074": {
+    "description_en": "Outsider art",
+    "description_de": "Outsider Art"
+  },
+  "nrw-0075": {
+    "description_en": "Porcelain",
+    "description_de": "Porzellan"
+  },
+  "nrw-0076": {
+    "description_en": "Modern and contemporary art, kinetic art",
+    "description_de": "Moderne und Gegenwartskunst, kinetische Kunst"
+  },
+  "nrw-0077": {
+    "description_en": "Josef Albers",
+    "description_de": "Josef Albers"
+  },
+  "nrw-0078": {
+    "description_en": "Contemporary art",
+    "description_de": "Gegenwartskunst"
+  },
+  "nrw-0079": {
+    "description_en": "Icons",
+    "description_de": "Ikonen"
+  },
+  "nrw-0080": {
+    "description_en": "The Polish avant-garde",
+    "description_de": "Polnische Avantgarde"
+  },
+  "nrw-0081": {
+    "description_en": "Outdoor sculpture and an exhibition hall",
+    "description_de": "Skulpturen im Freien und eine Ausstellungshalle"
+  },
+  "nrw-0082": {
+    "description_en": "Modern and contemporary art",
+    "description_de": "Moderne und Gegenwartskunst"
+  },
+  "nrw-0083": {
+    "description_en": "Fritz Winter",
+    "description_de": "Fritz Winter"
+  },
+  "nrw-0084": {
+    "description_en": "Medieval religious art and local history",
+    "description_de": "Sakrale Kunst des Mittelalters und Regionalgeschichte"
+  },
+  "nrw-0085": {
+    "description_en": "Contemporary art in a former monastery",
+    "description_de": "Gegenwartskunst in einem ehemaligen Kloster"
+  },
+  "nrw-0086": {
+    "description_en": "Bauhaus",
+    "description_de": "Bauhaus"
+  },
+  "nrw-0087": {
+    "description_en": "Contemporary art",
+    "description_de": "Gegenwartskunst"
+  },
+  "nrw-0088": {
+    "description_en": "Modern and contemporary art",
+    "description_de": "Moderne und Gegenwartskunst"
+  },
+  "nrw-0089": {
+    "description_en": "European applied arts and design",
+    "description_de": "Europäisches Kunsthandwerk und Design"
+  },
+  "nrw-0090": {
+    "description_en": "Art and design",
+    "description_de": "Kunst und Design"
+  },
+  "nrw-0091": {
+    "description_en": "A house covered inside with wood carving",
+    "description_de": "Ein Wohnhaus, innen ganz mit Schnitzwerk bedeckt"
+  },
+  "nrw-0092": {
+    "description_en": "The Weser Renaissance",
+    "description_de": "Weserrenaissance"
+  },
+  "nrw-0093": {
+    "description_en": "Religious art from the diocese",
+    "description_de": "Sakrale Kunst aus dem Erzbistum"
+  },
+  "nrw-0094": {
+    "description_en": "Contemporary art",
+    "description_de": "Gegenwartskunst"
+  },
+  "nrw-0095": {
+    "description_en": "Church furnishings and the sculpture workshops",
+    "description_de": "Kirchenausstattung und Bildhauerwerkstätten"
+  },
+  "nrw-0096": {
+    "description_en": "Temporary shows",
+    "description_de": "Wechselausstellungen"
+  },
+  "nrw-0097": {
+    "description_en": "Sculpture park and temporary shows",
+    "description_de": "Skulpturenpark und Wechselausstellungen"
+  },
+  "nrw-0098": {
+    "description_en": "Childhood work by well-known artists",
+    "description_de": "Kinder- und Jugendwerke bekannter Künstler"
+  },
+  "nrw-0099": {
+    "description_en": "Peter August Böckstiegel",
+    "description_de": "Peter August Böckstiegel"
+  },
+  "nrw-0100": {
+    "description_en": "Local art and history",
+    "description_de": "Kunst und Geschichte der Region"
+  },
+  "nrw-0101": {
+    "description_en": "Glass",
+    "description_de": "Glas"
+  },
+  "nrw-0102": {
+    "description_en": "Expressionism and Fluxus",
+    "description_de": "Expressionismus und Fluxus"
+  },
+  "nrw-0103": {
+    "description_en": "Painting, applied arts and cultural history",
+    "description_de": "Malerei, Kunsthandwerk und Kulturgeschichte"
+  },
+  "nrw-0104": {
+    "description_en": "Famous paintings shown as digital projections",
+    "description_de": "Berühmte Gemälde als digitale Projektion"
+  },
+  "nrw-0105": {
+    "description_en": "Postwar art",
+    "description_de": "Kunst nach 1945"
+  },
+  "nrw-0106": {
+    "description_en": "Modern and contemporary art",
+    "description_de": "Moderne und Gegenwartskunst"
+  },
+  "nrw-0107": {
+    "description_en": "Pavilions in a park and an underground gallery",
+    "description_de": "Pavillons im Park und Räume unter der Erde"
+  },
+  "nrw-0108": {
+    "description_en": "Expressionism, modern and contemporary art",
+    "description_de": "Expressionismus, Moderne und Gegenwart"
+  },
+  "nrw-0109": {
+    "description_en": "Emil Schumacher",
+    "description_de": "Emil Schumacher"
+  },
+  "nrw-0110": {
+    "description_en": "Modern and contemporary art, and Egypt",
+    "description_de": "Moderne und Gegenwartskunst, dazu Ägypten"
+  },
+  "nrw-0111": {
+    "description_en": "Modern and contemporary art",
+    "description_de": "Moderne und Gegenwartskunst"
+  },
+  "nrw-0112": {
+    "description_en": "Contemporary art",
+    "description_de": "Gegenwartskunst"
+  },
+  "nrw-0113": {
+    "description_en": "German modern and contemporary art",
+    "description_de": "Deutsche Kunst der Moderne und Gegenwart"
+  },
+  "nrw-0114": {
+    "description_en": "Light art",
+    "description_de": "Lichtkunst"
+  },
+  "nrw-0115": {
+    "description_en": "Temporary shows of modern art",
+    "description_de": "Wechselausstellungen zur Moderne"
+  },
+  "nrw-0116": {
+    "description_en": "Morgner and modern art",
+    "description_de": "Morgner und die Kunst der Moderne"
+  },
+  "nrw-0117": {
+    "description_en": "A collection built around the Rubens Prize winners",
+    "description_de": "Sammlung der Rubenspreisträger"
+  },
+  "nrw-0118": {
+    "description_en": "Temporary shows",
+    "description_de": "Wechselausstellungen"
+  },
+  "nrw-0119": {
+    "description_en": "Founded in 1829, one of the oldest Kunstvereine in Germany",
+    "description_de": "Gegründet 1829, einer der ältesten Kunstvereine in Deutschland"
+  },
+  "nrw-0120": {
+    "description_en": "Contemporary art shows, founded in 1839",
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1839"
+  },
+  "nrw-0121": {
+    "description_en": "Contemporary art shows, founded in 1831",
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1831"
+  },
+  "nrw-0122": {
+    "description_en": "Contemporary art shows, founded in 1963",
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1963"
+  },
+  "nrw-0123": {
+    "description_en": "Founded in 1984, showing young artists",
+    "description_de": "Gegründet 1984, Ausstellungen junger Künstlerinnen und Künstler"
+  },
+  "nrw-0124": {
+    "description_en": "Contemporary art shows, founded in 1986",
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1986"
+  },
+  "nrw-0125": {
+    "description_en": "Contemporary art shows, founded in 1929",
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1929"
+  },
+  "nrw-0126": {
+    "description_en": "Contemporary art shows, founded in 1968",
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1968"
+  },
+  "nrw-0127": {
+    "description_en": "Contemporary art shows, founded in 1980",
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1980"
+  },
+  "nrw-0128": {
+    "description_en": "Contemporary art shows, founded in 1987",
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1987"
+  },
+  "nrw-0129": {
+    "description_en": "Contemporary art shows",
+    "description_de": "Ausstellungen zur Gegenwartskunst"
+  },
+  "nrw-0130": {
+    "description_en": "Contemporary art shows",
+    "description_de": "Ausstellungen zur Gegenwartskunst"
+  },
+  "nrw-0131": {
+    "description_en": "Contemporary art shows, founded in 1989",
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1989"
+  },
+  "nrw-0132": {
+    "description_en": "Contemporary art shows, founded in 1968",
+    "description_de": "Ausstellungen zur Gegenwartskunst, gegründet 1968"
+  }
+}
