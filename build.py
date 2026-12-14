@@ -42,7 +42,10 @@ PATH = {"home": "", "localization": "localization/", "institutions": "institutio
 AVAIL = {"stella": ("ja", "en"), "oribe": ("ja", "en"), "tsukumogami": ("ja", "en")}
 NAV = ("localization", "institutions", "games", "web", "about")
 PARENT = {"stella": "games", "oribe": "games", "tsukumogami": "games", "nrw_museums": "web"}
-PAGES.append("nrw_museums")
+# The NRW museum map is kept off the public site until Soya decides to publish it. True builds it again.
+PUBLISH_NRW = False
+if PUBLISH_NRW:
+    PAGES.append("nrw_museums")
 PATH["nrw_museums"] = "web/nrw-museums/"
 TODO = "<!-- TODO 本文 -->"  # draft copy: Soya writes the final text
 
@@ -858,7 +861,8 @@ def web(lang, depth):
     t = WEB[lang]
     cards = "".join(f'<li class="webcard"><h2 class="webcard__name">{e(name)}</h2><p class="webcard__status">{e(status)}</p>'
                     + "".join(f"<p>{e(p)}</p>" for p in text)
-                    + f'<p><a href="{href(lang, "nrw_museums", depth)}">{e(nrw_pages.STRINGS[lang]["title"])} &rarr;</a></p></li>'
+                    + (f'<p><a href="{href(lang, "nrw_museums", depth)}">{e(nrw_pages.STRINGS[lang]["title"])} &rarr;</a></p>' if PUBLISH_NRW else '')
+                    + '</li>'
                     for name, status, text in t["cards"])
     return "\n".join([
         TODO,
@@ -937,7 +941,7 @@ def impressum(lang):
 
 def main():
     sizes = web_images()
-    facilities = nrw_pages.load()
+    facilities = nrw_pages.load() if PUBLISH_NRW else []
     detail_pages = {"nrw_" + r["id"]: r for r in facilities}
     for key, record in detail_pages.items():
         PATH[key] = "web/nrw-museums/places/" + record["id"] + "/"
@@ -990,9 +994,10 @@ def main():
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                 + "".join("<url><loc>" + e(url) + "</loc></url>" for url in urls) + "</urlset>\n")
     not_found = '<h1>404</h1><p lang="de">Diese Seite wurde nicht gefunden.</p><p lang="en">This page could not be found.</p><p lang="ja">ページが見つかりません。</p>'
-    not_found += ''.join(f'<p><a href="/{PREFIX[lang]}web/nrw-museums/">{e(nrw_pages.STRINGS[lang]["title"])}</a></p>' for lang in LANGS)
+    if PUBLISH_NRW:
+        not_found += ''.join(f'<p><a href="/{PREFIX[lang]}web/nrw-museums/">{e(nrw_pages.STRINGS[lang]["title"])}</a></p>' for lang in LANGS)
     with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
-        f.write(shell("de", "nrw_museums", 0, "404", "Seite nicht gefunden", not_found).replace('<head>', '<head><base href="/"><meta name="robots" content="noindex">'))
+        f.write(shell("de", "nrw_museums" if PUBLISH_NRW else "web", 0, "404", "Seite nicht gefunden", not_found).replace('<head>', '<head><base href="/"><meta name="robots" content="noindex">'))
     print("wrote", count, "pages")
 
 
